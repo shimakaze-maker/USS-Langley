@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24, 78, 119}
+\definecolor{accent}{RGB}{180, 76, 42}
+\definecolor{softbg}{RGB}{242, 246, 250}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={A Proof of Rascoe's (k-1)-ary Rooted Tree Construction for Sums of Distinct Powers of k (OEIS A000695)},
+  pdfauthor={Resolved for Left to Solve (OEIS A000695)}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{softbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\title{\textbf{\color{primary}A Proof of Rascoe's $(k-1)$-ary Rooted Tree Construction for Sums of Distinct Powers of $k$ (OEIS A000695)}}
+\author{Open Problem Resolution for \href{https://lefttosolve.com/p/oeis-a000695}{Left to Solve (OEIS A000695)}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $a_k(n)$ denote the $n$-th positive integer expressible as a sum of distinct powers of an integer base $k \ge 3$ (the generalized Moser--de Bruijn sequence; for $k=4$, \href{https://oeis.org/A000695}{OEIS A000695}). John Tyler Rascoe conjectured in \href{https://oeis.org/A000695}{OEIS A000695} that $a_k(n)$ equals the total number of vertices at stage $n$ of a dynamically growing $(k-1)$-ary rooted tree governed by the ruler function $\mathrm{A001511}(n/2) = \nu_2(n)$ and threshold depth $n - 2^{\nu_2(n)}$. On the \href{https://lefttosolve.com/}{Left to Solve} open-problem registry (\href{https://lefttosolve.com/p/oeis-a000695}{problem \texttt{oeis-a000695}}), an earlier Lean~4 formalization (\href{https://github.com/lefttosolve2/open-math-agents/pull/35304}{PR \#35304}) refuted a literal wording in which partially grown odd-stage vertices are frozen, leaving Rascoe's intended construction open. We prove Rascoe's intended tree construction in full generality for every integer $k \ge 3$ (and show it extends to $k = 2$) and all $n \ge 1$. Our proof introduces a \emph{Binary Block-Slot Invariant} that partitions the depth range $[0, n-1]$ according to the binary expansion of $n$ and tracks the exact number of available child slots in each dyadic block. We also derive the exact closed-form deficit of the strict leaf-only variant at $n = 4$ and confirm all results computationally for $k \in \{2,\dots,8,10\}$ and $1 \le n \le 1024$.
+\end{abstract}
+
+\section{Introduction and Problem Statement}
+
+For an integer base $k \ge 2$ and positive integer $n \ge 1$ with binary expansion
+\begin{equation}\label{eq:binary}
+n = \sum_{j=1}^{m} 2^{e_j}, \qquad e_1 > e_2 > \dots > e_m \ge 0,
+\end{equation}
+the $n$-th positive integer expressible as a sum of distinct powers of $k$ is obtained by rebasing the binary digits of $n$ to base $k$:
+\begin{equation}\label{eq:ak}
+a_k(n) = \sum_{j=1}^{m} k^{e_j}.
+\end{equation}
+For $k = 4$, the sequence $a_4(n) = 1, 4, 5, 16, 17, 20, 21, 64, \dots$ is the classical Moser--de Bruijn sequence (\href{https://oeis.org/A000695}{OEIS A000695}, studied by Moser~\cite{moser1962} and Allouche--Shallit~\cite{allouche1992}). Equivalently, $a_k(n)$ satisfies the first-difference identity
+\begin{equation}\label{eq:diff}
+a_k(n) - a_k(n-1) =
+\begin{cases}
+1, & \text{if } n \text{ is odd},\\[4pt]
+k^r - \dfrac{k^r - 1}{k - 1}, & \text{if } n \text{ is even and } r = \nu_2(n),
+\end{cases}
+\end{equation}
+where $\nu_2(n) = \max\{r \ge 0 : 2^r \mid n\}$ is the $2$-adic valuation of $n$. Notice that for even $n \ge 2$, $\nu_2(n) = \nu_2(n/2) + 1 = \mathrm{A001511}(n/2)$, and the threshold expression appearing in the OEIS entry simplifies directly via $\mathrm{A000225}(r) = 2^r - 1$:
+\begin{equation}\label{eq:theta}
+\theta(n) := n - 1 - \mathrm{A000225}\bigl(\mathrm{A001511}(n/2)\bigr) = n - 1 - (2^{\nu_2(n)} - 1) = n - 2^{\nu_2(n)}.
+\end{equation}
+
+In \href{https://oeis.org/A000695}{OEIS A000695}, John Tyler Rascoe proposed the following geometric tree-growth conjecture:
+\begin{quote}
+\emph{The sums of distinct powers of $k > 2$ can be constructed as a $(k-1)$-ary rooted tree. For $n = 1$, the root is added. For $n > 1$, if $n$ is odd, one leaf of depth $n - 2$ grows one child. If $n$ is even, all unfilled vertices of depth $\ge n - 1 - \mathrm{A000225}(\mathrm{A001511}(n/2))$ grow to their maximum capacity of $k - 1$ children. Then $a_k(n)$ equals the total number of nodes in the tree at stage $n$.}
+\end{quote}
+
+\takeaway{Literal vs.\ Intended Rule (Left to Solve Review)}{On \href{https://lefttosolve.com/p/oeis-a000695}{Left to Solve (\texttt{oeis-a000695})}, the community review noted that \href{https://github.com/lefttosolve2/open-math-agents/pull/35304}{PR \#35304} only refuted a strict literal reading of the phrase ``all leaves \dots grow the maximum number of children,'' under which a vertex that grew a single child at an odd step ceases to be a leaf and never receives its remaining $k - 2$ children (yielding $8$ nodes at $k=3, n=4$ instead of $9$, and $14$ at $k=4, n=4$ instead of $16$). Under Rascoe's intended rule---where every vertex of depth $\ge \theta(n)$ fills its remaining spare child positions up to $k - 1$---the conjecture remained open.}
+
+\section{Formal Model: Available Child Slots and Dyadic Blocks}
+
+To make the tree evolution completely precise and independent of which particular leaf is chosen at odd stages, we track vertices by their depth $d \in \mathbb{Z}_{\ge 0}$ and number of current children.
+
+\begin{definition}[$(k-1)$-ary Tree Growth Process]\label{def:process}
+Fix an integer $k \ge 2$. A rooted $(k-1)$-ary tree state at stage $n \ge 1$ is recorded by two finitely supported functions $L_n, P_n : \mathbb{Z}_{\ge 0} \to \mathbb{Z}_{\ge 0}$ and total vertex count $N(n) \in \mathbb{Z}_{\ge 1}$, where:
+\begin{itemize}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item $L_n(d)$ is the number of \emph{leaves} at depth $d$ (vertices with $0$ children, hence $k - 1$ available child slots);
+  \item $P_n(d)$ is the number of \emph{partial vertices} at depth $d$ (vertices with $1$ child, hence $k - 2$ available child slots).
+\end{itemize}
+All other vertices are \emph{full} (having $k - 1$ children and $0$ available slots) and never grow further. Define the \emph{available slot count} at depth $d$ by
+\begin{equation}\label{eq:slots}
+S(n, d) := (k - 1)\,L_n(d) + (k - 2)\,P_n(d).
+\end{equation}
+The process starts at $n = 1$ with a single root at depth $0$: $L_1(0) = 1$, $L_1(d) = 0$ ($d \ge 1$), $P_1 \equiv 0$, and $N(1) = 1$. For $n \ge 2$:
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Odd stage ($n$ odd):} Provided $L_{n-1}(n-2) \ge 1$, select one leaf at depth $n - 2$ and attach one child at depth $n - 1$. Thus
+  \[
+    L_n(n-2) = L_{n-1}(n-2) - 1, \quad P_n(n-2) = P_{n-1}(n-2) + 1, \quad L_n(n-1) = L_{n-1}(n-1) + 1,
+  \]
+  all other counts remain unchanged, and $N(n) = N(n-1) + 1$.
+  \item \textbf{Even stage ($n$ even):} Let $r = \nu_2(n) \ge 1$ and $\theta(n) = n - 2^r$. Every unfilled vertex (both leaves and partial vertices) at depth $d \ge \theta(n)$ fills all of its remaining child slots, creating $S(n-1, d)$ new leaves at depth $d + 1$:
+  \[
+    L_n(d) =
+    \begin{cases}
+      L_{n-1}(d), & d < \theta(n),\\
+      0, & d = \theta(n),\\
+      S(n-1, d - 1), & d > \theta(n),
+    \end{cases}
+    \qquad
+    P_n(d) =
+    \begin{cases}
+      P_{n-1}(d), & d < \theta(n),\\
+      0, & d \ge \theta(n),
+    \end{cases}
+  \]
+  and $N(n) = N(n-1) + \sum_{d \ge \theta(n)} S(n-1, d)$.
+\end{enumerate}
+\end{definition}
+
+Note that in any rooted $(k-1)$-ary tree with $N$ vertices, every vertex owns $k - 1$ child slots and every non-root vertex occupies exactly one slot, so $\sum_{d \ge 0} S(n, d) = (k-2)N(n) + 1$. Our key insight is that this identity refines cleanly across the \emph{dyadic blocks} determined by the binary expansion of $n$.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  scale=0.82,
+  every node/.style={circle, draw=primary, minimum size=5.2mm, inner sep=0pt, font=\scriptsize},
+  full/.style={fill=primary!20},
+  leaf/.style={fill=white},
+  part/.style={fill=accent!30, draw=accent, thick},
+  new/.style={fill=primary!75, text=white, draw=primary},
+  lbl/.style={draw=none, rectangle, font=\footnotesize\bfseries, text=primary}
+]
+% Stage n=1
+\begin{scope}[xshift=0cm]
+  \node[lbl] at (0, 1.0) {$n=1\ (N=1)$};
+  \node[leaf] (r1) at (0, 0) {$0$};
+\end{scope}
+
+% Stage n=2
+\begin{scope}[xshift=3.1cm]
+  \node[lbl] at (0, 1.0) {$n=2\ (N=4)$};
+  \node[full] (r2) at (0, 0) {$0$};
+  \node[new] (a2) at (-0.9, -1.0) {$1$};
+  \node[new] (b2) at (0, -1.0) {$1$};
+  \node[new] (c2) at (0.9, -1.0) {$1$};
+  \draw (r2)--(a2) (r2)--(b2) (r2)--(c2);
+\end{scope}
+
+% Stage n=3
+\begin{scope}[xshift=6.8cm]
+  \node[lbl] at (0, 1.0) {$n=3\ (N=5)$};
+  \node[full] (r3) at (0, 0) {$0$};
+  \node[leaf] (a3) at (-0.9, -1.0) {$1$};
+  \node[leaf] (b3) at (0, -1.0) {$1$};
+  \node[part] (c3) at (0.9, -1.0) {$1$};
+  \node[new] (d3) at (0.9, -2.0) {$2$};
+  \draw (r3)--(a3) (r3)--(b3) (r3)--(c3) (c3)--(d3);
+\end{scope}
+
+% Stage n=4
+\begin{scope}[xshift=12.4cm]
+  \node[lbl] at (0, 1.0) {$n=4\ (N=16,\ \theta=0)$};
+  \node[full] (r4) at (0, 0) {$0$};
+  \node[full] (a4) at (-1.8, -1.0) {$1$};
+  \node[full] (b4) at (0, -1.0) {$1$};
+  \node[full, draw=accent, thick] (c4) at (1.8, -1.0) {$1$};
+  \draw (r4)--(a4) (r4)--(b4) (r4)--(c4);
+  % children of a4
+  \foreach \x in {-2.35,-1.8,-1.25}{
+    \node[new, minimum size=4.2mm] at (\x, -2.0) {};
+    \draw (a4)--(\x, -1.78);
+  }
+  % children of b4
+  \foreach \x in {-0.55,0,0.55}{
+    \node[new, minimum size=4.2mm] at (\x, -2.0) {};
+    \draw (b4)--(\x, -1.78);
+  }
+  % children of c4: 2 new + 1 existing (now full)
+  \node[new, minimum size=4.2mm, fill=accent!80, draw=accent] (c4a) at (1.25, -2.0) {};
+  \node[new, minimum size=4.2mm, fill=accent!80, draw=accent] (c4b) at (1.8, -2.0) {};
+  \node[full, minimum size=4.5mm] (c4c) at (2.4, -2.0) {$2$};
+  \draw (c4)--(c4a) (c4)--(c4b) (c4)--(c4c);
+  % children of c4c
+  \foreach \x in {1.95,2.4,2.85}{
+    \node[new, minimum size=4.0mm] at (\x, -2.95) {};
+    \draw (c4c)--(\x, -2.75);
+  }
+\end{scope}
+\end{tikzpicture}
+\caption{Tree evolution for $k = 4$ ($3$-ary rooted tree) at stages $n = 1, 2, 3, 4$. Vertex labels indicate depth. At odd stage $n = 3$, the highlighted vertex at depth $1$ grows $1$ child and retains $k - 2 = 2$ spare slots. At even stage $n = 4$ ($\theta(4) = 0$), filling those $2$ spare slots (accent-colored nodes) yields $N(4) = 16 = a_4(4)$, whereas skipping them yields $14$.}
+\label{fig:tree}
+\end{figure}
+
+\section{Main Theorem and Proof via the Binary Block-Slot Invariant}
+
+For any $n \ge 1$ with binary decomposition~\eqref{eq:binary}, define the prefix boundaries
+\[
+B_0 := 0, \qquad B_j := \sum_{i=1}^{j} 2^{e_i} \quad (1 \le j \le m),
+\]
+so $B_m = n$, and partition $[0, n-1]$ into the $m$ disjoint \emph{dyadic depth blocks}
+\[
+I_j(n) := [B_{j-1},\, B_j - 1] \cap \mathbb{Z}, \qquad |I_j(n)| = 2^{e_j}, \qquad 1 \le j \le m.
+\]
+
+\begin{theorem}[Binary Block-Slot Invariant and Rascoe's Conjecture]\label{thm:main}
+For every integer $k \ge 2$ and every integer $n \ge 1$, the tree growth process of Definition~\ref{def:process} is well-defined at stage $n$ and satisfies all four of the following invariants:
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{(Depth support)} Every unfilled vertex lies at depth $d \in [0, n-1]$; i.e., $L_n(d) = P_n(d) = 0$ for all $d \ge n$.
+  \item \textbf{(Top-depth leaves)} At depth $n - 1$, $P_n(n-1) = 0$ and
+  \[
+    L_n(n-1) =
+    \begin{cases}
+      1, & \text{if } n \text{ is odd},\\
+      k - 1, & \text{if } n \text{ is even}.
+    \end{cases}
+  \]
+  In particular, $L_n(n-1) \ge 1$ for every $n \ge 1$.
+  \item \textbf{(Exact block slot totals)} For each dyadic block $I_j(n)$ ($1 \le j \le m$) of $n = \sum_{j=1}^m 2^{e_j}$,
+  \begin{equation}\label{eq:block-inv}
+    \sum_{d \in I_j(n)} S(n, d) =
+    \begin{cases}
+      (k - 2)\,k^{e_j}, & \text{if } 1 \le j < m,\\[3pt]
+      (k - 2)\,k^{e_m} + 1, & \text{if } j = m.
+    \end{cases}
+  \end{equation}
+  \item \textbf{(Exact vertex count)} The total number of vertices in the tree after stage $n$ is
+  \[
+    N(n) = \sum_{j=1}^{m} k^{e_j} = a_k(n).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We proceed by strong induction on $n \ge 1$.
+
+\textbf{Base case ($n = 1$).} Here $n = 2^0$ has a single block $I_1(1) = \{0\}$ with $e_1 = 0$. By Definition~\ref{def:process}, $L_1(0) = 1$, $P_1(0) = 0$, $L_1(d) = P_1(d) = 0$ for $d \ge 1$, and $N(1) = 1 = k^0 = a_k(1)$. Moreover, $S(1,0) = k - 1 = (k - 2)k^0 + 1$. Thus all four invariants hold for $n = 1$.
+
+\textbf{Inductive step ($n - 1 \to n$, for $n \ge 2$).} Assume invariants (1)--(4) hold at stage $n - 1$. We split by the parity of $n$.
+
+\emph{Case 1: $n$ is odd.} Then $n - 1$ is even, so its binary expansion is $n - 1 = \sum_{j=1}^{m} 2^{e_j}$ with $e_1 > \dots > e_m \ge 1$ and $B_m = n - 1$. The binary expansion of $n = (n-1) + 2^0$ has $m + 1$ blocks: the first $m$ blocks $I_1(n), \dots, I_m(n)$ are identical to those of $n - 1$, and the final block is the singleton $I_{m+1}(n) = \{n - 1\}$ with exponent $e_{m+1} = 0$.
+
+By inductive invariant~(2) at stage $n - 1$, $L_{n-1}(n-2) = k - 1 \ge 1$, so the odd-stage rule is well-defined. Growing one child from a leaf at depth $n - 2$ to depth $n - 1$ yields:
+\begin{itemize}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Support and top depth:} No vertex is created at depth $\ge n$, so (1) holds. Since $L_{n-1}(n-1) = P_{n-1}(n-1) = 0$ by (1) at $n-1$, we obtain $L_n(n-1) = 1$ and $P_n(n-1) = 0$, proving (2).
+  \item \emph{Block slot totals:} Depths $d < n - 2$ are untouched, preserving~\eqref{eq:block-inv} on $I_1(n), \dots, I_{m-1}(n)$. At depth $n - 2 \in I_m(n)$, $L$ decreases by $1$ and $P$ increases by $1$, so $S(n, n-2) = S(n-1, n-2) - (k-1) + (k-2) = S(n-1, n-2) - 1$. Hence the slot sum on $I_m(n)$ drops from $(k-2)k^{e_m} + 1$ to $(k-2)k^{e_m}$. On the new final block $I_{m+1}(n) = \{n-1\}$, we have $S(n, n-1) = (k-1)\cdot 1 = (k-2)k^0 + 1$, proving (3).
+  \item \emph{Vertex count:} $N(n) = N(n-1) + 1 = a_k(n-1) + k^0 = a_k(n)$, proving (4).
+\end{itemize}
+
+\emph{Case 2: $n$ is even.} Let $r = \nu_2(n) \ge 1$ and set $M := \theta(n) = n - 2^r$. Because $2^{r+1} \mid M$, we may write $M = \sum_{j=1}^{p} 2^{e_j}$ with $e_1 > \dots > e_p > r$ (with $p = 0$ if $M = 0$). Then:
+\begin{itemize}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item The binary expansion of $n = M + 2^r$ has $p + 1$ blocks: prefix blocks $I_1, \dots, I_p$ partitioning $[0, M-1]$, followed by the single final block $I_{p+1}(n) = [M, n - 1]$ of exponent $r$.
+  \item The binary expansion of $n - 1 = M + (2^r - 1) = M + \sum_{t=0}^{r-1} 2^t$ shares the exact same prefix blocks $I_1, \dots, I_p$ on $[0, M-1]$, followed by $r$ trailing blocks of exponents $r-1, r-2, \dots, 1, 0$ partitioning $[M, n - 2]$.
+\end{itemize}
+
+By inductive invariant~(1) at stage $n - 1$, all unfilled vertices of stage $n - 1$ lie in $[0, n - 2]$. Under the even-stage rule with threshold $\theta(n) = M$:
+\begin{itemize}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \emph{Prefix blocks $[0, M-1]$:} All depths $d < M$ are unchanged, so every prefix block $I_j$ ($1 \le j \le p$) retains its slot sum $(k-2)k^{e_j}$.
+  \item \emph{New vertices created:} Every available slot at depth $d \in [M, n-2]$ spawns one new leaf at depth $d + 1 \in [M+1, n-1]$. Using inductive invariant~(3) on the $r$ trailing blocks of $n - 1$, the number of newly created vertices is
+  \begin{equation}\label{eq:deltaN}
+    \Delta N = \sum_{d = M}^{n-2} S(n-1, d) = \left(\sum_{t=0}^{r-1} (k-2)\,k^t\right) + 1 = (k-2)\,\frac{k^r - 1}{k - 1} + 1.
+  \end{equation}
+  Simplifying~\eqref{eq:deltaN} yields
+  \[
+    \Delta N = \frac{(k-2)(k^r - 1) + (k - 1)}{k - 1} = \frac{k^{r+1} - 2k^r + 1}{k - 1} = k^r - \frac{k^r - 1}{k - 1},
+  \]
+  which matches~\eqref{eq:diff} identically! (For $k = 2$, $\Delta N = 0 + 1 = 1 = a_2(n) - a_2(n-1)$ directly.) Hence $N(n) = N(n-1) + \Delta N = a_k(n-1) + \Delta N = a_k(n)$, proving (4).
+  \item \emph{Support and top depth:} Since $S(n-1, d) = 0$ for $d \ge n - 1$, no vertex is created at depth $\ge n$, establishing (1). Because $n - 1$ is odd, inductive invariant~(2) gives $L_{n-1}(n-2) = 1$ and $P_{n-1}(n-2) = 0$, so $S(n-1, n-2) = k - 1$. Since $n - 2 \ge M$, depth $n - 1$ receives $L_n(n-1) = S(n-1, n-2) = k - 1$ new leaves and $P_n(n-1) = 0$, proving (2).
+  \item \emph{Final block $[M, n-1]$:} At stage $n$, $L_n(M) = 0$, $P_n(d) = 0$ for all $d \ge M$, and each of the $\Delta N$ newly created leaves in $[M+1, n-1]$ carries $k - 1$ available slots. Therefore, using~\eqref{eq:deltaN},
+  \[
+    \sum_{d = M}^{n-1} S(n, d) = (k - 1)\,\Delta N = (k - 2)(k^r - 1) + (k - 1) = (k - 2)\,k^r + 1,
+  \]
+  proving (3).
+\end{itemize}
+This completes the induction and proves Rascoe's conjecture for all $k \ge 3$ (and $k = 2$) and all $n \ge 1$.
+\end{proof}
+
+\begin{table}[!htbp]
+\centering
+\caption{Evolution of available child slots $S(n, d)$, dyadic block sums, and total vertices $N(n) = a_4(n)$ for $k = 4$ ($1 \le n \le 8$).}
+\label{tab:evolution}
+\begin{tabularx}{\linewidth}{cllXc}
+\toprule
+$n$ & Binary & Dyadic Blocks $[B_{j-1}, B_j-1]$ & Nonzero Slots $\{d : S(n,d)\}$ & $N(n) = a_4(n)$ \\
+\midrule
+1 & $0001_2$ & $[0,0]$ & $\{0:3\}$ & $1$ \\
+2 & $0010_2$ & $[0,1]$ & $\{1:9\}$ & $4$ \\
+3 & $0011_2$ & $[0,1],\, [2,2]$ & $\{1:8,\ 2:3\}$ & $5$ \\
+4 & $0100_2$ & $[0,3]$ & $\{2:24,\ 3:9\}$ & $16$ \\
+5 & $0101_2$ & $[0,3],\, [4,4]$ & $\{2:24,\ 3:8,\ 4:3\}$ & $17$ \\
+6 & $0110_2$ & $[0,3],\, [4,5]$ & $\{2:24,\ 3:8,\ 5:9\}$ & $20$ \\
+7 & $0111_2$ & $[0,3],\, [4,5],\, [6,6]$ & $\{2:24,\ 3:8,\ 5:8,\ 6:3\}$ & $21$ \\
+8 & $1000_2$ & $[0,7]$ & $\{3:72,\ 4:24,\ 6:24,\ 7:9\}$ & $64$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Exact Analysis of the Literal Leaf-Only Variant}
+
+To reconcile our proof with the Lean~4 refutation in \href{https://github.com/lefttosolve2/open-math-agents/pull/35304}{PR \#35304}, we record the exact behavior of the strict leaf-only reading, in which partial vertices ($P_n$) never receive additional children at even stages.
+
+\begin{proposition}[First Divergence of the Strict Leaf-Only Rule]\label{prop:literal}
+Under the strict leaf-only rule (omitting $P_n$ from even-stage expansion), the vertex count $N_{\mathrm{lit}}(n)$ agrees with $a_k(n)$ for $n \in \{1, 2, 3\}$ and diverges at $n = 4$ for every $k \ge 3$:
+\[
+N_{\mathrm{lit}}(4) = k^2 - k + 2 = a_k(4) - (k - 2) < a_k(4).
+\]
+\end{proposition}
+\begin{proof}
+At $n = 1$, $N_{\mathrm{lit}}(1) = 1$ (one leaf at depth $0$). At $n = 2$, the root grows $k - 1$ leaves at depth $1$, so $N_{\mathrm{lit}}(2) = k$. At $n = 3$, one leaf at depth $1$ grows $1$ child at depth $2$, leaving $k - 2$ leaves at depth $1$, $1$ partial vertex at depth $1$, and $1$ leaf at depth $2$, with $N_{\mathrm{lit}}(3) = k + 1$. At $n = 4$, $\theta(4) = 0$; expanding only the $(k - 2) + 1 = k - 1$ strict leaves adds $(k - 1)^2$ children, giving
+\[
+N_{\mathrm{lit}}(4) = (k + 1) + (k - 1)^2 = k^2 - k + 2.
+\]
+The missing $k - 2$ vertices are precisely the unused child slots of the single partial vertex at depth $1$ (giving $8$ instead of $9$ for $k = 3$, and $14$ instead of $16$ for $k = 4$).
+\end{proof}
+
+\section{Computational Verification and Formalization Notes}
+
+We verified every clause of Theorem~\ref{thm:main} (depth support, exact top-depth leaf count, exact dyadic block slot totals, and $N(n) = a_k(n)$) as well as Proposition~\ref{prop:literal} via an independent Python simulation (\texttt{verify.py}) across all bases $k \in \{2, 3, 4, 5, 6, 7, 8, 10\}$ and all stages $1 \le n \le 1024$ with zero discrepancies.
+
+Because Definition~\ref{def:process} encodes the tree state purely via finite maps $L_n, P_n : \mathbb{N} \to \mathbb{N}$, Theorem~\ref{thm:main} translates directly into a corrected Lean~4 formalization for \href{https://lefttosolve.com/p/oeis-a000695}{\texttt{oeis-a000695}} replacing the leaf-only transition in \texttt{statements/oeis-a000695.lean}. In particular, once the state tracks both leaves ($k-1$ slots) and partial vertices ($k-2$ slots), the proof reduces to elementary arithmetic on \texttt{Nat.digits 2 n} and geometric sums over \texttt{Finset.range}.
+
+\begin{thebibliography}{9}
+\bibitem{oeisA000695}
+OEIS Foundation Inc., \emph{Entry A000695: Moser--de Bruijn sequence}, The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org/A000695}.
+
+\bibitem{lefttosolveA000695}
+Left to Solve, \emph{Problem \texttt{oeis-a000695} (OEIS A000695) and Community Statement Review}, \url{https://lefttosolve.com/p/oeis-a000695}.
+
+\bibitem{omarepo}
+Left to Solve Contributors, \emph{Open Math Agents Repository} and \emph{Pull Request \#35304}, GitHub, \url{https://github.com/lefttosolve2/open-math-agents} and \url{https://github.com/lefttosolve2/open-math-agents/pull/35304}.
+
+\bibitem{moser1962}
+L. Moser, \emph{An application of generating series}, Mathematics Magazine \textbf{35} (1962), no.~1, 37--38.
+
+\bibitem{allouche1992}
+J.-P. Allouche and J. Shallit, \emph{The ring of $k$-regular sequences}, Theoretical Computer Science \textbf{98} (1992), no.~2, 163--197.
+\end{thebibliography}
+
+\end{document}
