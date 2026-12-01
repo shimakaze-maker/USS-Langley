@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\hypersetup{
+  pdftitle={A Winding-Number Proof of the Recurrence for Four-Displacement Permutations},
+  pdfauthor={Technical note prepared with Codex for @shimakaze-maker}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{A Winding-Number Proof of the Recurrence\protect\\
+  for Four-Displacement Permutations}
+\author{Technical note prepared with Codex for \texttt{@shimakaze-maker}}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+OEIS A000382 describes a sequence obtained by dividing by four the number
+of permutations of a cyclic group whose forward displacements belong to
+$\{0,1,2,3\}$, and lists a conjectured recurrence with constant term $-2$.
+The combinatorial sequence has constant term $-1$ in that recurrence.
+We classify the permutations by total forward displacement. The middle
+two classes are equinumerous, and each is counted by the number of labeled
+cyclic binary words with no three consecutive zeros. This gives an
+all-indices proof, an enumeration by the number of moved points in the
+winding-one class, and explicit counterexamples at $n=7$ and $n=8$.
+\end{abstract}
+
+\section{The conjecture}
+
+For $n\ge4$, let $P_n$ be the set of permutations of $\Z/n\Z$ such that
+$\pi(i)-i\pmod n$ has a representative in $\{0,1,2,3\}$ for every $i$.
+Write $a_n=|P_n|/4$. This is the combinatorial definition in OEIS A000382,
+which refers to column four of the triangle A008305. The Left to Solve
+entry asks about the recurrence $a_n=a_{n-1}+a_{n-2}+a_{n-3}-2$.
+Its reviewed Lean statement uses the sequence from a matrix program in the
+OEIS entry. We use the permutation definition throughout.\ \cite{oeis,triangle,desk}
+
+Mendelsohn gave an exact formula for $|P_n|$ in 1961. A Left to Solve
+review report by \texttt{lmnico} also records the corrected recurrence
+and a Lean formalization. We give a direct proof using the unique
+nontrivial cycle of a permutation of winding one.\ \cite{mendelsohn,review}
+
+\section{Classification by total displacement}
+
+For $\pi\in P_n$, let $d_i\in\{0,1,2,3\}$ be the unique representative
+of its displacement at $i$. Summing the equality $\pi(i)\equiv i+d_i$
+over all residues shows that $n$ divides $\sum_i d_i$. Thus the winding
+number $w(\pi)=n^{-1}\sum_i d_i$ belongs to $\{0,1,2,3\}$.
+
+\begin{theorem}\label{thm:count}
+Let $t_0=3$, $t_1=1$, $t_2=3$, and $t_{m+3}=t_{m+2}+t_{m+1}+t_m$ for
+$m\ge0$. For every $n\ge4$, the respective numbers of permutations in
+$P_n$ with winding $0,1,2,3$ are $1,t_n,t_n,1$. In particular,
+\[
+  a_n=\frac{1+t_n}{2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Winding zero forces every $d_i=0$. Winding three forces every $d_i=3$.
+The map $\pi\mapsto\tau$, where $\tau(i)=3-\pi(-i)$ in $\Z/n\Z$, is an
+involution on $P_n$. Its displacement at $i$ is $3-d_{-i}$, so it
+exchanges winding one and winding two.
+
+Suppose that $w(\pi)=1$. Each nontrivial cycle of $\pi$ contributes a
+positive multiple of $n$ to the displacement sum. Indeed, the displacements
+on the cycle are positive and sum to zero modulo $n$. The total displacement
+is $n$, so there is exactly one nontrivial cycle. Lift the cycle to the
+integer line starting from any of its points. Its positive steps add to $n$,
+so the lift traverses its points in forward circular order exactly once.
+Consecutive points have gaps of length at most three.
+
+Conversely, given any nonempty subset of $\Z/n\Z$ with all forward circular
+gaps at most three, send each point to its successor in the subset and fix
+the other points. The subset has at least two points since $n\ge4$. This
+permutation has winding one. The subset can be recovered as the set of
+moved points, establishing a bijection.
+
+Encode the subset by its indicator word on $n$ labeled positions. The gap
+condition is equivalent to having no run of three zeros, including across
+the boundary. The number of trailing zeros after a position has possible
+values $0,1,2$. Reading a one resets the state to zero, and reading a zero
+increments it when the result is at most two. The matrix of allowed
+transitions, with the previous state indexing the row, is
+\[
+  M=\begin{pmatrix}1&1&0\\1&0&1\\1&0&0\end{pmatrix}.
+\]
+Every allowed word has a one, so it specifies a unique cyclic sequence of
+states. Conversely, a closed walk of length $n$ at the boundary before the
+first labeled position determines the word, since each transition has a
+unique label. The boundary is fixed, so rotations are counted according to
+their positions on the labeled circle. The number of words is $\tr(M^n)$.
+
+Direct multiplication gives $M^3=M^2+M+I$. Taking traces after multiplying
+by $M^m$ shows that $\tr(M^n)$ obeys the recurrence for $t_n$, and the
+traces of $I$, $M$, and $M^2$ are $3$, $1$, and $3$. This proves the
+class counts. Every $t_n$ is odd by induction, so $|P_n|=2+2t_n$ is
+divisible by four.
+\end{proof}
+
+\begin{corollary}
+For $n\ge4$ and $1\le k\le n$, the number of winding-one permutations in
+$P_n$ with exactly $k$ moved points is
+\[
+  \frac{n}{k}\,[z^n](z+z^2+z^3)^k.
+\]
+The same expression counts winding-two permutations with exactly $k$
+points whose displacement is less than three.
+\end{corollary}
+
+\begin{proof}
+Distinguish one moved point in a winding-one permutation. Each such
+marked permutation is determined by the label of the marked point and
+the ordered $k$ gaps from that point around the circle. The gaps lie in
+$\{1,2,3\}$ and sum to $n$. There are $n$ choices of label and the displayed
+coefficient counts the gap lists. Each permutation appears with $k$
+different marks. The involution in Theorem~\ref{thm:count} converts
+positive displacements to displacements below three.
+\end{proof}
+
+\section{The recurrence and its counterexamples}
+
+Substituting $t_n=2a_n-1$ into the trace recurrence gives
+\begin{equation}\label{eq:recurrence}
+  a_n=a_{n-1}+a_{n-2}+a_{n-3}-1\qquad(n\ge7).
+\end{equation}
+The first four terms are $a_4=6$, $a_5=11$, $a_6=20$, and $a_7=36$.
+The conjectured value at $n=7$ is $20+11+6-2=35$. The discrepancy also
+occurs at $n=8$, the first index of the site's Lean statement. The
+permutation count gives $a_8=66$, while the conjectured formula yields
+$36+20+11-2=65$. This is also the first difference between the permutation
+counts and the listed A000382 terms.\ \cite{oeis,desk}
+
+\begin{center}
+\begin{tabular}{r r r r r r}
+\toprule
+$n$ & Winding $1$ & Winding $2$ & $|P_n|$ & $a_n$ & OEIS A000382 \\
+\midrule
+4 & 11  & 11  & 24  & 6   & 6 \\
+5 & 21  & 21  & 44  & 11  & 11 \\
+6 & 39  & 39  & 80  & 20  & 20 \\
+7 & 71  & 71  & 144 & 36  & 36 \\
+8 & 131 & 131 & 264 & 66  & 65 \\
+9 & 241 & 241 & 484 & 121 & 119 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The accompanying Python script enumerates allowed placements row by row
+and checks the four class counts for $4\le n\le12$. The totals in this
+range agree with column four of A008305.\ \cite{triangle}
+The Lean file verifies
+the two counterexamples by computing the counts for $4\le n\le8$. For each
+row the enumerator chooses one of the four displacements, keeping only
+columns unused by earlier rows. At depth $n$ the images are distinct and
+form a permutation. Every admissible permutation has exactly one branch
+because its displacements are unique. The proof of the all-indices
+recurrence is given above.
+
+\begin{thebibliography}{9}
+
+\bibitem{oeis}
+OEIS Foundation Inc., \emph{A000382, Restricted permutations}.
+\href{https://oeis.org/A000382}{Entry} and
+\href{https://oeis.org/A000382/b000382.txt}{table of terms}.
+
+\bibitem{triangle}
+OEIS Foundation Inc., \emph{A008305, Permutations with restricted displacements}.
+\url{https://oeis.org/A008305}
+
+\bibitem{desk}
+Left to Solve, \emph{A000382, Restricted permutations}, problem and statement review.
+\url{https://lefttosolve.com/p/oeis-a000382}
+
+\bibitem{mendelsohn}
+N. S. Mendelsohn, \emph{Permutations with Confined Displacements},
+Canadian Mathematical Bulletin \textbf{4} (1961), 29--38, formula (4).
+\href{https://doi.org/10.4153/CMB-1961-005-4}{doi:10.4153/CMB-1961-005-4}.
+
+\bibitem{review}
+\texttt{lmnico}, \emph{Review of A000382 and a formalization of the corrected recurrence},
+Open Math Agents issue \#114161, 29 November 2026.
+\url{https://github.com/lefttosolve2/open-math-agents/issues/114161}
+
+\end{thebibliography}
+\end{document}
