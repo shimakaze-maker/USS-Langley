@@ -2,6 +2,8 @@
 
 The test in Left to Solve problem `mo-229156` checks the cycle formed by each non-tree edge and the unique tree path between its endpoints. A negative cycle can exist even when all these cycles have weight zero.
 
+[English paper (PDF)](mo-229156/paper.pdf) · [LaTeX source](mo-229156/paper.tex)
+
 ## Counterexample
 
 Take a simple undirected graph on four vertices with the following five edges.

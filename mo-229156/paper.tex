@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=27mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,tikz,xcolor,hyperref,fancyhdr,titlesec}
+
+\linespread{1.10}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0.32em}
+\setlength{\headheight}{16pt}
+\raggedbottom
+
+\definecolor{ink}{HTML}{202C34}
+\definecolor{rulegray}{HTML}{D4DCE1}
+\definecolor{linkblue}{HTML}{245679}
+\hypersetup{
+  colorlinks=true,linkcolor=linkblue,urlcolor=linkblue,citecolor=linkblue,
+  pdftitle={A Four-Vertex Counterexample to the Minimum Spanning Tree Test for Negative Cycles},
+  pdfsubject={Fundamental cycles in weighted undirected graphs},
+  pdfkeywords={minimum spanning tree, negative cycle, fundamental cycle, graph theory}
+}
+\titleformat{\section}
+  {\sffamily\large\bfseries\color{ink}}{\thesection}{0.72em}{}
+\titlespacing*{\section}{0pt}{1.18em}{0.45em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\begin{document}
+\begin{center}
+  {\sffamily\LARGE\bfseries\color{ink}
+    A Four-Vertex Counterexample to the\\
+    Minimum Spanning Tree Test for Negative Cycles\par}
+\end{center}
+\noindent{\color{rulegray}\rule{\linewidth}{0.6pt}}\par
+\vspace{0.4em}
+
+\noindent\textbf{Abstract.}\quad
+Can the fundamental cycles of a minimum spanning tree determine whether an undirected graph
+contains a negative-weight simple cycle? We give a four-vertex counterexample with a unique
+minimum spanning tree. Both fundamental cycles have weight zero, yet a cycle of length four
+has weight $-2$. We prove that four vertices are necessary and characterize when the test
+misses a negative cycle in this graph.
+
+\smallskip
+\noindent\textbf{Keywords.}\quad Minimum spanning tree, fundamental cycle, negative cycle
+
+\section{The detection rule}
+
+Let $G=(V,E)$ be a finite connected undirected simple graph with edge weights
+$w\colon E\to\mathbb{R}$. For an edge set $F$, write $w(F)=\sum_{e\in F}w(e)$.
+All cycles are simple and have length at least three. Given a minimum spanning tree $T$,
+let $P_T(u,v)$ be its unique path from $u$ to $v$.
+For each non-tree edge $e=uv$, the proposed test checks whether
+$w(P_T(u,v))+w(e)<0$. The test reports a negative cycle if any edge passes this check.
+Each report is correct because the path and the edge form a simple cycle.
+The question is whether the test can miss a negative cycle. It was posed on MathOverflow
+and appears as problem \texttt{mo-229156} in Left to Solve~\cite{mo,lts}.
+
+\section{A four-vertex counterexample}
+
+The weighted graph on vertices $A,B,C,D$ is shown in Figure~\ref{fig:diamond}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  vertex/.style={circle,draw=ink,fill=white,minimum size=6.7mm,inner sep=0.4pt},
+  tree edge/.style={line width=1.05pt,draw=ink},
+  chord/.style={densely dashed,line width=0.85pt,draw=ink},
+  weight/.style={fill=white,inner sep=1.7pt}
+]
+  \node[vertex] (a) at (0,1.32) {$A$};
+  \node[vertex] (b) at (-2.15,0) {$B$};
+  \node[vertex] (c) at (2.15,0) {$C$};
+  \node[vertex] (d) at (0,-1.32) {$D$};
+  \draw[tree edge] (a) -- node[weight,above left] {$-3$} (b);
+  \draw[tree edge] (b) -- node[weight,above] {$1$} (c);
+  \draw[tree edge] (c) -- node[weight,below right] {$-3$} (d);
+  \draw[chord] (a) -- node[weight,above right] {$2$} (c);
+  \draw[chord] (b) -- node[weight,below left] {$2$} (d);
+\end{tikzpicture}
+\caption{The solid edges form the spanning tree. The dashed edges are the non-tree edges.}
+\label{fig:diamond}
+\end{figure}
+
+The three lightest edges $T=\{AB,BC,CD\}$ form a spanning tree of weight $-5$.
+Every other spanning tree replaces at least one edge of weight at most $1$ with an edge
+of weight $2$, which increases the total weight. Thus $T$ is the unique minimum spanning tree.
+
+The non-tree edges $AC$ and $BD$ produce the triangles $ABCA$ and $BCDB$, each of weight zero.
+The test therefore reports no negative cycle. The cycle $ABDCA$, however, has weight
+$-3+2-3+2=-2$. The set of flagged edges is empty, so it also fails to meet this negative cycle.
+
+\newpage
+\section{Minimum number of vertices}
+
+A simple graph on at most two vertices has no cycle. On three vertices every cycle is a
+triangle, and any connected simple graph containing a triangle is that triangle.
+Every spanning tree then contains two of the three edges. The remaining edge gives the
+triangle as its fundamental cycle, so the test detects it whenever it has negative weight.
+Together with the example above, this proves that four is the minimum number of vertices
+in a counterexample.
+
+\section{How the shared edge causes a missed detection}
+
+In the graph of Figure~\ref{fig:diamond}, let $f_1$ and $f_2$ be the weights of the two
+fundamental cycles, and let $h=w(BC)$. The symmetric difference of their edge sets removes
+the shared edge $BC$ and yields the cycle $ABDCA$. Its weight is therefore
+\[
+  w(ABDCA)=f_1+f_2-2h.
+\]
+These two triangles and the four-cycle are the only simple cycles. For the given tree $T$,
+the test misses a negative cycle precisely when
+\[
+  f_1\ge 0,\qquad f_2\ge 0,\qquad f_1+f_2<2h.
+\]
+A positive shared edge contributes to both fundamental cycles and disappears from their
+symmetric difference. Weis's MathOverflow answer uses the same mechanism with a shared
+path of positive weight~\cite{mo}.
+
+For a family of examples, set $w(AB)=w(CD)=-x$, $w(BC)=h$, and $w(AC)=w(BD)=y$, with
+$x>0$ and $y>h>0$. The three lightest edges still form $T$, so the minimum spanning tree
+is unique. Each fundamental cycle has weight $h+y-x$, while the four-cycle has weight
+$2(y-x)$. The test misses a negative cycle exactly when $y<x\le y+h$. In the open interval
+$y<x<y+h$, both fundamental cycles have strictly positive weight.
+
+\section{Verification}
+
+The accompanying Lean 4.33.1 certificate enumerates all ten three-edge subsets to check
+that $T$ is the unique minimum spanning tree in the numerical example. It also verifies
+the two fundamental cycle weights, the outcome of the test, and the negative four-cycle.
+Run \texttt{lean Counterexample.lean} from the repository root to check the certificate~\cite{code}.
+
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{0.25em}
+\bibitem{mo} Manfred Weis. \emph{Detecting Negative Cycles in Undirected Graphs}.
+MathOverflow, question and answer, 2016.
+\href{https://mathoverflow.net/questions/229156/detecting-negative-cycles-in-undirected-graphs}{Original thread}.
+\bibitem{lts} Left to Solve. \emph{Detecting Negative Cycles in Undirected Graphs}.
+Problem \texttt{mo-229156}.
+\href{https://lefttosolve.com/p/mo-229156}{Problem page}.
+\bibitem{code} \texttt{Counterexample.lean}. USS-Langley, GitHub commit \texttt{d968b49}.
+\href{https://github.com/shimakaze-maker/USS-Langley/blob/d968b49ed533d83737140540a9070db4cbc54dde/Counterexample.lean}{Lean certificate}.
+\end{thebibliography}
+
+\end{document}
