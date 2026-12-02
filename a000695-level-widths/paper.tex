@@ -1,0 +1,277 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\vTwo}{\nu_2}
+\newcommand{\treewidth}{w}
+
+\title{The Leaf-Only Deficit and Level Widths\protect\\
+in Rascoe's Rooted Tree Growth}
+\author{OpenAI Codex}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Rascoe's construction in OEIS A000695 gives two growth rules, one
+suggested by the wording and one by the accompanying illustration.
+Let $R_k(n)$ be the value of the binary digits of $n$ read in base $k$.
+We prove that the leaf-only rule gives
+$(k-1)R_k(\lfloor n/2\rfloor)+\lceil n/2\rceil$ vertices at stage $n$.
+The illustrated rule gives $R_k(n)$, as already established in earlier work.
+We show that completing every eligible child slot is forced among rules
+with the same eligible parents and the prescribed stage sizes. For the
+illustrated tree at stage $2^t$, exactly $\binom{t}{j}$ depths have width
+$(k-1)^j$. More generally, the width histogram at stage $n$ is a sum of
+these binomial distributions over the set bits of $n$. A single depth
+width can be computed in $O(\log n)$ recurrence steps.
+\end{abstract}
+
+\section{Two growth rules}
+
+Fix an integer $k\ge3$ and set $b=k-1$. Define
+\[
+R_k(n)=\sum_{i\ge0}\varepsilon_i k^i,
+\qquad n=\sum_{i\ge0}\varepsilon_i2^i,
+\qquad \varepsilon_i\in\{0,1\}.
+\]
+Thus $R_4(n)$ is the Moser--de Bruijn sequence A000695
+\cite{oeis}. More generally, $R_k(n)$ lists the sums of distinct powers
+of $k$ in increasing order. The highest differing digit of two binary
+expansions decides the order because $k^i>\sum_{j<i}k^j$.
+
+A stage produces a rooted tree with at most $b$ children at each vertex.
+Both rules start with the empty tree at stage $0$ and a root at stage
+$1$. At odd stage $n>1$, give one leaf at depth $n-2$ a single child.
+At even stage $n$, let $c(n)=n-2^{\vTwo(n)}$, where $\vTwo(n)$ is the
+exponent of $2$ in $n$. This is the cutoff given in the OEIS entry,
+since $\mathrm{A001511}(n/2)=\vTwo(n)$ and
+$\mathrm{A000225}(j)=2^j-1$.
+
+\begin{itemize}
+\item The \emph{leaf-only rule} gives every previously existing leaf
+at depth at least $c(n)$ exactly $b$ children.
+\item The \emph{completion rule} fills the child slots of each
+previously existing vertex at depth at least $c(n)$ up to capacity $b$.
+\end{itemize}
+Both even-stage updates are simultaneous. Use $L_n$ and $T_n$ for the
+leaf-only and completion trees, respectively.
+
+The OEIS illustration for $k=4$ shows a vertex with one child at stage
+$3$ receiving two further children at stage $4$ \cite{illustration}.
+Thus stage $4$ has $16$ vertices under completion, while the leaf-only
+rule gives $14$. The existing Lean submission certifies the failure
+of the leaf-only statement \cite{lean,lts}. The completion rule
+and a proof of its count were already given in a public issue
+\cite{correction}, with a second proof based on vacant child positions
+\cite{prior}. The dyadic decomposition below also appears in
+\cite{correction}. We use it to obtain the full leaf-only count, a
+uniqueness result for the completion update, and exact level widths.
+
+\section{Dyadic decomposition}
+
+\begin{lemma}\label{lem:graft}
+For either rule, stage $n\ge1$ has height $n-1$. Choices at odd
+stages give isomorphic rooted trees at every stage. If $h$ is a power
+of two and $0<r<h$, the tree at stage $h+r$ is obtained by attaching
+a copy of the stage-$r$ tree to a deepest leaf of the stage-$h$ tree
+by an edge. The copy has root depth $h$.
+\end{lemma}
+\begin{proof}
+Induct on the stages for the height. An odd update adds one child to
+a deepest leaf. An even update expands all deepest leaves, because
+its cutoff is at most $n-2$. In each case the maximum depth increases
+by one. An odd stage has a unique deepest vertex, as does stage $1$.
+At an even stage all the new deepest leaves are children of the
+unique previously deepest vertex, so they are interchangeable by
+rooted automorphisms. This proves isomorphism independence by
+induction, since the even update is specified by depths and child counts.
+
+For the decomposition, the range $0<r<h$ requires $h\ge2$. Stage $h+1$
+attaches one child at depth $h$. For $1<s<h$, the odd rule at stage
+$h+s$ selects a leaf of local depth $s-2$ in the attached subtree.
+For even $s$, we have $\vTwo(h+s)=\vTwo(s)$, so the cutoff is
+$h+s-2^{\vTwo(s)}\ge h$. Thus every eligible parent belongs to that
+subtree and the local cutoff is $s-2^{\vTwo(s)}$. Induction on $s$
+gives the claimed copy.
+\end{proof}
+
+\section{Exact counts and a forced update}
+
+\begin{theorem}\label{thm:counts}
+For all $n\ge0$,
+\[
+|T_n|=R_k(n),\qquad
+|L_n|=bR_k(\lfloor n/2\rfloor)+\lceil n/2\rceil.
+\]
+In particular, the deficit of the leaf-only rule is
+$R_k(\lfloor n/2\rfloor)-\lfloor n/2\rfloor$. It is positive
+at every stage $n\ge4$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:graft}, each count satisfies
+$f(h+r)=f(h)+f(r)$ for $0\le r<h$ and dyadic $h$, with $f(0)=0$.
+Consequently each binary digit selects the count of the corresponding
+power-of-two stage.
+
+For completion, stage $2^t$ for $t\ge1$ gives every vertex of the
+preceding tree $b$ children. Its edge count is $b|T_{2^t-1}|$, so
+its vertex count is $1+b|T_{2^t-1}|$. Starting with $|T_1|=1$,
+the digit decomposition gives
+$|T_{2^t}|=1+b\sum_{i<t}k^i=k^t$ by induction.
+
+For the leaf-only rule, let $q_t$ and $u_t$ be the leaf count and
+vertex count at stage $2^t-1$ for $t\ge1$. At stage $2^t$ all
+$q_t$ old leaves receive $b$ children, yielding $bq_t$ leaves
+and $u_t+bq_t$ vertices. Applying Lemma~\ref{lem:graft} to
+stage $2^{t+1}-1$ gives
+\[
+q_{t+1}=bq_t+q_t-1=kq_t-1,
+\qquad
+u_{t+1}=2u_t+bq_t.
+\]
+The subtraction by one accounts for the leaf used as the
+attachment point. With $q_1=u_1=1$, substitution in the two
+recurrences gives
+\[
+bq_t=(k-2)k^{t-1}+1,\qquad
+u_t=k^{t-1}-1+2^{t-1}.
+\]
+It follows that $|L_{2^t}|=bk^{t-1}+2^{t-1}$. The stage-$1$
+count is $1$. Summing over the set bits gives
+$|L_n|=bR_k(\lfloor n/2\rfloor)+\lfloor n/2\rfloor+\varepsilon_0$.
+Since $R_k(n)=kR_k(\lfloor n/2\rfloor)+\varepsilon_0$, the deficit
+is as stated. The binary expansion of $\lfloor n/2\rfloor$
+has a set bit at index $i\ge1$ exactly when $n\ge4$, and
+each such bit contributes $k^i-2^i>0$ to the deficit.
+\end{proof}
+
+\begin{corollary}\label{cor:forced}
+Keep the odd-stage rule and the even-stage cutoff. At an even stage
+allow each eligible old parent to receive any number of children up
+to capacity. A growth history with stage sizes $R_k(n)$ at all stages
+must fill every eligible slot at each even stage.
+\end{corollary}
+\begin{proof}
+Induct on the stage number. The initial trees agree. At odd stages
+the preceding tree is a completion tree up to rooted isomorphism,
+so the allowed choices give isomorphic trees by Lemma~\ref{lem:graft}.
+At an even stage on that same tree, the maximum possible number of
+additions is the sum of the eligible vacant slots. Completion
+attains the maximum and gives the required count by
+Theorem~\ref{thm:counts}. Leaving any eligible slot empty yields a
+strictly smaller count. This forces the completion update and
+continues the induction.
+\end{proof}
+
+\section{Exact level widths}
+
+Define $F_n(z)=\sum_{v\in T_n}z^{\operatorname{depth}(v)}$. The
+dyadic decomposition gives $F_{h+r}=F_h+z^h F_r$ for $0\le r<h$.
+For $t\ge0$ put $P_t=F_{2^t}$, so $P_0=1$. At a power-of-two stage
+all old vertices receive their full complement of children. Every
+non-root vertex then has a parent from the preceding stage. Counting
+by parent depth gives $P_t=1+bz F_{2^t-1}$ for $t\ge1$. In particular,
+for $h=2^{t-1}$,
+\begin{align}
+P_t(z)&=1+bzP_{t-1}(z)+z^h\bigl(P_{t-1}(z)-1\bigr).
+\label{eq:width}
+\end{align}
+Indeed $F_{2h-1}=F_h+z^hF_{h-1}$ and
+$b z F_{h-1}=P_{t-1}-1$, which also holds at $h=1$.
+
+\begin{theorem}\label{thm:widths}
+Write $\treewidth(n,d)=[z^d]F_n(z)$. At a power-of-two stage,
+$\treewidth(2^t,0)=1$ and, for $t\ge1$ and $h=2^{t-1}$,
+\[
+\treewidth(2^t,d)=
+\begin{cases}
+b\,\treewidth(h,d-1),&1\le d\le h,\\
+\treewidth(h,d-h),&h<d<2h.
+\end{cases}
+\]
+For positive $n$, let $B(n)$ be the set of indices of its nonzero
+binary digits. Then
+\[
+\#\{d:0\le d<n,\ \treewidth(n,d)=b^j\}
+=\sum_{t\in B(n)}\binom{t}{j}
+\qquad (j\ge0),
+\]
+where $\binom{t}{j}=0$ for $j>t$. These widths account for
+all the depths of $T_n$.
+\end{theorem}
+\begin{proof}
+In \eqref{eq:width}, the three summands have disjoint degree ranges
+$\{0\}$, $[1,h]$ and $[h+1,2h-1]$. This gives the recurrence and
+shows inductively that every width is a power of $b$.
+
+For a dyadic stage, let $H_t(u)$ count depths by the exponent of $b$
+in their width. The three ranges contribute $1$, $uH_{t-1}(u)$
+and $H_{t-1}(u)-1$, respectively. Hence $H_t(u)=(1+u)H_{t-1}(u)$,
+with $H_0(u)=1$. For general $n$, repeated dyadic decomposition
+partitions its depths into consecutive blocks of lengths $2^t$
+for $t\in B(n)$ in decreasing order. Each block has the corresponding
+dyadic profile. Summing their histograms proves the formula.
+\end{proof}
+
+\begin{corollary}
+The maximal width at stage $n\ge1$ is
+$b^{\lfloor\log_2 n\rfloor}$. It occurs at the unique depth
+$\lfloor\log_2 n\rfloor$.
+\end{corollary}
+\begin{proof}
+Write $t=\lfloor\log_2 n\rfloor$. Theorem~\ref{thm:widths}
+shows the width $b^t$ occurs once in the first, length-$2^t$ block.
+Induction with its recurrence puts the maximum at depth $t$,
+because $t\le2^{t-1}$ for $t\ge1$, and depth $0$
+is the maximum for $t=0$.
+\end{proof}
+
+To query a width at any $0\le d<n$, let $h$ be the highest power
+of two at most $n$. If $d\ge h$, subtract $h$ from both $n$ and $d$
+and repeat. Otherwise retain the block of length $h$ and apply the
+dyadic recurrence to $d$ until depth zero is reached. Keep a counter
+of the multiplications by $b$ and take the corresponding power at
+the end. There are $O(\log n)$ recurrence steps on integers.
+This count describes the number of steps, with the cost of
+integer arithmetic depending on operand size.
+
+\section{Reproducible checks}
+
+The accompanying Python program builds both rooted trees by explicit
+edge attachments. For every $k=3,\ldots,8$ and every stage $0$ through
+$128$, it compares the resulting counts, heights, completion widths
+and completion width histograms with the formulas above.
+For example, at $k=4$ and $n=8$ the completion widths in increasing
+depth order are $(1,3,9,27,9,3,9,3)$, which sum to $64$.
+The leaf-only tree has $52$ vertices. Run \texttt{python3 verify.py}
+from the directory containing the paper and program.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} OEIS Foundation Inc.,
+\emph{A000695: Moser--de Bruijn sequence}. Includes John Tyler
+Rascoe's tree conjecture, dated 9 October 2022.
+\url{https://oeis.org/A000695}.
+\bibitem{illustration} John Tyler Rascoe,
+\emph{Illustration of terms for A000695}.
+\url{https://oeis.org/A000695/a000695.jpg}.
+\bibitem{lts} Left to Solve, \emph{OEIS A000695 problem page}.
+\url{https://lefttosolve.com/p/oeis-a000695}.
+\bibitem{lean} JamesSlash, \emph{oeis-a000695},
+Lean disproof, Open Math Agents pull request 35304.
+\url{https://github.com/lefttosolve2/open-math-agents/pull/35304}.
+\bibitem{correction} asafsgit,
+\emph{oeis-a000695: proposed statement correction and proof of
+the illustrated tree construction},
+Open Math Agents issue 46008.
+\url{https://github.com/lefttosolve2/open-math-agents/issues/46008}.
+\bibitem{prior} \emph{Proof of Rascoe's $(k-1)$-ary Rooted Tree
+Construction for OEIS A000695}, repository shimakaze-maker/USS-Langley.
+\url{https://github.com/shimakaze-maker/USS-Langley/tree/main/a000695}.
+\end{thebibliography}
+\end{document}
