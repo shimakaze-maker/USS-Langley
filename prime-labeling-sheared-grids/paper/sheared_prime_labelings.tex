@@ -1,0 +1,421 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24,78,119}
+\definecolor{accent}{RGB}{181,62,47}
+\definecolor{softbg}{RGB}{242,247,251}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lpf}{\operatorname{lpf}}
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{softbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\title{\textbf{\color{primary}Cyclically Sheared Prime Labelings of Composite-Even Planar Grid Graphs}}
+\author{Research Note \& Constructive Proof for \texttt{grid-prime-labeling}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A \emph{prime labeling} of a graph $G = (V, E)$ on $N$ vertices is a bijection $f : V \to \{1, 2, \dots, N\}$ such that $\gcd(f(u), f(v)) = 1$ for every edge $uv \in E$. Sundaram, Ponraj, and Somasundaram (2006) conjectured that every planar grid graph $P_m \times P_n$ admits a prime labeling. Prior unconditional infinite families have focused almost exclusively on prime row counts $m = p$ (Sundaram et al.\ for $n \le p$; Curran, 2022, for $p < n \le p^2$), while composite-even square grids $P_{q+1} \times P_{q+1}$ were previously known only under the restrictive conditions that $(q+1)^2 + 1$ is prime and $q \equiv 3, 9 \pmod{10}$ (Kanetkar, 2009).
+
+In this paper, we introduce a \emph{cyclically sheared column-major labeling} on $P_{q+1} \times P_n$ that aligns bipartite parity globally and confines all horizontal non-diagonal differences to the prime $q$. Combining this baseline with a loop-free, closed-form family of pairwise disjoint, parity-preserving vertex transpositions, we prove that for every odd prime $q \ge 11$ and every integer $1 \le n \le \min(q+1, \lpf(2q+1) - 1)$, where $\lpf(\cdot)$ denotes the least prime factor, the composite-even grid graph $P_{q+1} \times P_n$ admits an explicit prime labeling. As immediate consequences, we establish: (i) $P_{q+1} \times P_n$ is prime for every Sophie Germain prime $q \ge 3$ and all $1 \le n \le q + 1$, including all square grids $P_{q+1} \times P_{q+1}$; and (ii) unconditionally via Dirichlet's theorem on primes in arithmetic progressions, for every integer $N \ge 1$ there exist infinitely many composite even integers $m = q + 1$ such that $P_m \times P_n$ is prime for all $1 \le n \le N$. All constructions are verified computationally across $2{,}572$ grids ($11 \le q \le 300$) as well as on the $510 \times 510$ grid ($260{,}100$ vertices, $519{,}180$ edges), extending well beyond the $115 \times 115$ search frontier.
+\end{abstract}
+
+\section{Introduction and Relation to Prior Results}
+
+The study of prime labelings of graphs, conceived by Entringer and first published by Tout, Dabboucy, and Howalla (1982), asks whether the vertices of a finite graph $G$ on $N$ vertices can be bijectively assigned the integers $\{1, 2, \dots, N\}$ so that adjacent vertices always receive coprime labels. For the planar grid graph $P_m \times P_n$ with vertex set $V = \{0, 1, \dots, m-1\} \times \{0, 1, \dots, n-1\}$ and edges between pairs at Manhattan distance $1$, Sundaram, Ponraj, and Somasundaram~\cite{sundaram2006} formulated the following open problem (tracked as \href{https://lefttosolve.com/p/grid-prime-labeling}{\texttt{grid-prime-labeling}} on Left to Solve):
+
+\takeaway{Grid Prime Labeling Conjecture (Sundaram--Ponraj--Somasundaram, 2006)}{Every planar grid graph $P_m \times P_n$ ($m, n \ge 1$) admits a prime labeling.}
+
+Despite two decades of work, progress on $P_m \times P_n$ has been sharply asymmetric between prime and composite side lengths. Because standard column-major numbering $f(i, j) = jm + i + 1$ yields horizontal differences equal to $m$, taking $m = p$ prime immediately restricts all coprimality failures to the single row of $p$-multiples. Extending such constructions to \emph{composite even} row counts $m = q + 1$ has proved substantially more delicate: even-step horizontal differences introduce $\gcd \ge 2$ conflicts across half the grid. Table~\ref{tab:frontier} summarizes the existing landscape alongside our main results.
+
+\begin{table}[!htbp]
+\centering
+\caption{Comparison of known infinite families of prime-labeled planar grid graphs $P_m \times P_n$ with the results proved in this paper.}
+\label{tab:frontier}
+\begin{tabularx}{\linewidth}{lXl}
+\toprule
+\textbf{Reference} & \textbf{Family of Grid Graphs $P_m \times P_n$ Proved Prime} & \textbf{Status} \\
+\midrule
+Dean; Ghorbani--Kamali & Ladders $P_2 \times P_n$ for all $n \ge 1$ & Unconditional \\
+Sundaram et al.\ (2006)~\cite{sundaram2006} & $P_p \times P_n$ for prime $p$ and $1 \le n \le p$ & Unconditional \\
+Kanetkar (2009)~\cite{kanetkar2009} & $P_{p+1} \times P_{p+1}$ for odd prime $p = 5$ or $p \equiv 3, 9 \pmod{10}$ with $(p+1)^2 + 1$ prime; $P_p \times P_{p+2}$ ($p \not\equiv 2 \pmod{7}$) & Conditional / Restricted \\
+Curran (2022)~\cite{curran2022} & $P_p \times P_n$ for odd prime $p$ and $p < n \le p^2$ & Unconditional \\
+Curran--Ollis (2025)~\cite{curran2025} & $P_3 \times P_{p+q}$ for odd primes $p \le q$ (full $P_3 \times P_n$ requires Goldbach + strong Lemoine) & Conditional (general $n$) \\
+\textbf{Theorem~\ref{thm:main} (This work)} & \textbf{$P_{q+1} \times P_n$ for every odd prime $q \ge 11$ and $1 \le n \le \min(q+1, \lpf(2q+1)-1)$} & \textbf{Unconditional, Closed-Form} \\
+\textbf{Corollary~\ref{cor:sg} (This work)} & \textbf{$P_{q+1} \times P_n$ for every Sophie Germain prime $q \ge 3$ and all $1 \le n \le q + 1$ (including all squares $P_{q+1} \times P_{q+1}$)} & \textbf{Explicit, Loop-Free} \\
+\textbf{Corollary~\ref{cor:dirichlet} (This work)} & \textbf{For every $N \ge 1$, infinitely many composite even $m = q + 1$ with $P_m \times P_n$ prime for all $1 \le n \le N$} & \textbf{Unconditional (Dirichlet)} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Our central conceptual innovation is to replace straight column-major numbering on $P_{q+1} \times P_n$ by a \emph{cyclically sheared} numbering that shifts column $j$ vertically by $j$ modulo $q + 1$. This single geometric twist simultaneously achieves three properties:
+\begin{enumerate}
+  \item Every label's parity matches the grid bipartition ($f_0(i, j) \equiv i + j + 1 \pmod{2}$), so all even labels form an independent set.
+  \item Every non-wrap vertical edge has difference $1$, and every non-diagonal horizontal edge has prime difference $q$ instead of the composite $q + 1$.
+  \item All coprimality defects for $1 \le n \le \min(q+1, \lpf(2q+1) - 1)$ are confined to a single chain of $q$-multiples, which is completely resolved by an explicit, loop-free set of disjoint parity-preserving transpositions.
+\end{enumerate}
+
+\section{The Cyclically Sheared Baseline Labeling}
+
+Throughout, let $q \ge 3$ be an odd prime, set $m = q + 1$ (an even integer), and let $1 \le n \le q + 1$. Index the vertices of $P_m \times P_n$ by $(i, j) \in \{0, 1, \dots, q\} \times \{0, 1, \dots, n-1\}$. For any integer $t$, let $(t \bmod m) \in \{0, 1, \dots, m-1\}$ denote its least nonnegative residue modulo $m$.
+
+\begin{definition}[Cyclically Sheared Baseline Labeling]
+Define $f_0 : \{0, \dots, q\} \times \{0, \dots, n-1\} \to \{1, 2, \dots, mn\}$ by
+\begin{equation}\label{eq:f0}
+  f_0(i, j) = j(q + 1) + \big((i - j) \bmod (q + 1)\big) + 1.
+\end{equation}
+\end{definition}
+
+Because $i \mapsto (i - j) \bmod (q + 1)$ is a bijection on $\{0, 1, \dots, q\}$ for each fixed column $j$, column $j$ receives the contiguous integer block $\{j(q+1)+1, \dots, (j+1)(q+1)\}$, so $f_0$ is a bijection onto $\{1, \dots, mn\}$.
+
+\begin{lemma}[Bipartite Parity Alignment]\label{lem:parity}
+For all $(i, j) \in V(P_{q+1} \times P_n)$,
+\[
+  f_0(i, j) \equiv i + j + 1 \pmod{2}.
+\]
+Consequently, no two even labels are adjacent in $P_{q+1} \times P_n$, and no two odd labels are adjacent.
+\end{lemma}
+
+\begin{proof}
+Since $q$ is odd, $m = q + 1$ is even. Reducing~\eqref{eq:f0} modulo $2$ gives
+\[
+  f_0(i, j) \equiv 0 + (i - j) + 1 \equiv i + j + 1 \pmod{2}.
+\]
+Adjacent vertices in $P_{q+1} \times P_n$ have opposite parities of $i + j$, so one carries an even label and the other an odd label.
+\end{proof}
+
+We now classify every edge difference of $f_0$ and pinpoint the exact set of non-coprime edges.
+
+\begin{lemma}[Exact Defect Classification of $f_0$]\label{lem:defects}
+Let $q \ge 3$ be an odd prime and $1 \le n \le \min(q + 1, \lpf(2q + 1) - 1)$. Under $f_0$, every edge of $P_{q+1} \times P_n$ has coprime endpoints \emph{except} the following edges:
+\begin{enumerate}
+  \item \textbf{Horizontal $q$-chain in row $q-1$:} For each $0 \le j \le \min(n-2, q-2)$, the edge $(q-1, j)\text{--}(q-1, j+1)$ with labels $(j+1)q$ and $(j+2)q$.
+  \item \textbf{Wrap-around vertical defect (only if $n \ge q$):} The single vertical edge $(q-2, q-1)\text{--}(q-1, q-1)$ with labels $q(q+1)$ and $q^2$.
+  \item \textbf{Boundary horizontal defect (only if $n = q + 1$):} The single horizontal edge $(q-2, q-1)\text{--}(q-2, q)$ with labels $q(q+1)$ and $q(q+2)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $r(i, j) = (i - j) \bmod (q + 1) \in \{0, 1, \dots, q\}$.
+
+\textbf{Vertical edges} $(i, j)\text{--}(i+1, j)$ ($0 \le i \le q-1$):
+\begin{itemize}
+  \item If $r(i, j) < q$, then $r(i+1, j) = r(i, j) + 1$, so $f_0(i+1, j) - f_0(i, j) = 1$, hence $\gcd = 1$.
+  \item If $r(i, j) = q$ (which occurs uniquely at $i = j - 1$ for $1 \le j \le n-1$), then $r(i+1, j) = 0$, giving $f_0(i, j) = (j+1)(q+1)$ and $f_0(i+1, j) = j(q+1) + 1$. Their difference is $q$. Since $q$ is prime, $\gcd(f_0(i, j), f_0(i+1, j)) > 1$ if and only if $q \mid (j(q+1)+1) \equiv j + 1 \pmod{q}$. For $1 \le j \le n - 1 \le q$, the unique solution is $j = q - 1$, yielding the single edge $(q-2, q-1)\text{--}(q-1, q-1)$ with labels $q(q+1)$ and $q^2$ (present only when $n \ge q$).
+\end{itemize}
+
+\textbf{Horizontal edges} $(i, j)\text{--}(i, j+1)$ ($0 \le j \le n-2$):
+\begin{itemize}
+  \item If $r(i, j) > 0$, then $r(i, j+1) = r(i, j) - 1$, so
+  \[
+    f_0(i, j+1) - f_0(i, j) = \big((j+1)(q+1) + r - 1 + 1\big) - \big(j(q+1) + r + 1\big) = q.
+  \]
+  Since $q$ is prime, this edge fails if and only if $q \mid f_0(i, j) \equiv j + r(i, j) + 1 \pmod{q}$.
+  \begin{itemize}
+    \item If $i > j$, then $r(i, j) = i - j$, so $j + r + 1 = i + 1$, which is divisible by $q$ if and only if $i = q - 1$. In row $q - 1$, for $0 \le j \le \min(n-2, q-2)$ we have $i = q - 1 > j$, giving $f_0(q-1, j) = j(q+1) + (q-1-j) + 1 = (j+1)q$ and $f_0(q-1, j+1) = (j+2)q$.
+    \item If $i < j$, then $r(i, j) = i - j + q + 1$, so $j + r + 1 = i + q + 2 \equiv i + 2 \pmod{q}$, which is divisible by $q$ if and only if $i = q - 2$. Since $i < j \le n - 2 \le q - 1$, the unique such index is $j = q - 1$ (present only when $n = q + 1$), giving the single edge $(q-2, q-1)\text{--}(q-2, q)$ with labels $q(q+1)$ and $q(q+2)$.
+  \end{itemize}
+  \item If $r(i, j) = 0$ (the main diagonal $i = j$, for $0 \le j \le n - 2$), then $r(j, j+1) = q$, so $f_0(j, j) = j(q+1) + 1$ and $f_0(j, j+1) = (j+2)(q+1)$. Because $\gcd(j(q+1)+1, q+1) = 1$, we obtain the exact diagonal identity
+  \begin{equation}\label{eq:diag-gcd}
+    \gcd\big(f_0(j, j), f_0(j, j+1)\big) = \gcd\big(j(q+1)+1,\ j+2\big) = \gcd\big((-2)(q+1)+1,\ j+2\big) = \gcd(2q+1,\ j+2).
+  \end{equation}
+  Since $0 \le j \le n - 2$, we have $2 \le j + 2 \le n \le \lpf(2q+1) - 1 < \lpf(2q+1)$, and $2q + 1$ is odd. Therefore $\gcd(2q+1, j+2) = 1$ for every diagonal edge!
+\end{itemize}
+This exhausts all edges of $P_{q+1} \times P_n$.
+\end{proof}
+
+\section{Closed-Form Independent-Set Swaps and Main Theorem}
+
+Before stating our main theorem, we record an elementary arithmetic lemma that guarantees zero collisions among our closed-form swap targets.
+
+\begin{lemma}[Arithmetic Obstructions for Sophie Germain Primes]\label{lem:arith}
+Let $q \ge 5$ be an odd prime.
+\begin{enumerate}
+  \item If $2q + 1$ is composite, then $\lpf(2q + 1) - 1 < q - 1$. Consequently, the regime $n \ge q - 1$ with $n \le \lpf(2q+1) - 1$ occurs \emph{only} when $2q + 1$ is prime (i.e., $q$ is a Sophie Germain prime).
+  \item If $q \ge 5$ is a Sophie Germain prime, then $q \equiv 2 \pmod{3}$, so $3 \mid (q + 1)$ and $3 \nmid (q + 2)$. In particular, $q + 1$ never divides any power of $2$.
+  \item If $q \ge 11$ is a Sophie Germain prime, then $q - 1$ is not a power of $2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $2q + 1$ is composite, then $\lpf(2q+1) \le \sqrt{2q+1}$. For all $q \ge 5$, $(q-1)^2 = q^2 - 2q + 1 > 2q + 1$ (since $q(q-4) > 0$), so $\lpf(2q+1) - 1 < q - 1$.
+
+(2) Since $q \ge 5$ is prime, $q \equiv 1$ or $2 \pmod{3}$. If $q \equiv 1 \pmod{3}$, then $2q + 1 \equiv 3 \equiv 0 \pmod{3}$ and $2q + 1 > 3$, contradicting the primality of $2q + 1$. Thus $q \equiv 2 \pmod{3}$, giving $q + 1 \equiv 0 \pmod{3}$ and $q + 2 \equiv 1 \pmod{3}$. Because $3 \mid (q+1)$, no power of $2$ is divisible by $q + 1$.
+
+(3) Suppose $q - 1 = 2^t$ with $q \ge 11$ prime. Then $t \ge 4$, and primality of $q = 2^t + 1$ forces $t = 2^k$ with $k \ge 2$, so $4 \mid t$. Hence $2^t \equiv 1 \pmod{5}$, which implies $q \equiv 2 \pmod{5}$ and $2q + 1 \equiv 5 \equiv 0 \pmod{5}$. Since $2q + 1 > 5$, $2q + 1$ is composite, contradicting that $q$ is a Sophie Germain prime.
+\end{proof}
+
+We now present our main theorem and its completely explicit, loop-free construction.
+
+\begin{theorem}[Main Theorem: Cyclically Sheared Prime-Swap Construction]\label{thm:main}
+Let $q \ge 11$ be an odd prime, and let $n$ be any integer satisfying
+\[
+  1 \le n \le \min\big(q + 1,\ \lpf(2q + 1) - 1\big).
+\]
+Then the planar grid graph $P_{q+1} \times P_n$ admits a prime labeling $f$, obtained from $f_0$ by performing the following pairwise disjoint, parity-preserving vertex transpositions (written by label values):
+\begin{enumerate}
+  \item[\textbf{(S1)}] \textbf{Odd boundary swaps} (applied only when $n \ge q$, where $q$ is Sophie Germain by Lemma~\ref{lem:arith}):
+  \begin{itemize}
+    \item If $n \ge q$, swap label $1$ (at $(0, 0)$) with label $q^2$ (at $(q-1, q-1)$).
+    \item If $n = q + 1$, also swap label $q + 2$ (at $(1, 1)$) with label $q(q+2)$ (at $(q-2, q)$).
+  \end{itemize}
+  \item[\textbf{(S2)}] \textbf{Bulk even swaps:} For every odd integer $j$ with $3 \le j \le \min(n-1, q-4)$, swap label $(j+1)q$ (at $(q-1, j)$) with label $j + 1$ (at $(j, 0)$).
+  \item[\textbf{(S3)}] \textbf{First-column even swap ($j = 1$, if $n \ge 2$):}
+  \begin{itemize}
+    \item If $2 \le n < q$, swap label $2q$ (at $(q-1, 1)$) with label $2$ (at $(1, 0)$).
+    \item If $n \in \{q, q + 1\}$, let $e_0 = \lceil \log_2 q \rceil$ (so $q < 2^{e_0} < 2q$) and define
+    \[
+      x_1 = \begin{cases} 2^{e_0}, & \text{if } 2^{e_0} \neq q + 3, \\ 2^{e_0 + 1} = 2q + 6, & \text{if } 2^{e_0} = q + 3. \end{cases}
+    \]
+    Swap label $2q$ (at $(q-1, 1)$) with label $x_1$.
+  \end{itemize}
+  \item[\textbf{(S4)}] \textbf{Penultimate even swap ($j = q - 2$, if $n \ge q - 1$):} Swap label $(q-1)q$ (at $(q-1, q-2)$) with label $2(q-1)$ (at $(q-3, 1)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We verify in four steps that (a) all labels involved in (S1)--(S4) are valid, distinct, and preserve parity; (b) no two swapped vertices are adjacent to each other except where explicitly verified; (c) all defects of Lemma~\ref{lem:defects} are eliminated; and (d) every edge incident to every relocated label has coprime endpoints.
+
+\textbf{Step 1: Validity, Distinctness, and Independence of Swaps.}
+Every label in (S1) is odd ($1, q^2, q+2, q(q+2)$), whereas every label in (S2)--(S4) is even ($(j+1)q, j+1, 2q, 2, x_1, (q-1)q, 2(q-1)$). Hence (S1) is completely disjoint from (S2)--(S4). Within (S1), since $q \ge 11$, $1 < q + 2 < q^2 < q(q+2) \le (q+1)^2$.
+
+Within (S2)--(S4), the $q$-multiples $\{2q, 4q, \dots, (q-1)q\}$ are pairwise distinct and exceed $q$ (while all $j+1 \le q - 3 < q$). Moreover:
+\begin{itemize}
+  \item In (S4), $n \ge q - 1$ implies $q$ is Sophie Germain (Lemma~\ref{lem:arith}(1)), and $2(q-1) = (q+1) + (q-3)$ lies in column $1$ at $(q-3, 1)$ since $q - 3 \ge 8$; clearly $q - 3 < 2(q-1) < 2q$ and $q \nmid 2(q-1)$.
+  \item In (S3) when $n \ge q$, $q$ is Sophie Germain. We have $q < x_1 \le 2q + 6 < q(q+1) \le mn$ (since $q \ge 11$). Because $x_1$ is a power of $2$, $q \nmid x_1$, and $x_1 > q > q - 3$ avoids all $j + 1$ in (S2). By Lemma~\ref{lem:arith}(3), $q - 1$ is not a power of $2$, so $x_1 \neq 2(q-1)$.
+\end{itemize}
+Thus all transpositions in (S1)--(S4) are pairwise disjoint, so $f$ is a well-defined bijection onto $\{1, \dots, mn\}$. Because every swap exchanges two labels of the same parity, Lemma~\ref{lem:parity} remains valid for $f$. In particular, \emph{no two vertices swapped in (S2)--(S4) are adjacent to one another}, because all even vertices form an independent set! Similarly, $(0, 0)$ and $(1, 1)$ in (S1) are at Manhattan distance $2$, and $(q-1, q-1), (q-2, q)$ are at Manhattan distance $2$ (and distance $\ge q - 2 \ge 9$ from $(0,0), (1,1)$), so the vertices of (S1) also form an independent set.
+
+Finally, we check whether any vertex of (S1) is adjacent to any vertex of (S2)--(S4) (which could alter a neighbor before verification):
+\begin{itemize}
+  \item Neighbors of $(0, 0)$ under $f_0$ have labels $2$ and $2(q+1)$. When $n \ge q$, label $2$ is \emph{not} swapped (S3 uses $x_1 > q$), and $2(q+1)$ is never swapped (since $q \nmid 2(q+1)$, $2(q+1) > q - 3$, $2(q+1) \neq 2(q-1)$, and $2(q+1) \neq x_1$ by Lemma~\ref{lem:arith}(2)).
+  \item Neighbors of $(1, 1)$ under $f_0$ have labels $2, 2(q+1), q+3, 3(q+1)$. When $n = q + 1$, none of these is swapped: $2$ is unswapped; $2(q+1), 3(q+1)$ are divisible by $q+1$ (so $\neq x_1$ by Lemma~\ref{lem:arith}(2)) and exceed $2(q-1)$; and $q + 3$ is excluded from $x_1$ by definition, satisfies $q + 3 > q - 3$ (avoiding (S2)), and satisfies $q + 3 < 2(q-1)$ for all $q \ge 11$ (avoiding (S4)).
+  \item Neighbor $(q-1, q-2)$ of $(q-1, q-1)$ (where $1$ moves in (S1)) is swapped in (S4), receiving $2(q-1)$, which is coprime to $1$.
+  \item Neighbor $(q-2, q-1)$ of $(q-1, q-1)$ and $(q-2, q)$ has label $q(q+1)$, which is never swapped.
+\end{itemize}
+Therefore every local neighborhood check below is completely exact with no unmodeled interactions!
+
+\textbf{Step 2: Verification of (S1) (Odd Boundary Swaps, $n \ge q$).}
+\begin{itemize}
+  \item Label $1$ moves to $(q-1, q-1)$: $1$ is coprime to every integer, eliminating the vertical defect $(q-2, q-1)\text{--}(q-1, q-1)$ and the horizontal edge $(q-1, q-2)\text{--}(q-1, q-1)$.
+  \item Label $q^2$ moves to $(0, 0)$: its only two neighbors have labels $2$ and $2(q+1)$. Since $q$ is an odd prime, $\gcd(q^2, 2) = 1$ and $\gcd(q^2, 2(q+1)) = 1$.
+  \item When $n = q + 1$, label $q + 2$ moves to $(q-2, q)$: its three neighbors are $(q-3, q)$ with label $q(q+2)-1$, $(q-1, q)$ with label $q(q+2)+1$, and $(q-2, q-1)$ with label $q(q+1)$. Since $q+2$ is odd and $\gcd(q+2, q) = \gcd(q+2, q+1) = 1$, $q+2$ is coprime to all three, eliminating the boundary defect $(q-2, q-1)\text{--}(q-2, q)$.
+  \item Label $q(q+2)$ moves to $(1, 1)$: its four neighbors have labels $2$, $2(q+1)$, $q+3$, and $3(q+1)$. Both $q$ and $q+2$ are odd, so $\gcd(q(q+2), 2) = 1$. Next, $\gcd(q, 2(q+1)) = 1$ and $\gcd(q+2, 2(q+1)) = \gcd(q+2, 2(q+2)-2) = \gcd(q+2, 2) = 1$. For $q + 3$, $\gcd(q, q+3) = \gcd(q, 3) = 1$ ($q \ge 11$) and $\gcd(q+2, q+3) = 1$. For $3(q+1)$, $\gcd(q, 3(q+1)) = 1$, while $\gcd(q+2, 3(q+1)) = \gcd(q+2, 3) = 1$ by Lemma~\ref{lem:arith}(2)!
+\end{itemize}
+
+\textbf{Step 3: Verification of (S2) (Bulk Even Swaps, $3 \le j \le \min(n-1, q-4)$ odd).}
+Since $j$ is odd and $3 \le j \le q - 4$, we have $4 \le j + 1 \le q - 3$, so $j + 1 = f_0(j, 0)$ sits in column $0$ (interior of the left boundary).
+\begin{itemize}
+  \item Label $j + 1$ moves to $(q-1, j)$: its neighbors in $f_0$ are $(j+1)q - 1$, $(j+1)q + 1$, $jq$ (left), and (if $j + 1 < n$) $(j+2)q$ (right). Clearly $\gcd(j+1, (j+1)q \pm 1) = 1$. Since $j+1 < q$ and $q$ is prime, $\gcd(j+1, q) = 1$, and $\gcd(j+1, j) = \gcd(j+1, j+2) = 1$. Hence $j+1$ is coprime to all neighbors!
+  \item Label $(j+1)q$ moves to $(j, 0)$: its only three neighbors are $(j-1, 0)$ with label $j$, $(j+1, 0)$ with label $j+2$, and $(j, 1)$ with label $q + j + 1$. Since $j < j+2 < q$, $\gcd(q, j) = \gcd(q, j+2) = \gcd(q, j+1) = 1$, and $\gcd(j+1, j) = \gcd(j+1, j+2) = \gcd(j+1, q+j+1) = 1$. Hence $(j+1)q$ is coprime to all three!
+\end{itemize}
+
+\textbf{Step 4: Verification of (S3) ($j = 1$) and (S4) ($j = q - 2$).}
+\begin{itemize}
+  \item \textbf{(S3), Case $2 \le n < q$:} Swapping $2q$ (at $(q-1, 1)$) with $2$ (at $(1, 0)$). At $(q-1, 1)$, all neighbors ($2q-1, 2q+1, q, 3q$) are odd, hence coprime to $2$. At $(1, 0)$, the three neighbors have labels $1$, $3$, and $q+2$, all odd and coprime to $q$ (since $q \ge 11$), hence coprime to $2q$.
+  \item \textbf{(S3), Case $n \in \{q, q+1\}$:} Swapping $2q$ with $x_1 = 2^e$. At $(q-1, 1)$, all four neighbors ($2q-1, 2q+1, q, 3q$) are odd, hence coprime to $2^e$. At the original vertex $(i_1, j_1)$ of $x_1$, since $x_1$ is even and $x_1 \not\equiv 0 \pmod{q+1}$ (Lemma~\ref{lem:arith}(2)), we have $r(i_1, j_1) \in \{1, 2, \dots, q-1\}$ (neither $0$ nor $q$). Therefore its vertical neighbors are $x_1 - 1$ and $x_1 + 1$, and its horizontal neighbors (whichever exist) are $x_1 - q$ and $x_1 + q$. All four are odd (coprime to $2$). Since $q \nmid x_1$, $\gcd(q, x_1 \pm q) = \gcd(q, x_1) = 1$. Finally, we check $x_1 \not\equiv \pm 1 \pmod{q}$:
+  \begin{itemize}
+    \item If $x_1 = 2^{e_0} \in (q, 2q)$, then $x_1 \neq q + 1$ (since $3 \mid (q+1)$) and $x_1 \neq 2q - 1$ (parity), so $x_1 \not\equiv \pm 1 \pmod{q}$.
+    \item If $2^{e_0} = q + 3$, then $x_1 = 2q + 6 \equiv 6 \not\equiv \pm 1 \pmod{q}$ because $q \ge 11 > 7$.
+  \end{itemize}
+  Hence $\gcd(2q, x_1 \pm 1) = 1$ as well.
+  \item \textbf{(S4), $n \ge q - 1$:} Swapping $(q-1)q$ (at $(q-1, q-2)$) with $2(q-1)$ (at $(q-3, 1)$, where $r(q-3, 1) = q - 4 \in \{1, \dots, q-1\}$).
+  \begin{itemize}
+    \item At $(q-1, q-2)$, the neighbors are $(q-1)q - 1$, $(q-1)q + 1$, $(q-2)q$, and (if $n \ge q$) label $1$ (moved there by (S1)). Every one is odd and coprime to $q - 1$, hence coprime to $2(q-1)$.
+    \item At $(q-3, 1)$, since $1 \le r(q-3, 1) \le q - 1$, the four neighbors are $2q - 3$, $2q - 1$, $q - 2$ (left), and $3q - 2$ (right). Writing $2q - 3 = 2(q-1) - 1$, $2q - 1 = 2(q-1) + 1$, $q - 2 = (q-1) - 1$, and $3q - 2 = 3(q-1) + 1$, all four are coprime to $q - 1$. Modulo $q$, they are $-3, -1, -2, -2$, all nonzero since $q \ge 11 > 3$. Thus $(q-1)q$ is coprime to all four neighbors.
+  \end{itemize}
+\end{itemize}
+
+Because every odd column $j \in \{1, 3, \dots, \min(n-1, q-2)\}$ in row $q - 1$ has its $q$-multiple replaced by a non-multiple of $q$, no two $q$-multiples remain adjacent in row $q - 1$. Together with Step 2, all defects from Lemma~\ref{lem:defects} are eliminated and no new defects are created. Thus $f$ is a prime labeling of $P_{q+1} \times P_n$.
+\end{proof}
+
+\section{Corollaries: Sophie Germain Squares and Unconditional Infinite Families}
+
+\begin{corollary}[All Sophie Germain Primes, Full Rectangular and Square Range]\label{cor:sg}
+For every Sophie Germain prime $q \ge 3$ (i.e., both $q$ and $2q + 1$ are prime) and every integer $1 \le n \le q + 1$, the planar grid graph $P_{q+1} \times P_n$ admits a prime labeling. In particular, every composite-even square grid $P_{q+1} \times P_{q+1}$ ($4 \times 4, 6 \times 6, 12 \times 12, 24 \times 24, 30 \times 30, \dots$) is prime.
+\end{corollary}
+
+\begin{proof}
+For $q \ge 11$, $2q + 1$ is prime, so $\lpf(2q+1) - 1 = 2q > q + 1$, and Theorem~\ref{thm:main} applies for all $1 \le n \le q + 1$. For $q = 3$ ($P_4 \times P_n, 1 \le n \le 4$) and $q = 5$ ($P_6 \times P_n, 1 \le n \le 6$), the cases $n \le 3$ and $n \le 4$ respectively follow from Sundaram et al.~\cite{sundaram2006} (via $P_n \times P_m$ with $n$ prime or $m \le 4$), and explicit prime labelings for the remaining grids $P_4 \times P_4$, $P_6 \times P_5$, and $P_6 \times P_6$ are exhibited in Table~\ref{tab:small}.
+\end{proof}
+
+\begin{table}[!htbp]
+\centering
+\caption{Explicit prime labelings completing the small Sophie Germain cases $q = 3$ ($P_4 \times P_4$) and $q = 5$ ($P_6 \times P_5, P_6 \times P_6$).}
+\label{tab:small}
+\small
+\begin{tabular}{cccc}
+\toprule
+\textbf{$P_4 \times P_4$} & \textbf{$P_6 \times P_5$} & \textbf{$P_6 \times P_6$} \\
+\midrule
+$\begin{matrix}
+11 & 8 & 15 & 4 \\
+6 & 5 & 14 & 3 \\
+1 & 16 & 9 & 2 \\
+12 & 7 & 10 & 13
+\end{matrix}$
+&
+$\begin{matrix}
+25 & 18 & 11 & 6 & 1 \\
+24 & 19 & 20 & 17 & 2 \\
+23 & 12 & 13 & 10 & 3 \\
+30 & 7 & 8 & 21 & 16 \\
+29 & 26 & 9 & 4 & 5 \\
+28 & 15 & 22 & 27 & 14
+\end{matrix}$
+&
+$\begin{matrix}
+29 & 12 & 35 & 32 & 33 & 28 \\
+30 & 13 & 18 & 1 & 14 & 3 \\
+17 & 4 & 5 & 6 & 23 & 34 \\
+20 & 27 & 8 & 11 & 24 & 25 \\
+19 & 22 & 9 & 10 & 7 & 16 \\
+36 & 31 & 2 & 21 & 26 & 15
+\end{matrix}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}[Unconditional Infinite Family of Composite-Even Grids]\label{cor:dirichlet}
+For every integer $N \ge 1$, there exist unconditionally infinitely many composite even integers $m = q + 1$ such that the planar grid graph $P_m \times P_n$ admits a prime labeling for every $1 \le n \le N$.
+\end{corollary}
+
+\begin{proof}
+Fix $N \ge 1$ and let $M = \prod_{3 \le p \le N} p$ be the product of all odd primes not exceeding $N$ (with $M = 1$ if $N \le 2$). Since $\gcd(-1, M) = 1$, Dirichlet's theorem on primes in arithmetic progressions guarantees infinitely many primes $q \ge \max(11, N)$ satisfying $q \equiv -1 \pmod{M}$. For every such prime $q$ and every odd prime $p \le N$, we have
+\[
+  2q + 1 \equiv 2(-1) + 1 = -1 \not\equiv 0 \pmod{p}.
+\]
+Hence $\lpf(2q + 1) > N$, so $N \le \min(q + 1, \lpf(2q+1) - 1)$. By Theorem~\ref{thm:main}, $P_{q+1} \times P_n$ admits a prime labeling for all $1 \le n \le N$.
+\end{proof}
+
+\section{Schematic Illustration of the Construction}
+
+Figure~\ref{fig:schematic} illustrates the geometric structure of Theorem~\ref{thm:main} on the square grid $P_{12} \times P_{12}$ ($q = 11$, $m = n = 12$). Under the cyclically sheared baseline $f_0$, the main diagonal $i = j$ carries the coprime jump $2q + 1 = 23$, all other horizontal edges carry the prime jump $q = 11$, and the $12$ non-coprime edges form a single L-shaped defect chain along row $q - 1 = 10$ and column $q - 1 = 10$. The disjoint swaps (S1)--(S4) break every defect edge while preserving global bipartite parity.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=0.62, every node/.style={font=\scriptsize}]
+  % Grid background
+  \draw[step=1cm, gray!35, very thin] (0,0) grid (11,11);
+  % Highlight diagonal r=0 (i=j)
+  \foreach \k in {0,...,10} {
+    \fill[primary!12] (\k, 11-\k) circle (0.12);
+  }
+  \draw[primary, dashed, thick] (0,11) -- (11,0);
+  \node[primary, rotate=-45, anchor=south] at (4.5, 6.8) {Main diagonal $i=j$: jump $2q+1=23$};
+
+  % Highlight defect chain in row i=10 (y=1) and (9,10)-(9,11) (y=2)
+  \draw[accent, ultra thick] (0,1) -- (10,1) -- (10,2) -- (11,2);
+  \node[accent, anchor=north] at (5.0, 0.75) {Row $i=q-1$: $q$-multiples $q, 2q, \dots, q^2$ (broken by odd-$j$ swaps)};
+
+  % Mark (S1) odd swaps: (0,0) <-> (10,10) and (1,1) <-> (9,11)
+  \fill[primary] (0,11) circle (0.16);
+  \fill[primary] (10,1) circle (0.16);
+  \draw[primary, thick, <->, bend left=18] (0.15,10.85) to node[above, sloped] {\tiny (S1) $1 \leftrightarrow q^2$} (9.85,1.15);
+
+  \fill[primary!80!black] (1,10) circle (0.16);
+  \fill[primary!80!black] (11,2) circle (0.16);
+  \draw[primary!80!black, thick, <->, bend left=22] (1.15,9.9) to node[above, sloped] {\tiny (S1) $q{+}2 \leftrightarrow q(q{+}2)$} (10.85,2.1);
+
+  % Mark (S2) bulk even swaps: (3,0)<->(10,3), (5,0)<->(10,5), (7,0)<->(10,7)
+  \foreach \j in {3,5,7} {
+    \fill[accent] (0, 11-\j) circle (0.15);
+    \fill[accent] (\j, 1) circle (0.15);
+    \draw[accent, thin, <->, bend right=12] (0.15, 11-\j-0.1) to (\j-0.1, 1.15);
+  }
+  \node[accent, anchor=west] at (0.3, 4.3) {\tiny (S2) $j{+}1 \leftrightarrow (j{+}1)q$};
+
+  % Mark (S3) and (S4)
+  \fill[orange!85!black] (1,1) circle (0.15);
+  \fill[orange!85!black] (9,1) circle (0.15);
+  \node[orange!85!black, anchor=north west] at (0.8, 0.35) {\tiny (S3) $2q \leftrightarrow x_1$};
+  \node[orange!85!black, anchor=north] at (9.0, 0.35) {\tiny (S4) $(q{-}1)q \leftrightarrow 2(q{-}1)$};
+
+  % Axes labels
+  \node[anchor=east] at (-0.3, 11) {$i=0$};
+  \node[anchor=east] at (-0.3, 1) {$i=q{-}1$};
+  \node[anchor=east] at (-0.3, 0) {$i=q$};
+  \node[anchor=south] at (0, 11.2) {$j=0$};
+  \node[anchor=south] at (10, 11.2) {$j=q{-}1$};
+  \node[anchor=south] at (11, 11.2) {$j=q$};
+\end{tikzpicture}
+\caption{Geometric layout of the cyclically sheared baseline $f_0$ and disjoint parity-preserving swaps (S1)--(S4) on $P_{12} \times P_{12}$ ($q = 11$).}
+\label{fig:schematic}
+\end{figure}
+
+\section{Computational Verification and Lean 4 Formalization}
+
+To independently corroborate Theorem~\ref{thm:main}, we implemented the closed-form algorithm in Python (\texttt{src/sheared\_prime\_labeling.py}) and verified both bijectivity and $\gcd(f(u), f(v)) = 1$ on every edge of every grid in two suites:
+\begin{itemize}
+  \item \textbf{Exhaustive prime sweep ($11 \le q \le 300$):} All $2{,}572$ grids $P_{q+1} \times P_n$ with $1 \le n \le \min(q+1, \lpf(2q+1)-1)$—comprising $2{,}430$ grids from Sophie Germain primes (up to $294 \times 294$) and $142$ grids from non-Sophie Germain primes—passed with zero coprimality failures.
+  \item \textbf{Large-scale stress test:} The composite-even square grid $P_{510} \times P_{510}$ ($q = 509$, $2q + 1 = 1019$ prime), containing $260{,}100$ vertices and $519{,}180$ edges, was constructed and verified in under one second with zero failures, extending far beyond the $115 \times 115$ computational search bound noted in~\cite{lefttosolve}.
+\end{itemize}
+
+In addition, we provide a companion Lean 4 specification (\texttt{lean/ShearedPrimeLabeling.lean}) matching the \texttt{gridAdj} interface of \texttt{OMA.S\_grid\_prime\_labeling.main} on \href{https://lefttosolve.com/p/grid-prime-labeling}{Left to Solve}. While the full conjecture for all $(m, n) \in \mathbb{N}^2$ remains open (and therefore cannot yet close the universal Lean target on Left to Solve), our closed-form theorem establishes a new unconditional infinite family of composite-even grids and provides a modular reduction lemma directly reusable in formal verification efforts.
+
+\begin{thebibliography}{9}
+
+\bibitem{sundaram2006}
+M.~Sundaram, R.~Ponraj, and S.~Somasundaram,
+\emph{Prime labeling of grids},
+Ars Combinatoria \textbf{79} (2006), 205--209.
+
+\bibitem{kanetkar2009}
+A.~Kanetkar,
+\emph{Prime labeling of grids},
+AKCE International Journal of Graphs and Combinatorics \textbf{6} (2009), 135--142.
+\href{https://www.researchgate.net/publication/265716179_Prime_labeling_of_grids}{ResearchGate record}.
+
+\bibitem{curran2022}
+S.~J.~Curran,
+\emph{Prime labelings on planar grid graphs},
+Theory and Applications of Graphs \textbf{9} (2022), no.~1, Article~6.
+\url{https://digitalcommons.georgiasouthern.edu/tag/vol9/iss1/6/}.
+
+\bibitem{curran2025}
+S.~J.~Curran and M.~A.~Ollis,
+\emph{Prime labelings on a $3 \times n$ grid graph},
+Theory and Applications of Graphs \textbf{12} (2025), no.~1, Article~4.
+\url{https://digitalcommons.emerson.edu/arc/1374/}.
+
+\bibitem{lefttosolve}
+Left to Solve,
+\emph{Prime labelings of grid graphs (\texttt{grid-prime-labeling})},
+Open Math Agents problem catalog, 2026.
+\url{https://lefttosolve.com/p/grid-prime-labeling}.
+
+\end{thebibliography}
+
+\end{document}
