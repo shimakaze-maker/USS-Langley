@@ -1,0 +1,393 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!55!black,citecolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Root-Logarithm Formulas for Reciprocal Binomial Series},
+  pdfsubject={Hypergeometric evaluations and a Stieltjes representation}}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\E}{\mathcal{D}}
+
+\title{Root-Logarithm Formulas for Reciprocal Binomial Series\\
+\large Three hypergeometric evaluations and a Stieltjes representation}
+\author{}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\begin{abstract}
+We resolve the integral and closed-form questions in the original problem
+underlying Left to Solve card \texttt{mse-2084716}. A common Beta integral
+evaluates three contiguous hypergeometric families. It also identifies a
+missing additive constant in the linked formula for the third family.
+For positive integers \(a,b\), we express the inverse-binomial sums with
+denominator \(\binom{(a+b)n}{an}\) as finite logarithmic sums over roots of
+\(x^{a+b}-z(x-1)^a\). At the first weighted step, the entire rational
+part collapses to \(z/(R-z)\), where \(R=(a+b)^{a+b}/(a^a b^b)\).
+A positive moment representation gives the jump across the cut
+\([R,\infty)\), sharp leading singular behavior, and exact rational
+bounds for truncating the series.
+\end{abstract}
+
+\section{The problem and the scope of the results}
+
+Tito Piezas III asked whether two families of hypergeometric values
+admit definite-integral and root-logarithm evaluations for every
+integer \(k\geq3\). The same post links to a question about a third,
+contiguous family. Left to Solve catalogs the first post as
+\texttt{mse-2084716}. Its Lean target consists of two coefficient
+identities at \(k=3\), and the source questions concern the sums
+themselves. \cite{original,card,third}
+
+Beta-integral methods for reciprocal binomial sums go back at least to
+the works cited by Sofo. Bat{\i}r treats the cubic case in detail, and
+Sofo gives parameterized integral formulas for ratios of binomial
+coefficients. The \(k=3\) shifted-factorial integral, the inverse-index
+root formula with lower index \(n\) and factor \(1/n\), and a correct
+integral for the third cubic hypergeometric value also appeared in the
+linked discussions. Here we obtain the three evaluations from the
+same coefficients and give a root formula, an explicit rational term,
+and a cut density for arbitrary positive integer slopes \(a,b\).
+\cite{batir,sofo,pain,elkies,unweighted,david}
+
+\section{A root formula for two integer slopes}
+
+Fix \(a,b\in\mathbb{Z}_{>0}\), put \(k=a+b\), and write
+\[
+  h(t)=t^a(1-t)^b,\qquad
+  \rho=\frac{a^a b^b}{k^k},\qquad R=\rho^{-1},\qquad
+  P_z(x)=x^k-z(x-1)^a .
+\]
+The function \(h\) on \([0,1]\) has its unique maximum \(\rho\) at
+\(a/k\). For an integer \(j\geq-1\), define
+\[
+  S_j(z)=\sum_{n\geq1}\frac{n^j z^n}{\binom{kn}{an}},
+  \qquad |z|<R .
+\]
+The dependence on \(a,b\) is implicit throughout this section. Write
+\(\theta=z\,\mathrm{d}/\mathrm{d}z\).
+
+\begin{theorem}\label{thm:roots}
+Each \(S_j\) continues holomorphically to
+\(\Omega=\mathbb C\setminus[R,\infty)\). For \(z\in\Omega\setminus\{0\}\),
+write \(r\) for a root of \(P_z\), and set \(L(r)=k-br\). Then
+\begin{align}
+ S_{-1}(z)&=a\sum_{P_z(r)=0}\frac{\Log(1-r)}{L(r)},\label{eq:base}\\
+ S_0(z)&=\frac{z}{R-z}
+  +ab\sum_{P_z(r)=0}\frac{r(1-r)}{L(r)^3}\Log(1-r).\label{eq:zero}
+\end{align}
+The logarithm is principal. For every \(j\geq-1\),
+\begin{equation}\label{eq:all}
+ S_j(z)=a\sum_{P_z(r)=0}
+  \E^{\,j+1}\!\left(\frac{\Log(1-r)}{L(r)}\right),\qquad
+  \E=\frac{r(1-r)}{L(r)}\frac{\mathrm{d}}{\mathrm{d}r}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The Beta integral gives
+\[
+ \frac{1}{n\binom{kn}{an}}
+ =a\int_0^1 t^{an-1}(1-t)^{bn}\dd t.
+\]
+Summing the geometric series and substituting \(x=1/(1-t)\) yields
+\begin{align}
+ S_{-1}(z)
+ &=a\int_0^1\frac{z h(t)}{t(1-z h(t))}\dd t
+ =a z\int_1^\infty
+       \frac{(x-1)^{a-1}}{xP_z(x)}\dd x .\label{eq:beta}
+\end{align}
+For \(|z|<R\), the integrands are bounded by a constant times
+\(h(t)/t\). On compact subsets of \(\Omega\) the denominators
+\(1-z h(t)\) are uniformly separated from zero, so the first integral
+also defines the continuation. The Euler derivatives
+\(\theta^{j+1}S_{-1}\) give the continuation of the other series.
+
+The identity
+\begin{equation}\label{eq:xPprime}
+ xP_z'(x)=kP_z(x)+z(x-1)^{a-1}(b x-k)
+\end{equation}
+shows that a repeated root for nonzero \(z\) must equal \(s=k/b\).
+It would force \(z=s^k/(s-1)^a=R\). The points \(0\) and \(1\)
+are excluded as roots when \(z\ne0\). A real root \(x\geq1\) would
+force \(z=x^k/(x-1)^a\geq R\). Thus the integrand in
+\eqref{eq:beta}, with the prefactor \(a z\), has simple residues \(a\)
+at zero and \(-a/L(r)\) at the roots. Their sum is zero since the
+integrand decays faster than \(1/x\). Integrate up to a common cutoff
+\(M\). Each \(\Log(M-r)=\log M+o(1)\), so the upper logarithms
+cancel as \(M\to\infty\). On the integration path \(x-r\) stays in the
+domain of the principal logarithm. This proves \eqref{eq:base}.
+
+Implicit differentiation and \eqref{eq:xPprime} give
+\(\theta r=r(1-r)/L(r)\). This proves \eqref{eq:all} by local
+differentiation, and the sums are invariant under permutations of the
+roots. In particular, the rational part of \(\theta S_{-1}\) is
+\(-a\sum_r r/L(r)^2\). To evaluate it, set \(U=P_z'(s)/P_z(s)=b\),
+using \eqref{eq:xPprime}. The logarithmic derivative of \(P_z\) gives
+\[
+ \sum_r\frac{1}{s-r}=b,\qquad
+ \sum_r\frac{1}{(s-r)^2}
+ =b^2-\frac{P_z''(s)}{P_z(s)}
+ =b^2\,\frac{R/k-z/a}{R-z}.
+\]
+The last equality follows from \(s-1=a/b\) and
+\(P_z(s)=(s-1)^a(R-z)\). Since \(L(r)=b(s-r)\), these sums give
+\(-a\sum_r r/L(r)^2=z/(R-z)\). The remaining terms of
+\(\theta S_{-1}\) give the logarithmic sum in \eqref{eq:zero}.
+\end{proof}
+
+The symmetry under exchanging \(a\) and \(b\) is explicit in
+\eqref{eq:base}. The map \(r\mapsto r/(r-1)\) takes the roots for
+\((a,b)\) to the roots for \((b,a)\), and it negates
+\(\Log(1-r)\). After this change the two expressions for \(S_{-1}\)
+differ by \(\sum_r\Log(1-r)\). This sum is zero since
+\(\prod_r(1-r)=P_z(1)=1\) and the sum is continuous on
+\(\Omega\setminus\{0\}\) with limit zero at \(z=0\).
+
+For example, the two formulas allow different indices on both sides of
+a binomial coefficient. With \(a=2,b=3,z=1\), the polynomial is
+\(x^5-(x-1)^2\) and the rational part of
+\(\sum_{n\geq1}\binom{5n}{2n}^{-1}\) is \(108/3017\).
+The same evaluation applies to reciprocal Fuss--Catalan numbers.
+For the \(k\)-ary Fuss--Catalan numbers
+\(F_k(n)=\binom{kn}{n}/((k-1)n+1)\), the series
+\(\sum_{n\geq1}z^n/F_k(n)\) equals
+\(((k-1)\theta+1)S_0(z)\) with \(a=1,b=k-1\).
+
+\section{The three hypergeometric evaluations}
+
+Take \(k\geq3\) and \(a=1,b=k-1\). In this section
+\(P_z(x)=x^k-zx+z\). For \(i=0,1,2\), let \(H_i(z)\) be
+\({}_k F_{k-1}\) at \(\rho z\), with upper parameters \(1\) and
+\((k-2+i+\ell)/(k-1)\), \(0\leq\ell\leq k-2\), and lower parameters
+\((k+\ell)/k\), \(1\leq\ell\leq k-1\). Thus
+\(H_0(1),H_1(1),H_2(1)\) are the source's \(A_k,B_k,C_k\).
+Use the normalized functions
+\[
+ A(z)=\frac{H_0(z)}{(k-1)(k-2)},\qquad B(z)=\frac{H_1(z)}{k},
+ \qquad C(z)=H_2(z).
+\]
+Write \(A_n,B_n,C_n\) for their power-series coefficients. Multiplying
+the Pochhammer factors in each arithmetic progression gives
+\begin{align}
+ A_n&=\frac{n!((k-1)n+k-3)!}{(kn+k-1)!},\label{eq:coeff-a}\\
+ B_n&=\frac{n!((k-1)n+k-1)!}{(kn+k)!}
+     =\frac{1}{(n+1)\binom{k(n+1)}{n+1}},\label{eq:coeff-b}\\
+ C_n&=k(n+1)B_n.\label{eq:coeff-c}
+\end{align}
+In detail, for each positive integer \(m\), the product
+\(\prod_{\ell=0}^{m-1}((u+\ell)/m)_n\) is
+\((u)_{mn}/m^{mn}\). The lower product here omits the parameter
+\(2\) from the length-\(k\) progression starting at \((k+1)/k\);
+restoring it introduces \((2)_n=(n+1)!\). The common upper
+parameter \(1\) cancels the \(n!\) in the hypergeometric definition.
+These observations give \eqref{eq:coeff-a}--\eqref{eq:coeff-c},
+including their constant terms. The coefficients also give the
+contiguous relations
+\begin{equation}\label{eq:contig}
+ kB=(k-1)\bigl((k-1)\theta+k-2\bigr)A,\qquad
+ C=k(\theta+1)B .
+\end{equation}
+
+\begin{theorem}\label{thm:three}
+For \(0<|z|<R\), the three normalized functions satisfy
+\begin{align}
+ A(z)&=\int_1^\infty\frac{(k-1)x-k}{P_z(x)}\dd x
+       =-\frac{1}{z}\sum_{P_z(r)=0}r\Log(1-r),\label{eq:A}\\
+ B(z)&=\int_1^\infty\frac{1}{x P_z(x)}\dd x
+       =\frac{1}{z}\sum_{P_z(r)=0}\frac{\Log(1-r)}{k-(k-1)r},
+       \label{eq:B}\\
+ C(z)&=\int_1^\infty\frac{k x^{k-1}}{P_z(x)^2}\dd x
+       =1+z\int_1^\infty\frac{1}{P_z(x)^2}\dd x \notag\\
+     &=\frac{k}{R-z}
+       +z\sum_{P_z(r)=0}\frac{P_z''(r)}{P_z'(r)^3}\Log(1-r).
+       \label{eq:C}
+\end{align}
+Each extends to \(z=0\) by continuity. At \(z=1\),
+\eqref{eq:A} and \eqref{eq:B} give both identities in the original
+post. Equation \eqref{eq:C} gives the third evaluation, including its
+additive constant.
+\end{theorem}
+
+\begin{proof}
+For \(A\), substitute \(t=1-1/x\) in its proposed integral. The
+coefficient of \(z^n\) after geometric expansion is
+\[
+ \int_0^1 (kt-1)t^n(1-t)^{(k-1)n+k-3}\dd t
+   =\frac{\mathrm B(n+1,(k-1)n+k-2)}{k(n+1)-1}=A_n .
+\]
+The geometric expansion is uniformly convergent on \([0,1]\) for
+each \(|z|<R\), and the remaining weight is integrable for \(k\geq3\).
+Equation \eqref{eq:xPprime} gives residues \(r/z\) in the
+\(A\)-integral. The same cutoff argument as in Theorem~\ref{thm:roots}
+evaluates it. Equation \eqref{eq:coeff-b} gives \(B=S_{-1}/z\);
+\eqref{eq:beta} and \eqref{eq:base} then prove \eqref{eq:B}.
+
+Likewise \(C=kS_0/z\), and differentiating the integral for
+\(S_{-1}\) gives the rational integral for \(C\).
+The decomposition \(k x^{k-1}=P_z'(x)+z\) evaluates the derivative
+term as \([-1/P_z(x)]_1^\infty=1\).
+Finally, \eqref{eq:zero} and the identity
+\[
+ z\,\frac{P_z''(r)}{P_z'(r)^3}
+    =\frac{k(k-1)r(1-r)}{z(k-(k-1)r)^3}
+\]
+give the last formula. This identity uses \(r^k=z(r-1)\) and
+\eqref{eq:xPprime}.
+\end{proof}
+
+At \(k=3,z=1\), the three normalized values are
+\[
+ \begin{aligned}
+ A(1)&=0.517977853388534047\ldots,\\
+ B(1)&=0.371216975260247034\ldots,\\
+ C(1)&=1.242966132965461175\ldots .
+ \end{aligned}
+\]
+The linked post's update equates \(C_3\) with
+\(\int_1^\infty (x^3-x+1)^{-2}\dd x\).
+The latter is \(C_3-1\). The integral in David H's answer uses
+\(2u/(1-u^2+u^3)^2\) on \([0,1]\) and gives \(C_3\).
+The \(k=3\) coefficient identities from the Left to Solve card follow
+from \eqref{eq:coeff-a} and \eqref{eq:coeff-b}. \cite{third,david,card}
+
+\section{The cut, critical behavior, and exact truncation bounds}
+
+Return to arbitrary \(a,b>0\) as in Theorem~\ref{thm:roots}. The moments
+\[
+ m_n=\frac{1}{(n+1)\binom{k(n+1)}{a(n+1)}}\quad(n\geq0)
+\]
+are those of the measure on \([0,\rho]\) obtained by pushing
+\(a h(t)\dd t/t\) forward under \(h\). Write its density as
+\begin{equation}\label{eq:density}
+ f(y)=a\sum_{\substack{0<t<1\\h(t)=y}}
+      \frac{1-t}{|a-kt|},\qquad 0<y<\rho.
+\end{equation}
+Indeed, \(h'(t)=h(t)(a-kt)/(t(1-t))\) and there are exactly two
+inverse branches on \(0<y<\rho\). The Stieltjes representation and
+its jump are
+\begin{equation}\label{eq:jump}
+ S_{-1}(z)=z\int_0^\rho\frac{f(y)}{1-zy}\dd y,\qquad
+ S_{-1}(x+i0)-S_{-1}(x-i0)=2\pi i\,f(1/x)\quad(x>R).
+\end{equation}
+To see the sign, rewrite the integral as
+\(\int_0^\rho f(y)/(1/z-y)\dd y\).
+When \(z\) approaches the positive cut from above, \(1/z\)
+approaches the integration interval from below.
+The imaginary part tends to \(\pi f(1/x)\) by the Poisson kernel
+limit, and the real part tends to the principal value.
+The latter exists since \(f\) is smooth near \(1/x\).
+
+Stirling's formula gives the common convergence radius and the
+coefficient asymptotic
+\[
+ \frac{1}{\binom{kn}{an}}\sim
+       \sqrt{\frac{2\pi ab}{k}}\, R^{-n}\sqrt n .
+\]
+Consequently, for every integer \(j\geq-1\), as \(z\uparrow R\) along
+the real axis,
+\begin{equation}\label{eq:asymp}
+ S_j(z)\sim
+   \sqrt{\frac{2\pi ab}{k}}\,
+   \Gamma(j+3/2)(1-z/R)^{-j-3/2}.
+\end{equation}
+For the Abelian step, put \(z/R=e^{-\epsilon}\).
+If \(\alpha>-1\), the sum
+\(\epsilon^{\alpha+1}\sum_{n\geq1} n^\alpha e^{-\epsilon n}\)
+is a Riemann sum tending to \(\Gamma(\alpha+1)\).
+Replacing \(n^\alpha\) by an asymptotically equivalent sequence
+preserves the limit by comparing the tail termwise.
+Equation \eqref{eq:asymp} follows with \(\alpha=j+1/2\).
+
+The family \(A\) in Theorem~\ref{thm:three} has a finite limit at the
+critical point. In fact, \eqref{eq:coeff-a} and Stirling's formula yield
+\[
+ A_n R^n\sim \sqrt{2\pi}\,
+       \frac{(k-1)^{k-5/2}}{k^{k-1/2}}\,n^{-3/2}.
+\]
+Applying the same scaled Riemann-sum argument to
+\(u^{-3/2}(1-e^{-u})\), whose integral is \(2\sqrt{\pi}\) by
+integration by parts, shows that
+\begin{equation}\label{eq:edge-a}
+ A(R)-A(z)\sim
+  2\pi\sqrt2\,\frac{(k-1)^{k-5/2}}{k^{k-1/2}}\sqrt{1-z/R}.
+\end{equation}
+Thus the contiguous relation \eqref{eq:contig} takes a finite
+square-root cusp to the inverse-square-root divergence of \(B\)
+and then to the divergence of order \(3/2\) of \(C\).
+
+Finally, the moment ratios \(m_{n+1}/m_n\) are strictly increasing by
+Cauchy--Schwarz and are bounded above by \(\rho\). The limit is \(\rho\)
+since there is positive measure arbitrarily close to \(\rho\), and
+the geometric means of the successive ratios therefore tend to
+\(\rho\). For real \(0<z<R\), set
+\(u_n=z^n/(n\binom{kn}{an})\). For \(N\geq0\) we obtain the exact
+two-sided bound
+\begin{equation}\label{eq:tail}
+ \frac{u_{N+1}}{1-u_{N+2}/u_{N+1}}
+ \ \leq\ S_{-1}(z)-\sum_{n=1}^N u_n\
+ \leq \frac{u_{N+1}}{1-z/R}.
+\end{equation}
+For \(S_j\), the analogous upper bound uses the first omitted
+weighted term and the ratio bound
+\((z/R)((N+2)/(N+1))^{j+1}\) when that ratio is below one.
+Both bounds are rational for rational \(z\). For \(A\),
+the positive Beta quotient in the proof of
+Theorem~\ref{thm:three} bounds the successive term ratios by \(z/R\)
+and gives the same geometric upper bound.
+
+\section*{Reproducibility}
+
+The accompanying \texttt{verify.py} compares exact factorial and
+hypergeometric coefficients, computes rational tail intervals, and
+checks the root expressions and integrals independently at high
+precision. It includes unequal slopes and parameters approaching the
+cut. The proofs above establish the formulas for the full parameter
+ranges. This research note and its checks were prepared with OpenAI
+Codex.
+
+\begin{thebibliography}{10}
+\bibitem{original}
+T. Piezas III, \emph{Connecting two reciprocal-binomial and factorial
+series}, Mathematics Stack Exchange, question 2084716.
+\url{https://math.stackexchange.com/q/2084716}
+\bibitem{card}
+Left to Solve, \emph{Problem \texttt{mse-2084716} and its Lean statement}.
+\url{https://lefttosolve.com/p/mse-2084716}
+\bibitem{third}
+T. Piezas III, \emph{What is the third contiguous hypergeometric value as
+an integral?}, Mathematics Stack Exchange, question 2091474.
+\url{https://math.stackexchange.com/q/2091474}
+\bibitem{batir}
+N. Bat{\i}r, \emph{On the series
+\(\sum_{n=1}^{\infty}\binom{3n}{n}^{-1}n^{-s}x^n\)},
+Proc. Indian Acad. Sci. Math. Sci. 115 (2005), 371--381.
+\url{https://doi.org/10.1007/BF02829799}
+\bibitem{sofo}
+A. Sofo, \emph{Integral representations of ratios of binomial
+coefficients}, Int. J. Pure Appl. Math. 31 (2006), 29--46.
+\url{https://www.ijpam.eu/contents/2006-31-1/4/4.pdf}
+\bibitem{pain}
+J.-C. Pain, \emph{Reciprocal binomial sums via Beta integrals}, 2026.
+\url{https://arxiv.org/abs/2604.04566}
+\bibitem{elkies}
+N. D. Elkies, answer on the shifted factorial series,
+Mathematics Stack Exchange, 2013.
+\url{https://math.stackexchange.com/a/517115}
+\bibitem{unweighted}
+T. Piezas III, answer on the inverse-binomial sum with weight \(1/n\),
+Mathematics Stack Exchange, 2017.
+\url{https://math.stackexchange.com/a/2083483}
+\bibitem{david}
+David H, answer on the integral for \(C_3\),
+Mathematics Stack Exchange, 2017.
+\url{https://math.stackexchange.com/a/2091623}
+\end{thebibliography}
+\end{document}
