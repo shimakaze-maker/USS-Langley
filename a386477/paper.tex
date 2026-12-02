@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The maximum number of regions in arrangements of regular star polygons},
+  pdfauthor={OpenAI Codex}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\comp}{c}
+\newcommand{\figtype}[2]{\{#1/#2\}}
+
+\title{The maximum number of regions in arrangements of regular star polygons}
+\author{Research note prepared by OpenAI Codex}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For prescribed regular star figures of types $\figtype{m_i}{k_i}$, with
+independent centers, scales, and orientations, the maximum number of plane
+regions is
+\[
+  2+\sum_i m_i(k_i-1)+2\sum_{i<j}\min(m_i k_j,m_j k_i)
+\]
+for a nonempty collection. A placement in which all sides are tangent to one
+circle attains every pairwise intersection bound at once. The upper bound
+uses connected components of intersections and Euler characteristic, so it
+applies to drawings with tangencies or overlapping edges. The formula
+recovers the known maximum $12n^2-6n+2$ for $n$ regular hexagrams, the
+problem recorded as OEIS A386477, Conjecture~2.
+\end{abstract}
+
+\section{Setup and prior work}
+
+For integers $m\ge 3$ and $1\le k<m/2$, a regular star figure of type
+$\figtype{m}{k}$ consists of the $m$ closed segments joining vertex $j$ to
+vertex $j+k$, with indices modulo $m$, on a regular $m$-gon. We allow
+$k=1$ and allow $m$ and $k$ to have a common divisor. In particular,
+$\figtype{6}{2}$ is the union of the boundaries of two equilateral
+triangles. We count the connected components of the complement of the
+drawn segments in $\mathbb R^2$, including the unbounded component.
+
+Left to Solve lists the unrestricted regular-hexagram problem under
+\texttt{oeis-a386477} \cite{lefttosolve}. The OEIS entry distinguishes the
+concentric, equal-radius construction (Theorem~1) from the case of
+arbitrary radii and centers (Conjecture~2) \cite{hexagrams}. Cutler,
+Karlsson, and Sloane give the unrestricted maximum in Section~14.3 of
+\cite{pancake}, by analogy with their pentagram argument. Their argument
+for pentagrams bounds the number of crossings on a line and then uses
+Euler's formula. We extend this approach to mixtures of prescribed types.
+A common circle tangent to the sides replaces the common circumcircle
+used for identical types, and component counting gives an upper bound
+directly for degenerate placements.
+
+\begin{theorem}\label{thm:max}
+Let $n\ge 1$ and prescribe types $\figtype{m_i}{k_i}$ for $1\le i\le n$.
+Over all placements with arbitrary centers, positive radii, and
+orientations, the largest number of regions is
+\begin{equation}\label{eq:max}
+  2+\sum_{i=1}^n m_i(k_i-1)
+    +2\sum_{1\le i<j\le n}\min(m_i k_j,m_j k_i).
+\end{equation}
+With zero figures the plane has one region.
+\end{theorem}
+
+\section{An upper bound for arbitrary placements}
+
+Write $\comp(X)$ for the number of connected components of a finite union
+of closed segments and points, including $\comp(\varnothing)=0$.
+
+\begin{lemma}\label{lem:line}
+For any line $\ell$ and regular star figure $S$ of type $\figtype{m}{k}$,
+$\comp(\ell\cap S)\le 2k$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $\ell$ contains none of the $m$ vertices on the
+circumcircle. The vertices on each side of $\ell$ form a cyclic interval.
+Let the smaller interval have $t$ vertices, label them $0,\dots,t-1$,
+and keep the cyclic indexing for the remaining vertices. A step of size
+$k$ starting in this interval cannot wrap around modulo $m$, since
+$t+k\le m$. Exactly $\min(t,k)$ such steps leave the interval. The number
+entering it is the same, since the step map is a permutation. Thus exactly
+$2\min(t,k)$ edges have endpoints on opposite sides of $\ell$. The
+intersection has at most that many components.
+
+Now choose two parallel translates of $\ell$ by small displacements
+$+\varepsilon$ and $-\varepsilon$. Take $\varepsilon$ small enough that
+all vertices originally off $\ell$ stay on their original sides. An edge
+with endpoints strictly on opposite sides of $\ell$ meets both translated
+lines. An edge with exactly one endpoint on $\ell$ meets exactly one
+translate. An edge contained in $\ell$ meets neither. Consequently each
+vertex on $\ell$ incident to two edges off $\ell$ contributes one to the
+average of the two translated edge counts. If an edge lies in $\ell$,
+its two endpoints together have two other incident edges and contribute
+one to this average. There is at most one such edge because a line meets
+the circumcircle at most twice. The intersection with $\ell$ is the union
+of the strict crossing points, the vertices on $\ell$ off any contained
+edge, and the contained edge if present. Its component count is at most
+the average just described, which is at most $2k$.
+\end{proof}
+
+Each figure is connected. For $k=1$ its consecutive edges meet at vertices.
+For $k>1$ the endpoints of edges starting at $j$ and $j+1$ alternate
+on the circumcircle, so the edges cross. Each edge has exactly
+$2(k-1)$ proper self-crossings. The $k-1$ vertices strictly inside its
+shorter boundary arc each have two incident edges whose other endpoints
+are strictly outside that arc. These are exactly the edges whose endpoints
+alternate with those of the given edge. The supporting lines of all edges
+of one figure are distinct tangents to its concentric circle of radius
+$R\cos(\pi k/m)$, where $R$ is its circumradius. A point lies on at
+most two distinct tangents to a circle, so these crossings are simple.
+There are therefore $s_i=m_i(k_i-1)$ self-crossings in figure $S_i$.
+
+Let $\chi(X)=V-E$ for the finite graph obtained by subdividing $X$ at
+vertices, crossings, and endpoints of overlaps. Subdivision preserves
+$\chi$. In each $S_i$, the original vertices have degree two and the
+self-crossings have degree four, so $\chi(S_i)=-s_i$.
+For arbitrary $S_i$ and $S_j$, Lemma~\ref{lem:line} bounds the number
+of intersection components on each edge of $S_i$ by $2k_j$, since
+intersecting a line interval or point with a closed subsegment cannot
+split it. Taking the union over the $m_i$ edges can only merge
+components. Reversing the roles gives
+\begin{equation}\label{eq:pairupper}
+  \comp(S_i\cap S_j)\le B_{ij},
+  \qquad B_{ij}=2\min(m_i k_j,m_j k_i).
+\end{equation}
+
+Let $U_j=\bigcup_{i=1}^j S_i$, with $U_0=\varnothing$, and write
+$C=\comp(U_n)$. Subdivide the entire drawing so the unions and
+intersections are subgraphs of one graph. Counting vertices and edges
+gives $\chi(U_j)=\chi(U_{j-1})+\chi(S_j)-\chi(U_{j-1}\cap S_j)$.
+For any finite graph $X$, $\chi(X)\le\comp(X)$ by a spanning forest.
+Using Euler's formula for the possibly disconnected plane graph $U_n$,
+we get
+\begin{align}
+ F(U_n)
+ &=1+C+\sum_i s_i+\sum_j\chi(U_{j-1}\cap S_j)\notag\\
+ &\le 1+C+\sum_i s_i+\sum_{i<j}\comp(S_i\cap S_j).
+ \label{eq:euler}
+\end{align}
+Choose a representative figure from each connected component of $U_n$.
+The representative of the first component forms $C-1$ distinct disjoint
+pairs with the other representatives. Each such pair has
+$\comp(S_i\cap S_j)=0$ and $B_{ij}\ge 1$. Thus the sum in
+\eqref{eq:euler} is at most $\sum_{i<j}B_{ij}-(C-1)$, which proves
+the upper bound in \eqref{eq:max}.
+
+\section{A construction attaining all pair bounds}
+
+Use a shared center and a common circle of radius $1$ tangent to every
+side. For figure $i$ take circumradius $\sec(\pi k_i/m_i)$. Measure
+angles in turns and choose its side normals to have angles
+\[
+  \beta_i+\frac{a}{m_i}\pmod{1},\qquad 0\le a<m_i.
+\]
+The endpoints of each side with normal angle $u$ have polar angles
+$u\pm k_i/(2m_i)$ in turns. This realizes the required step-$k_i$ figure,
+and the side extends a distance $\tan(\pi k_i/m_i)$ on either side of
+its point of tangency. Set
+\[
+  D=\operatorname{lcm}(m_1,\dots,m_n),\qquad
+  \beta_i=\frac{i-1}{nD}.
+\]
+Every difference between normals from different figures is a nonzero
+offset modulo $1/D$. In particular their lines are distinct.
+
+Two distinct tangents with shorter angular separation $\delta$ in turns
+intersect a distance $\tan(\pi\delta)$ from each point of tangency
+when $0<\delta<1/2$. This follows from the right triangle formed by the
+center, one point of tangency, and the intersection. At $\delta=1/2$ the
+lines are parallel. Thus a pair of sides from $S_i$ and $S_j$ crosses
+in both interiors exactly when
+\[
+  0<\delta<h_{ij},\qquad h_{ij}=\min(k_i/m_i,k_j/m_j).
+\]
+There is no endpoint contact across figures, since both possible endpoint
+thresholds $k_i/m_i$ and $k_j/m_j$ are multiples of $1/D$.
+
+For $i<j$, write $d=\operatorname{lcm}(m_i,m_j)$ and
+$g=\gcd(m_i,m_j)$. The $m_i m_j$ differences $a/m_i-b/m_j$ modulo one
+form the grid of spacing $1/d$, with each value occurring $g$ times.
+Indeed the differences form the image of the homomorphism from the two
+cyclic index groups, whose image contains $1/d$ by B\'ezout's identity.
+With the offset $\beta_i-\beta_j$ added, the open circular interval
+$(-h_{ij},h_{ij})$ contains exactly $2d h_{ij}$ grid points. Its length
+is an integer number of grid spacings, and neither endpoint is a grid
+point. Hence there are exactly
+\[
+  2gd h_{ij}=2\min(m_i k_j,m_j k_i)=B_{ij}
+\]
+proper crossings between $S_i$ and $S_j$.
+
+Since every supporting line in the construction is a distinct tangent to
+the same circle, no three sides meet. All crossings are distinct and the
+union is connected, as every pair of figures intersects. Its vertices
+have degree two at original endpoints and degree four at crossings.
+Euler's formula now gives exactly \eqref{eq:max}, completing the proof
+of Theorem~\ref{thm:max}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\linewidth]{examples.pdf}
+  \caption{Two extremal placements. The dashed circle shows where the
+  sides are tangent and is omitted from the region count.}
+\end{figure}
+
+\section{Special cases}
+
+\begin{corollary}
+For $n\ge 1$ copies of a single type $\figtype{m}{k}$, the maximum is
+$2+mn(kn-1)$. For regular hexagrams and pentagrams it is, respectively,
+$12n^2-6n+2$ and $10n^2-5n+2$.
+\end{corollary}
+
+\begin{proof}
+For identical types, \eqref{eq:max} is
+$2+nm(k-1)+2mk\binom{n}{2}$. Substitute $(m,k)=(6,2)$ and $(5,2)$.
+\end{proof}
+
+For identical types the construction can also be read as one larger
+figure of type $\figtype{mn}{kn}$. List the $mn$ equally spaced vertices
+on the common circumcircle. Each of the $n$ original figures takes one
+residue class modulo $n$, and its chords take steps of size $kn$ in
+the larger indexing. For a mixed example, one pentagram and one hexagram
+have $5+6$ self-crossings and at most $20$ crossings between them. The
+common-tangent-circle placement attains the resulting $33$ regions.
+
+\section*{Reproducibility}
+
+The accompanying Python script enumerates side pairs in the explicit
+construction with integer angular coordinates and checks the pairwise
+counts and the Euler region count. The proof above applies to all
+admissible parameters and all placements.
+
+\begin{thebibliography}{9}
+
+\bibitem{lefttosolve}
+Left to Solve, \emph{A386477}, problem \texttt{oeis-a386477},
+accessed 2 December 2026.
+\href{https://lefttosolve.com/p/oeis-a386477}{Problem entry}.
+
+\bibitem{hexagrams}
+S.~R. Shannon and N.~J.~A. Sloane, \emph{A386477},
+The On-Line Encyclopedia of Integer Sequences, 2025.
+\href{https://oeis.org/A386477}{Sequence entry}.
+
+\bibitem{pancake}
+D.~O.~H. Cutler, J. Karlsson, and N.~J.~A. Sloane,
+\emph{Cutting a Pancake with an Exotic Knife},
+Journal of Integer Sequences \textbf{29} (2026), Article 26.4.5.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL29/Sloane/sloane8.html}{Journal article}.
+
+\end{thebibliography}
+\end{document}
