@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hmargin=1in,vmargin=0.83in]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dd}{\mathbin{!!}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\title{Counting distinct-difference pairings by their missing mirror pairs}
+\author{OpenAI Codex}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $F_r(n)$ count perfect matchings of $[2n]$ with distinct edge lengths
+that omit exactly $r$ of the pairs $\{i,2n+1-i\}$. We give an exact
+expansion in decorated cycles and determine the order of each fixed layer.
+For even $r\ge4$ the leading term is $B_r\binom nr$, where $B_r$ counts
+ordered pairs of edge-disjoint perfect matchings on $r$ labels.
+For odd $r\ge3$ the order drops to $n^{r-1}$. A separate vertex-subset
+formula computes the unrestricted count in $O(4^n n^2)$ arithmetic
+operations and polynomial space.
+\end{abstract}
+
+\section{The count on a line}
+Alapan Das asked for the number $T(2n)$ of pairings of $[2n]=\{1,\ldots,2n\}$
+with distinct absolute differences \cite{das}. A pairing here is an unordered
+set of unordered pairs on labeled positions. The count is OEIS A060963
+\cite{oeis}. Nordh tabulated these perfect Skolem-type sequences and proved
+oddness by reversal \cite[Section 3]{nordh}. The Left to Solve formal
+question also concerns oddness \cite{lts}. We address the original
+enumeration and refine it by the number of missing mirror pairs.
+
+For $S\subseteq[2n]$ let $g_d(S)=\#\{i:i,i+d\in S\}$ for $d>0$.
+One exact answer, including $T(0)=1$, is
+\begin{equation}\label{eq:subset}
+T(2n)=\sum_{S\subseteq[2n]}(-1)^{|S|}[z^n]
+       \prod_{d=1}^{2n-1}(1+z\,g_d(S)).
+\end{equation}
+Indeed, the coefficient chooses $n$ distinct lengths and one edge of
+each chosen length inside $S$. A choice with endpoint set $U$ contributes
+$\sum_{S\supseteq U}(-1)^{|S|}$, which vanishes unless $U=[2n]$, when
+it is one. Precisely the perfect matchings survive. Truncating the product
+at degree $n$ and scanning all potential endpoints costs $O(n^2)$
+arithmetic operations per subset. The coefficients have $O(n\log(n+2))$
+bits, as does the running sum, and subsets can be processed consecutively.
+
+\section{Folding at the midpoint}
+Index the mirror pairs from the midpoint outwards:
+\[
+     D_i=\{n+1-i,n+i\},\quad i=1,\ldots,n .
+\]
+Their lengths are $2i-1$. Write $F_r(n)$ for the number of admissible
+matchings that omit $r$ of these pairs, so $T(2n)=\sum_{r=0}^n F_r(n)$.
+Choose an $r$-element set $I\subseteq[n]$. On $I$ take a collection $C$
+of disjoint undirected simple cycles covering $I$, each of length at least
+three. Give each cycle edge $ij$ one of two types:
+\[
+ \begin{array}{c|c}
+ \text{type}&\text{length}\\\hline
+ \text{same side}&|i-j|\\
+ \text{opposite sides}&i+j-1
+ \end{array}
+\]
+Call the decoration admissible if every cycle has an even number of
+same-side edges and all its edge lengths, across the entire collection,
+are distinct from each other and from $\{2h-1:h\notin I\}$.
+
+\begin{theorem}\label{th:fold}
+With $c(C)$ the number of cycles and $A(C,I)$ the number of admissible
+decorations, the exact layer count is
+\[
+ F_r(n)=\sum_{\substack{I\subseteq[n]\\ |I|=r}}\;
+          \sum_{C\text{ on }I} 2^{c(C)} A(C,I).
+\]
+The empty cover contributes one at $r=0$, and $F_1(n)=F_2(n)=0$
+whenever the layers are defined.
+\end{theorem}
+
+\begin{proof}
+Contract each $D_i$ to one vertex. A retained mirror edge forms an
+isolated loop. Every other vertex has degree two. A pair of parallel
+edges between two contracted vertices would use both endpoints of each
+mirror pair. Those edges would be reflections of each other and have the
+same length. The remaining components are therefore simple cycles.
+
+To lift a decorated cycle, start with a side of the midpoint for one
+incidence. Propagate along a cycle edge, switching sides for the
+opposite-sides type. At each vertex switch sides again, since its two
+incidences must use the two different points of $D_i$. After a full turn
+the number of switches has the parity of the number of same-side edges.
+Hence an admissible decoration has exactly two lifts for each cycle,
+interchanged by reflection on that component. They give distinct edge
+sets since the two neighbors of a vertex are different. The global
+length condition is exactly the condition that the lifts and retained
+mirror edges can coexist.
+\end{proof}
+
+\section{How large is a fixed layer?}
+For even $r=2s$, let $B_{2s}$ be the number of ordered pairs of
+edge-disjoint perfect matchings on $2s$ labeled vertices. With
+$(-1)\dd=1$, inclusion--exclusion over the edges of the first
+matching gives
+\[
+ B_{2s}=(2s-1)\dd\sum_{j=0}^{s}(-1)^j\binom{s}{j}(2s-2j-1)\dd .
+\]
+For example, $B_4=6$. For all $s\ge2$ this constant is positive:
+the alternating edges of a cycle of length $2s$ give two disjoint matchings.
+
+\begin{theorem}\label{th:growth}
+For fixed $r$ as $n\to\infty$,
+\[
+ \begin{aligned}
+ F_r(n)&=B_r\binom nr+O_r(n^{r-1}) && (r\ge4\text{ even}),\\
+ F_r(n)&=\Theta_r(n^{r-1}) && (r\ge3\text{ odd}).
+ \end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}
+Call the $r$ omitted classes active. An odd edge length on the active
+points must equal $2h-1$ for an active index $h$, since every inactive
+class already uses its odd length. Such an edge joins distinct classes
+$i,j$, so
+\[
+             i+j=2h \quad\text{or}\quad |i-j|=2h-1 .
+\]
+Even if $h$ equals one endpoint, neither equation is an identity in the
+distinct class variables. For fixed $r$ there are boundedly many choices
+of endpoints and signs. Each nontrivial affine equation permits
+$O_r(n^{r-1})$ labeled tuples, by solving for one variable. Each tuple
+supports only boundedly many pairings. Thus all configurations with an
+odd active length contribute $O_r(n^{r-1})$.
+
+Every active class contains one odd and one even position. If $r$ is
+odd, pairing those positions requires at least one odd length, proving
+the upper bound. For even $r$, pairings with exclusively even active
+lengths consist of a matching on the odd positions and another on the
+even positions. A common class pair in the two matchings gives reflected
+edges of equal length. There are $B_r$ ordered choices without such a
+pair. Two edges belonging to distinct unordered class pairs can have the
+same length only on a nontrivial affine hyperplane: fix the order and
+parities of the indices, so each length has the form $\pm(i-j)$ or
+$i+j-1$. Different class pairs give linear forms with different supports.
+Outside $O_r(n^{r-1})$ exceptional index sets, all $B_r$ choices
+therefore work. Inactive lengths are odd. This proves the even formula.
+
+For the lower bound with $r=3$, use the triple $a,a+d,a+2d$ for any
+positive odd $d$ with $a+2d\le n$. Mark all three edges opposite-sides.
+Their lengths are distinct, and the only odd one is $2(a+d)-1$, which is
+available. There are $\sum_{d\ \mathrm{odd},\,2d<n}(n-2d)=\Theta(n^2)$
+such triples.
+
+For odd $r\ge5$, take even indices
+$p=4u$, $q=4v$, $h=2(u+v)$ and $r-3$ further even indices
+$x_1,\ldots,x_{r-3}$. Use the cycle
+\[
+         p,q,h,x_1,\ldots,x_{r-3},p
+\]
+with only $pq$ marked opposite-sides. Its length $2h-1$ is available.
+The other $r-1$ edges have even lengths, and their number satisfies the
+cycle condition. Choose $u,v\in[\lfloor n/4\rfloor]$ and the $x_i$ in
+$[n]\cap2\mathbb Z$. This gives $\Theta_r(n^{r-1})$ tuples before
+discarding coincidences. Their sole imposed linear relation in the class
+variables is $p+q=2h$. Equality of two absolute differences on disjoint
+edges has four nonzero coefficients and cannot follow from that
+relation. For edges with a common vertex, equality forces either
+coincident indices or that the common vertex is the midpoint of the
+other two. The cycle uses $qh$ and omits $ph$, so it never compares the
+two differences forced equal by $p+q=2h$. All collisions and coincident
+indices thus remove only $O_r(n^{r-2})$ tuples by the same hyperplane
+count. At most $r!$ labelings yield the same active set. Each surviving
+set has a lift by Theorem~\ref{th:fold}, proving the required lower bound.
+\end{proof}
+
+\paragraph{Numerical check.}
+For $n=8$, the nonzero layers are
+\[
+\begin{array}{c|rrrrrrr}
+r&0&3&4&5&6&7&8\\\midrule
+F_r(8)&1&62&456&2084&8930&28896&44740 .
+\end{array}
+\]
+Their sum is $85169$. The companion Python program enumerates ordinary
+pairings and decorated cycle covers separately and verifies agreement
+in every layer through $n=8$. It also evaluates~\eqref{eq:subset} and
+checks the totals against A060963. Moody's earlier program counts the
+unrestricted sequence by placing lengths in descending order \cite{moody}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{das} A. Das, \emph{Number of sets of distinct pairs which doesn't
+share difference}, MathOverflow, question 390413 (2021).
+\url{https://mathoverflow.net/q/390413}.
+\bibitem{oeis} E. Friedman, \emph{A060963}, The On-Line Encyclopedia of
+Integer Sequences (2001). \url{https://oeis.org/A060963}.
+\bibitem{nordh} G. Nordh, \emph{Perfect Skolem sets}, Discrete Mathematics
+308 (2008), 1653--1664. \url{https://arxiv.org/abs/math/0506155}.
+\bibitem{lts} Left to Solve, \emph{mo-390413}, problem statement and
+activity. \url{https://lefttosolve.com/p/mo-390413}.
+\bibitem{moody} E. Moody, \emph{generalised-langford}, Java enumeration
+program. \url{https://github.com/EdwardMGraphite/generalised-langford}.
+\end{thebibliography}
+\end{document}
