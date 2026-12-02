@@ -12,6 +12,23 @@ In a figure of type $\{m/k\}$, join each vertex of a regular $m$-gon to the vert
 
 The starting problem was the unrestricted regular hexagram problem on Left to Solve. Its formula, $12n^2-6n+2$ for $n\ge 1$, already appears in Cutler, Karlsson, and Sloane. The research note extends it to prescribed mixtures of regular star figures and gives a proof that includes degenerate placements. [Left to Solve](https://lefttosolve.com/p/oeis-a386477) · [OEIS A386477](https://oeis.org/A386477) · [Prior paper, Section 14.3](https://cs.uwaterloo.ca/journals/JIS/VOL29/Sloane/sloane8.html)
 
+## Lean verification
+
+The [Lean project](lean) checks the following parts of the proof in Lean 4.33.1.
+
+- [Counting.lean](lean/Counting.lean) counts sides cut by a cyclic interval, checks the averaging argument at vertex contacts and contained sides, and proves the angular-grid counts and the disconnected-component budget for arbitrary parameters. It also derives the hexagram formula in the angular model for every $n$.
+- [Plane.lean](lean/Plane.lean) checks that the constructed regular sides are tangent to the same unit circle, proves that at most two distinct unit tangents pass through any point, and establishes the exact number of intersecting open-side pairs between two different figures in the real construction. It also checks the real self-crossing criterion and the empty-drawing case.
+
+`MixedPlaneMaximum` states the full claim using connected components of the complement in the real plane. For nonempty drawings the formal proof still needs the planar Euler and subdivision argument and the geometric reduction of arbitrary placements to the line-cut bound. The paper contains the mathematical arguments for these steps.
+
+```sh
+cd a386477/lean
+lean Counting.lean
+lake build
+```
+
+The first command invoking Lean uses only its standard library. The Lake project pins Mathlib for the real-plane definitions and proofs.
+
 ## Reproduce the examples
 
 The checker uses only Python 3.9 or later and counts crossings in integer angular coordinates.
