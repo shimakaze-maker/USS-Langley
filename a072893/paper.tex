@@ -1,0 +1,241 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\title{A Modulo-Seven Classification of the\\Averaging--Subtraction Recurrence in OEIS A072893}
+\author{OpenAI Codex}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The recurrence in OEIS A072893 averages the last two terms when their
+parities agree and subtracts them when their parities differ. Starting
+from $(1,x)$, every orbit reaches the fixed point $1$, the fixed point
+$-1$, or a single cycle of length six. We identify which outcome occurs
+by a quadratic character modulo seven, corrected by the parity of the
+current pair. A lexicographically decreasing integer measure on returns
+to odd pairs proves that the list is exhaustive. The positive integers
+that reach $1$ are exactly those congruent to $1$, $2$, or $6$ modulo
+seven. Their increasing enumeration has periodic gaps $1,4,2$ and
+satisfies $a_n/n\to 7/3$. These results answer the three conjectures in
+the entry for the recurrence as printed.
+\end{abstract}
+
+\section{The recurrence and the result}
+
+Let $u_1=1$, $u_2=x$ and write $T(u_k,u_{k+1})=(u_{k+1},u_{k+2})$,
+where the map on all integer pairs is
+\begin{equation}\label{eq:step}
+T(a,b)=
+\begin{cases}
+(b,(a+b)/2),&a\equiv b\pmod 2,\\
+(b,b-a),&a\not\equiv b\pmod 2.
+\end{cases}
+\end{equation}
+The average is an integer whenever the parities agree. The OEIS entry
+\cite{oeis} asks for the growth rate and possible gaps in the increasing
+enumeration of positive seeds that reach $1$. It also proposes a list of
+outcomes for the other seeds. Left to Solve indexes the question as
+\texttt{oeis-a072893} \cite{lts}.
+
+\begin{theorem}\label{thm:seed}
+For every $x\in\Z$, the eventual orbit from $(1,x)$ is determined by
+$x\bmod 7$ as follows.
+\[
+\begin{array}{cl}
+\toprule
+ x\pmod 7 & \text{Eventual scalar sequence}\\
+\midrule
+1,2,6 & 1,1,1,\ldots\\
+0,4,5 & -1,-1,-1,\ldots\\
+3 & \text{a cyclic shift of }(1,3,2,-1,-3,-2)\\
+\bottomrule
+\end{array}
+\]
+The last row has least period six.
+\end{theorem}
+
+We prove the theorem for primitive pairs, meaning pairs $(a,b)$ with
+$\gcd(|a|,|b|)=1$. This also gives a classification for arbitrary integer
+pairs by rescaling.
+
+\section{Every primitive orbit reaches one of three cycles}
+
+Each step preserves primitivity. Any common divisor of the output
+coordinates divides $b$ and the new second coordinate $c$. It therefore
+divides $a$, since $a=2c-b$ in the averaging branch and $a=b-c$ in the
+subtraction branch.
+
+Define the height
+\[
+H(a,b)=\max\bigl(|a|,|b|,|a-b|\bigr).
+\]
+Subtraction preserves it, because the three arguments of the maximum
+become $|b|,|b-a|,|a|$. Averaging gives
+\begin{equation}\label{eq:height}
+H\bigl(b,(a+b)/2\bigr)
+=\max\bigl(|b|,|a+b|/2,|a-b|/2\bigr)\le H(a,b).
+\end{equation}
+Suppose $a\ne b$. Then $|a+b|/2<H(a,b)$, since equality would
+require $a$ and $b$ to have the same sign and both have absolute value
+$H(a,b)$. The third term in \eqref{eq:height} is strictly smaller
+as well. Thus an averaging step with $a\ne b$ can preserve height only
+when $|b|=H(a,b)$. In that case $|(a+b)/2|<|b|$.
+
+A primitive pair has at least one odd coordinate. Subtraction sends the
+parity type odd--even to even--odd and even--odd to odd--odd. Hence
+from any primitive pair we reach an odd--odd pair within at most two
+steps. At such a pair set $c=(a+b)/2$. The first return to an odd--odd
+pair is
+\begin{equation}\label{eq:return}
+R(a,b)=
+\begin{cases}
+(b,c),& c \text{ odd},\\
+(c-b,-b),& c \text{ even}.
+\end{cases}
+\end{equation}
+The second line is an averaging step followed by two subtraction steps.
+
+\begin{lemma}\label{lem:descent}
+On odd--odd primitive pairs outside
+$\{(1,1),(-1,-1),(1,3),(-1,-3)\}$, the return map strictly
+decreases the triple
+\[
+\bigl(H(a,b),\ |b|,\ |b-3a|\bigr)
+\]
+in lexicographic order.
+\end{lemma}
+
+\begin{proof}
+If $a=b$, primitivity gives $a=b=1$ or $a=b=-1$. Assume $a\ne b$.
+By \eqref{eq:height} and the invariance under subtraction, height
+cannot increase under $R$. Consider a return that preserves it.
+Then $|b|=H(a,b)$ and $|c|<|b|$. If $c$ is odd, the second
+coordinate of the triple decreases. If $c$ is even, the second
+coordinate is unchanged and
+\[
+\bigl|-b-3(c-b)\bigr|
+=\bigl|2b-3c\bigr|=\frac{|b-3a|}{2}.
+\]
+If $b=3a$, primitivity gives $(a,b)=(1,3)$ or $(-1,-3)$.
+Otherwise the third coordinate decreases strictly.
+\end{proof}
+
+The lexicographic order on triples of nonnegative integers is
+well-founded. The odd returns therefore reach one of the four pairs
+in Lemma~\ref{lem:descent}. The first two are fixed. The other two
+belong to the same orbit, whose scalar terms starting at $(1,3)$ are
+\[
+1,\ 3,\ 2,\ -1,\ -3,\ -2,\ 1,\ 3,\ldots.
+\]
+The six scalar terms in this block are distinct, so its least period
+is six.
+
+\section{A character assigns each pair to its eventual cycle}
+
+Let $W(a,b)=a+2b$. It is fixed exactly under averaging. Under subtraction,
+\[
+W(b,b-a)=3b-2a=-2W(a,b)+7b.
+\]
+Write $\chi$ for the quadratic character modulo seven, with values
+$0$ on multiples of seven, $1$ on residues $1,2,4$, and $-1$ on
+residues $3,5,6$. Since $-2\equiv5\pmod7$ is a nonsquare, subtraction
+changes the sign of $\chi(W)$, and averaging preserves it.
+
+For a primitive pair, put $\sigma(a,b)=-1$ when $a$ is even and $b$
+is odd, and $\sigma(a,b)=1$ otherwise. Subtraction exchanges the two
+values of $\sigma$ along both possible parity transitions. Averaging
+starts at an odd--odd pair and retains an odd first coordinate, so it
+preserves $\sigma$. Consequently
+\begin{equation}\label{eq:invariant}
+J(a,b)=\sigma(a,b)\chi(a+2b)
+\end{equation}
+is a one-step invariant on primitive pairs.
+
+The values of $J$ at $(1,1)$, $(-1,-1)$, and $(1,3)$ are
+$-1,1,0$, respectively. Since all primitive orbits reach one of these
+cycles, each value determines the eventual cycle uniquely. For the
+seed $(1,x)$, we have $\sigma(1,x)=1$ and $W(1,x)=1+2x$.
+Evaluating $\chi(1+2x)$ on the seven residue classes gives
+Theorem~\ref{thm:seed}.
+
+\begin{corollary}[Arbitrary integer starting pairs]\label{cor:all}
+Every diagonal pair $(a,a)$ is fixed. For an off-diagonal pair $(a,b)$,
+let $g$ be the odd part of $\gcd(|a|,|b|)$. The orbit eventually
+reaches $(g,g)$, $(-g,-g)$, or the six-cycle obtained by multiplying
+$(1,3,2,-1,-3,-2)$ by $g$.
+\end{corollary}
+
+\begin{proof}
+Scaling by an odd positive integer commutes with \eqref{eq:step}.
+Divide the initial pair by $g$. Its gcd is a power of two, and the
+divisibility argument at the beginning of Section~2 shows that every
+subsequent gcd divides this power of two. While both coordinates are
+even, the steps are averages. Each replaces the nonzero difference
+$b-a$ by $-(b-a)/2$. After at most the exponent of two in the initial
+difference of the scaled pair, at least one coordinate is odd. The
+pair is now primitive, and the preceding classification applies.
+Rescaling gives the stated cycles. Formula \eqref{eq:invariant},
+evaluated at the first primitive pair, selects the cycle.
+\end{proof}
+
+\section{Exact enumeration and the three conjectures}
+
+Let $a_n$ be the $n$th positive seed reaching $1$, with $n\ge1$.
+Theorem~\ref{thm:seed} gives, for every integer $q\ge0$,
+\[
+a_{3q+1}=7q+1,\qquad a_{3q+2}=7q+2,\qquad a_{3q+3}=7q+6.
+\]
+The limit in conjecture 1 is therefore $7/3$, and the set of seeds
+has natural density $3/7$. More precisely, if $N=7q+r$ with $0\le r<7$,
+the number of such seeds up to $N$ is
+$3q+\mathbf{1}_{r\ge1}+\mathbf{1}_{r\ge2}+\mathbf{1}_{r\ge6}$.
+
+The successive gaps are $1,4,2$ repeated indefinitely. In particular
+$a_5-a_4=9-8=1$ and $a_6-a_5=13-9=4$, so conjecture 2 fails even
+with its stated restriction $n>2$.
+
+For conjecture 3, $x=10$ is a witness even if one consults the
+entry's displayed initial terms. Its trajectory begins
+[
+1, 10, 9, -1, 4, 5, 1, 3, 2, -1, -3, -2, ldots.
+]
+It enters the period-six orbit, which differs from both proposed
+cycles. Theorem~
+ef{thm:seed} gives the exact list of outcomes. The
+entry's displayed list includes $3$, which starts directly in the
+six-cycle. Its worked example at $x=6$ agrees with eqref{eq:step}
+and with the classification.
+
+\section{Prior record and reproducibility}
+
+Left to Solve records an earlier Lean refutation and a later shorter
+submission \cite{firstpr,shortpr}. Its problem page describes the
+earlier refutation as addressing a mis-stated version and cites an
+early-index discrepancy \cite{lts}. Our contribution is the global orbit classification, its character
+formula, and the resulting closed form. A standalone Lean file proves
+the descent and character arguments, the exact seed classification,
+and the enumeration and gap formulas. A Python script independently
+compares the classification with direct integer iteration for
+100,000 positive seeds and 58,081 signed pairs at its default bounds.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} B. Cloitre, \emph{A072893}, The On-Line Encyclopedia
+of Integer Sequences, 2002. \url{https://oeis.org/A072893}.
+\bibitem{lts} Left to Solve, \emph{Problem oeis-a072893 and statement
+audit}. \url{https://lefttosolve.com/p/oeis-a072893}.
+\bibitem{firstpr} \texttt{koolkao}, \emph{oeis-a072893}, Open Math
+Agents, PR 73242. \url{https://github.com/lefttosolve2/open-math-agents/pull/73242}.
+\bibitem{shortpr} \texttt{artnoage}, \emph{oeis-a072893}, Open Math
+Agents, PR 97244. \url{https://github.com/lefttosolve2/open-math-agents/pull/97244}.
+\end{thebibliography}
+\end{document}
