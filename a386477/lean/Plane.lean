@@ -55,6 +55,31 @@ private theorem dot_perp_eq_injective (p a b : Point) (hp : 0 < normSq p)
   · nlinarith only [hz, sq_nonneg (a.1 - b.1), sq_nonneg (a.2 - b.2)]
   · nlinarith only [hz, sq_nonneg (a.1 - b.1), sq_nonneg (a.2 - b.2)]
 
+/-- An affine line with nonzero normal contains at most two unit vectors. -/
+theorem at_most_two_unit_points_on_line (p a b c : Point) (level : ℝ)
+    (hp : 0 < normSq p)
+    (ha : normSq a = 1) (hb : normSq b = 1) (hc : normSq c = 1)
+    (hpa : dot p a = level) (hpb : dot p b = level) (hpc : dot p c = level)
+    (hab : a ≠ b) (hac : a ≠ c) : b = c := by
+  have eqSq (q : Point) (hq : normSq q = 1) (h : dot p q = level) :
+      (dot (perp p) q) ^ 2 = normSq p - level ^ 2 := by
+    have he := dot_perp_identity p q
+    rw [hq, h, mul_one] at he
+    linarith only [he]
+  have separated (q : Point) (h : dot p q = level) (hneq : a ≠ q) :
+      dot (perp p) a ≠ dot (perp p) q :=
+    fun he => hneq (dot_perp_eq_injective p a q hp (hpa.trans h.symm) he)
+  have neg (q : Point) (hq : normSq q = 1) (h : dot p q = level) (hneq : a ≠ q) :
+      dot (perp p) a + dot (perp p) q = 0 := by
+    have heq : (dot (perp p) a) ^ 2 = (dot (perp p) q) ^ 2 :=
+      (eqSq a ha hpa).trans (eqSq q hq h).symm
+    have hm : (dot (perp p) a - dot (perp p) q) *
+        (dot (perp p) a + dot (perp p) q) = 0 := by
+      nlinarith only [heq]
+    exact (mul_eq_zero.mp hm).resolve_left (sub_ne_zero.mpr (separated q h hneq))
+  exact dot_perp_eq_injective p b c hp (hpb.trans hpc.symm)
+    (by linarith only [neg b hb hpb hab, neg c hc hpc hac])
+
 /-- Three distinct tangents to the unit circle cannot contain one point.
 The normals are unit vectors, and `dot p a = 1` states tangency for normal `a`. -/
 theorem at_most_two_unit_tangents (p a b c : Point)
@@ -69,24 +94,7 @@ theorem at_most_two_unit_tangents (p a b c : Point)
         simp [dot, hx, hz] at hpa
       simpa [hx] using sq_pos_of_ne_zero hy
     · exact add_pos_of_pos_of_nonneg (sq_pos_of_ne_zero hx) (sq_nonneg p.2)
-  have eqSq (q : Point) (hq : normSq q = 1) (h : dot p q = 1) :
-      (dot (perp p) q) ^ 2 = normSq p - 1 := by
-    have he := dot_perp_identity p q
-    rw [hq, h, mul_one] at he
-    linarith only [he]
-  have separated (q : Point) (h : dot p q = 1) (hneq : a ≠ q) :
-      dot (perp p) a ≠ dot (perp p) q :=
-    fun he => hneq (dot_perp_eq_injective p a q hp (hpa.trans h.symm) he)
-  have neg (q : Point) (hq : normSq q = 1) (h : dot p q = 1) (hneq : a ≠ q) :
-      dot (perp p) a + dot (perp p) q = 0 := by
-    have heq : (dot (perp p) a) ^ 2 = (dot (perp p) q) ^ 2 :=
-      (eqSq a ha hpa).trans (eqSq q hq h).symm
-    have hm : (dot (perp p) a - dot (perp p) q) *
-        (dot (perp p) a + dot (perp p) q) = 0 := by
-      nlinarith only [heq]
-    exact (mul_eq_zero.mp hm).resolve_left (sub_ne_zero.mpr (separated q h hneq))
-  exact dot_perp_eq_injective p b c hp (hpb.trans hpc.symm)
-    (by linarith only [neg b hb hpb hab, neg c hc hpc hac])
+  exact at_most_two_unit_points_on_line p a b c 1 hp ha hb hc hpa hpb hpc hab hac
 
 /-- A location on the tangent with normal `polar θ`, at signed distance
 `u` from the point of tangency. -/

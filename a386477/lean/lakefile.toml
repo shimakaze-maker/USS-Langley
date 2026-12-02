@@ -8,4 +8,4 @@ rev = "v4.33.1"
 
 [[lean_lib]]
 name = "StarRegionsVerification"
-roots = ["Counting", "Plane"]
+roots = ["Counting", "Plane", "LineCuts", "SegmentCuts", "RegionCount"]

@@ -545,12 +545,64 @@ theorem regions_from_euler_at_simple_crossings (original crossings faces : Nat)
     faces = 2 + crossings := by omega
 
 
+/-- Number of cyclic step-`k` pairs with different labels. -/
+def cyclicDisagreements (m k : Nat) (label : Nat → Bool) : Nat :=
+  (List.range m).countP fun i => label i != label ((i + k) % m)
+
+private theorem countP_or_le {α : Type} (xs : List α) (p q : α → Bool) :
+    xs.countP (fun i => p i || q i) ≤ xs.countP p + xs.countP q := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.countP_cons]
+    cases p x <;> cases q x <;> simp <;> omega
+
+/-- A step of length `k` can disagree only if it passes an adjacent
+disagreement. Charging the `k` possible offsets yields the bound. -/
+theorem cyclic_disagreements_le (m k : Nat) (label : Nat → Bool) :
+    cyclicDisagreements m k label ≤ k * cyclicDisagreements m 1 label := by
+  induction k with
+  | zero =>
+    have hzero : cyclicDisagreements m 0 label = 0 := by
+      apply List.countP_eq_zero.mpr
+      intro i hi
+      rw [Nat.add_zero, Nat.mod_eq_of_lt (List.mem_range.mp hi)]
+      simp
+    simp [hzero]
+  | succ k ih =>
+    let next i := (i + k) % m
+    let a i := label i != label (next i)
+    let b i := label i != label ((i + 1) % m)
+    have hnext : (List.range m).countP (fun i => b (next i)) = cyclicDisagreements m 1 label := by
+      have h := (range_shift_perm m k).countP_eq b
+      change _ = (List.range m).countP b
+      simpa only [List.countP_map, Function.comp_def] using h
+    have hsplit : cyclicDisagreements m (k + 1) label ≤
+        (List.range m).countP (fun i => a i || b (next i)) := by
+      apply List.countP_mono_left
+      intro i _ hi
+      change (label i != label ((i + (k + 1)) % m)) = true at hi
+      change ((label i != label (next i)) ||
+        (label (next i) != label ((next i + 1) % m))) = true
+      have hidx : (next i + 1) % m = (i + (k + 1)) % m := by
+        simpa only [next, Nat.add_assoc] using Nat.mod_add_mod (i + k) m 1
+      rw [hidx]
+      have hBool (x y z : Bool) : (x != z) = true → ((x != y) || (y != z)) = true := by
+        cases x <;> cases y <;> cases z <;> decide
+      exact hBool _ _ _ hi
+    have hsum := Nat.le_trans hsplit (countP_or_le (List.range m) a (fun i => b (next i)))
+    change cyclicDisagreements m (k + 1) label ≤
+      cyclicDisagreements m k label + (List.range m).countP (fun i => b (next i)) at hsum
+    rw [hnext] at hsum
+    rw [Nat.succ_mul]
+    exact Nat.le_trans hsum (Nat.add_le_add_right ih _)
+
 /-- The signs of the vertices relative to the intersecting line. -/
 inductive LineSide where
   | negative | onLine | positive
   deriving DecidableEq
 
-private def shiftedSide (onPositive : Bool) : LineSide → Bool
+def shiftedSide (onPositive : Bool) : LineSide → Bool
   | .negative => false
   | .onLine => onPositive
   | .positive => true

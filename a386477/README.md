@@ -18,8 +18,11 @@ The [Lean project](lean) checks the following parts of the proof in Lean 4.33.1.
 
 - [Counting.lean](lean/Counting.lean) counts sides cut by a cyclic interval, checks the averaging argument at vertex contacts and contained sides, and proves the angular-grid counts and the disconnected-component budget for arbitrary parameters. It also derives the hexagram formula in the angular model for every $n$.
 - [Plane.lean](lean/Plane.lean) checks that the constructed regular sides are tangent to the same unit circle, proves that at most two distinct unit tangents pass through any point, and establishes the exact number of intersecting open-side pairs between two different figures in the real construction. It also checks the real self-crossing criterion and the empty-drawing case.
+- [LineCuts.lean](lean/LineCuts.lean) proves the pairwise component bound for arbitrary placements, including contacts and collinear overlap. It also proves connectedness of individual figures and of the nonempty common-circle drawing, and the absence of three distinct incident sides in that drawing.
+- [SegmentCuts.lean](lean/SegmentCuts.lean) proves that removing a straight segment from an open connected region leaves at most two components. If an endpoint lies inside the region, the complement of the segment in that region is connected.
+- [RegionCount.lean](lean/RegionCount.lean) proves the change in the global component count when one region is cut. It also derives the full geometric upper bound from the paper’s Euler region inequality.
 
-`MixedPlaneMaximum` states the full claim using connected components of the complement in the real plane. For nonempty drawings the formal proof still needs the planar Euler and subdivision argument and the geometric reduction of arbitrary placements to the line-cut bound. The paper contains the mathematical arguments for these steps.
+`MixedPlaneMaximum` states the full claim using connected components of the complement in the real plane. The remaining proof needs the global planar Euler relation for a simultaneous subdivision of the finitely many drawn sides and the incidence counts for that subdivision. In particular, `EulerRegionBound` is an explicit hypothesis of `plane_upper_of_euler_bound`. The research note gives the mathematical argument.
 
 ```sh
 cd a386477/lean
