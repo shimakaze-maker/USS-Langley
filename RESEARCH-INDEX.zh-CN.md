@@ -8,7 +8,7 @@
 
 | 项目 | 公开成果 | 状态 |
 |---|---|---|
-| 1557 年美第奇密报（2331） | [研究仓库](https://github.com/shimakaze-maker/medici-dispatch-1557)；[提交与复核记录](https://github.com/dbourdeau/cyphersolver/issues/2171) | 两段密文的转录与部分试读。原始码表来源和部分读法待核，未合并。 |
+| 1557 年美第奇密报（2331） | [中文论文全文](https://github.com/shimakaze-maker/medici-dispatch-1557/blob/main/PAPER.zh-CN.md)；[研究仓库](https://github.com/shimakaze-maker/medici-dispatch-1557)；[提交与复核记录](https://github.com/dbourdeau/cyphersolver/issues/2171) | 两段密文的转录与部分试读。原始码表来源和部分读法待核，未合并。 |
 | 1740 年瑞典外交密信（2246） | [归档 PR](https://github.com/dbourdeau/cyphersolver/pull/2191) | 同卷两组密文与当时的已有译读本匹配。已合并并记为发现者，不是首次破译。 |
 | 1894 年日文片假名电报（4650） | [转录与旁证 PR](https://github.com/dbourdeau/cyphersolver/pull/2248) | 明文转录、释文及另一档案线索。已合并并署名。 |
 | 1548 年目录条目 744 的相关文献 | [目录纠错与工作释文](https://github.com/dbourdeau/cyphersolver/issues/2194)；[证据包](https://github.com/dbourdeau/cyphersolver/issues/2194#issuecomment-7685851703) | 两项目录纠错获维护者确认；相关书信的试读待审。不是对 1548 年 7 月 4 日目标信的释读。 |
