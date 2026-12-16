@@ -1,0 +1,1131 @@
+from	to	signs	values	reading	status
+281r.02.01	281r.02.01	33	y	y	sure
+281r.02.02	281r.02.03	n+ 4	e n	en	sure
+281r.02.04	281r.02.05	oe f+	l o	lo	sure
+281r.02.06	281r.02.07	2+ n+	d e	de	sure
+281r.02.08	281r.03.04	T oe n+ X T .9 T	a l e m a ñ a	Alemaña	sure
+281r.03.05	281r.03.06	4 f+	n o	no	sure
+281r.03.07	281r.03.08	T 33	a y	ay	sure
+281r.03.09	281r.03.11	Q v n+	q u e	que	sure
+281r.03.12	281r.03.20	!! n+ w p f+ 4 2+ n+ 8	r e s p o n d e r	responder	sure
+281r.03.21	281r.03.24	p v n+ w	p u e s	pues	sure
+281r.03.25	281r.03.28	n+ w 16 T	e s t a	está	sure
+281r.03.29	281r.03.32	ae H n+ 4	b i e n	bien	sure
+281r.04.01	281r.04.08	p 8 f+ v n+ 33 2+ f+	p r o u e y d o	proveydo	sure
+281r.04.09	281r.04.12	T Q v H	a q u i	Aquí	sure
+281r.04.13	281r.04.14	w n+	s e	se	sure
+281r.04.15	281r.04.19	16 H n+ 4 n+	t i e n e	tiene	sure
+281r.04.20	281r.04.24	4 v n+ v T	n u e u a	nueva	sure
+281r.04.25	281r.04.27	Q v n+	q u e	que	sure
+281r.04.28	281r.05.01	n+ oe	e l	el	sure
+281r.05.02	281r.05.08	T 4 lp 8 T v n+	a n g r a u e	angraue[?]	probable
+281r.05.09	281r.05.13	16 f+ 8 4 T	t o r n a	torna	sure
+281r.05.14	281r.05.14	up	a	a	sure
+281r.05.15	281r.05.19	S T 36 n+ 8	h a z e r	hazer	sure
+281r.05.20	281r.05.24	lp n+ 4 16 n+	g e n t e	gente	sure
+281r.05.25	281r.05.26	2+ n+	d e	de	sure
+281r.05.27	281r.05.31	4 v n+ v f+	n u e u o	nuevo	sure
+281r.06.01	281r.06.08	2+ H 36 H n+ 4 2+ f+	d i z i e n d o	diziendo	sure
+281r.06.09	281r.06.11	Q v n+	q u e	que	sure
+281r.06.12	281r.06.13	oe T	l a	la	sure
+281r.06.14	281r.06.19	Q v H n+ 8 n+	q u i e r e	quiere	sure
+281r.06.20	281r.06.23	p T 8 up	p a r a	para	sure
+281r.06.24	281r.06.31	2+ n+ m+ n+ 4 2+ n+ 8	d e f e n d e r	defender	sure
+281r.07.01	281r.07.02	w v	s u	su	sure
+281r.07.03	281r.07.08	n+ w 16 T 2+ f+	e s t a d o	estado	sure
+281r.07.09	281r.07.11	2+ n+ oe	d e l	del	sure
+281r.07.12	281r.07.16	aq f+ 4 2+ n+	c o n d e	conde	sure
+281r.07.17	281r.07.21	4 T w T f+	n a s a o	Nasao	sure
+281r.07.22	281r.07.22	33	y	y	sure
+281r.07.23	281r.07.24	2+ n+	d e	de	sure
+281r.07.25	281r.08.02	Q v H n+ 4	q u i e n	quien	sure
+281r.08.03	281r.08.04	w n+	s e	se	sure
+281r.08.05	281r.08.06	oe f+	l o	lo	sure
+281r.08.07	281r.08.14	Q v H w H n+ 8 n+	q u i s i e r e	quisiere	sure
+281r.08.15	281r.08.23	p n+ 8 16 v 8 ae T 8	p e r t u r b a r	perturbar	sure
+281r.08.24	281r.09.02	16 T q? ae H n+ 4	t a [q?] b i e n	También[?]	probable
+281r.09.03	281r.09.07	2+ H 36 n+ 4	d i z e n	dizen	sure
+281r.09.08	281r.09.10	Q v n+	q u e	que	sure
+281r.09.11	281r.09.12	n+ 4	e n	en	sure
+281r.09.13	281r.09.16	14 w 16 n+	e s t e	este	sure
+281r.09.17	281r.09.19	X n+ w	m e s	mes	sure
+281r.09.20	281r.09.21	2+ n+	d e	de	sure
+281r.09.22	281r.10.03	w n+ 16 H n+ 4 ae 8 n+	s e t i e n b r e	setienbre	sure
+281r.10.04	281r.10.05	n+ oe	e l	el	sure
+281r.10.06	281r.10.10	2+ v Q v n+	d u q u e	duque	sure
+281r.10.11	281r.10.12	2+ n+	d e	de	sure
+281r.10.13	281r.10.19	w T 30 f+ 4 H T	s a x o n i a	Saxonia	sure
+281r.10.20	281r.10.20	33	y	y	sure
+281r.10.21	281r.10.22	n+ oe	e l	él	sure
+281r.10.23	281r.10.25	S T 4	h a n	han	sure
+281r.10.26	281r.10.27	2+ n+	d e	de	sure
+281r.11.01	281r.11.02	33 8	y r	yr	sure
+281r.11.03	281r.11.04	n+ 4	e n	en	sure
+281r.11.05	281r.11.11	m-o? obar? T 4 aq H T	f? r? a n c i a	Francia[?]	probable
+281r.12.01	281r.12.03	2+ n+ oe	d e l	del	sure
+281r.12.04	281r.12.04	w	s	s[?]	probable
+281r.12.05	281r.12.05	!!	r	r[?]	probable
+281r.12.06	281r.12.07	2+ n+	d e	de	sure
+281r.12.08	281r.12.14	!! f+ X T 4 f+ w	r o m a n o s	Romanos	sure
+281r.13.01	281r.13.03	oe T w	l a s	Las	sure
+281r.13.04	281r.13.10	aq n+ 2+ v oe T w	c e d u l a s	cédulas	sure
+281r.13.11	281r.13.12	2+ n+	d e	de	sure
+281r.13.13	281r.13.15	oe f+ w	l o s	los	sure
+281r.13.16	281r.13.24	aq H 4 Q v n+ 4 16 T	c i n q u e n t a	cinquenta	sure
+281r.13.25	281r.13.27	X H .7	m i ll	mill	sure
+281r.13.28	281r.14.03	2+ v aq T 2+ f+ wave	d u c a d o s	ducados	sure
+281r.14.04	281r.14.09	!! n+ aq n+ ae H	r e c e b i	recebí	sure
+281r.14.10	281r.14.10	33	y	y	sure
+281r.14.11	281r.14.13	oe T w	l a s	las	sure
+281r.14.14	281r.14.21	p 8 n+ w n+ 4 16 n+	p r e s e n t e	presenté	sure
+281r.14.22	281r.14.22	T	a	a	sure
+281r.14.23	281r.14.27	Q v H n+ 4	q u i e n	quien	sure
+281r.14.28	281r.15.04	v n+ 4 H T 4	u e n i a n	venían	sure
+281r.15.05	281r.15.13	2+ H 8 H lp H 2+ T w	d i r i g i d a s	dirigidas	sure
+281r.15.14	281r.15.14	33	y	y	sure
+281r.15.15	281r.15.17	oe T w	l a s	las	sure
+281r.15.18	281r.15.26	T aq n+ p 16 T 8 f+ 4	a c e p t a r o n	aceptaron	sure
+281r.16.01	281r.16.07	T 4 w T oe 2+ f+	a n s a l d o	Ansaldo	sure
+281r.16.08	281r.16.09	2+ n+?	d e?	de[?]	probable
+281r.17.01	281r.17.08	lp 8 H X T oe 2+ f+	g r i m a l d o	Grimaldo	sure
+281r.17.09	281r.17.10	S T	h a	ha	sure
+281r.17.11	281r.17.14	2+ T 2+ f+	d a d o	dado	sure
+281r.17.15	281r.17.20	aq H n+ 8 16 T	c i e r t a	cierta	sure
+281r.17.21	281r.17.24	w v X T	s u m a	suma	sure
+281r.17.25	281r.17.26	2+ n+	d e	de	sure
+281r.17.27	281r.17.33	2+ H 4 n+ 8 f+ wave	d i n e r o s	dineros	sure
+281r.18.01	281r.18.04	p T 8 T	p a r a	para	sure
+281r.18.05	281r.18.07	oe T w	l a s	las	sure
+281r.18.08	281r.18.12	p T lp T w	p a g a s	pagas	sure
+281r.18.13	281r.18.14	2+ n+	d e	de	sure
+281r.18.15	281r.18.16	oe T	l a	la	sure
+281r.18.17	281r.18.26	H 4 m+ T 4 16 n+ 8 H T	i n f a n t e r i a	infantería	sure
+281r.18.27	281r.18.29	2+ n+ oe	d e l	del	sure
+281r.18.30	281r.19.06	2+ n+ p f+ w H 16 f+	d e p o s i t o	depósito	sure
+281r.19.07	281r.19.08	2+ n+	d e	de	sure
+281r.19.09	281r.19.10	oe T	l a	la	sure
+281r.19.12	281r.19.15	oe H lp T	l i g a	liga	sure
+281r.19.16	281r.19.16	33	y	y	sure
+281r.19.17	281r.19.20	aq 8 n+ f+	c r e o	creo	sure
+281r.19.21	281r.19.23	Q v n+	q u e	que	sure
+281r.19.24	281r.19.27	p v n+ w	p u e s	pues	sure
+281r.19.28	281r.20.02	n+ w 16 f+ wave	e s t o s	estos	sure
+281r.20.03	281r.20.09	2+ H 4 n+ 8 f+ w	d i n e r o s	dineros	sure
+281r.20.10	281r.20.12	v 4 T	u n a	una	sure
+281r.20.13	281r.20.17	p T 8 16 n+	p a r t e	parte	sure
+281r.20.18	281r.20.21	p T 8 T	p a r a	para	sure
+281r.20.22	281r.20.29	p T lp T 8 oe f+ w	p a g a r l o s	pagarlos	sure
+281r.20.30	281r.20.31	n+ oe	e l	él	sure
+281v.01.01	281v.01.05	Q v n+ !! T	q u e r a	querrá[?]	probable
+281v.01.06	281v.01.12	p up lp T 8 w n+	p a g a r s e	pagarse	sure
+281v.01.13	281v.01.14	2+ n+	d e	de	sure
+281v.01.15	281v.01.16	oe f+	l o	lo	sure
+281v.01.17	281v.01.19	Q v n+	q u e	que	sure
+281v.01.20	281v.01.25	16 f+ aq T 8 n+	t o c a r e	tocare	sure
+281v.01.26	281v.01.26	T	a	a	sure
+281v.02.01	281v.02.05	T 4 16 n+ w	a n t e s	antes	sure
+281v.02.06	281v.02.08	p f+ 8	p o r	por	sure
+281v.02.09	281v.02.11	Q v n+	q u e	que	sure
+281v.02.12	281v.02.13	4 f+	n o	no	sure
+281v.02.14	281v.02.15	w n+	s e	se	sure
+281v.02.16	281v.03.03	Q v H n+ 8 T	q u i e r a	quiera	sure
+281v.03.04	281v.03.11	n+ 4 16 8 n+ lp T 8	e n t r e g a r	entregar	sure
+281v.03.12	281v.03.13	n+ 4	e n	en	sure
+281v.03.14	281v.03.18	n+ w 16 f+ w	e s t o s	estos	sure
+281v.03.19	281v.03.25	2+ H 4 n+ 8 f+ wave	d i n e r o s	dineros	sure
+281v.03.26	281v.03.29	p v n+ w	p u e s	pues	sure
+281v.04.01	281v.04.02	oe n+	l e	le	sure
+281v.04.03	281v.04.08	p T lp T 8 T	p a g a r a	pagará	sure
+281v.04.09	281v.04.11	up .7 up	a ll a	allá	sure
+281v.04.12	281v.04.13	oe f+	l o	lo	sure
+281v.04.14	281v.04.16	Q v n+	q u e	que	sure
+281v.04.17	281v.04.22	f+ v H n+ 8 n+	o u i e r e	oviere	sure
+281v.04.23	281v.04.26	2+ T 2+ f+	d a d o	dado	sure
+281v.05.01	281v.05.03	up aq T	a c a	acá	sure
+281v.06.01	281v.06.02	n+ 4	e n	En	sure
+281v.06.03	281v.06.04	oe f+	l o	lo	sure
+281v.06.05	281v.06.06	2+ n+	d e	de	sure
+281v.06.07	281v.06.10	n+ w 16 T	e s t a	esta	sure
+281v.06.11	281v.06.16	aq H v 2+ T 2+	c i u d a d	ciudad	sure
+281v.06.17	281v.06.18	33 T	y a	ya	sure
+281v.06.19	281v.06.23	16 n+ 4 lp f+	t e n g o	tengo	sure
+281v.06.24	281v.06.27	2+ T 2+ T	d a d a	dada	sure
+281v.06.28	281v.07.02	aq v n+ 4 16 T	c u e n t a	cuenta	sure
+281v.07.03	281v.07.03	T	a	a	sure
+281v.07.04	281v.07.07	aq f+ X f+	c o m o	como	sure
+281v.07.08	281v.07.15	v H 4 H n+ 8 f+ 4	u i n i e r o n	vinieron	sure
+281v.07.16	281v.07.18	oe T w	l a s	las	sure
+281v.07.19	281v.07.22	16 8 n+ w	t r e s	tres	sure
+281v.07.23	281v.07.31	aq f+ 4 p T .9 H T w	c o n p a ñ i a s	conpañías	sure
+281v.08.01	281v.08.02	2+ n+	d e	de	sure
+281v.08.03	281v.08.05	oe f+ w	l o s	los	sure
+281v.08.06	281v.08.14	n+ w p T .9 f+ oe n+ w	e s p a ñ o l e s	españoles	sure
+281v.08.15	281v.08.17	Q v n+	q u e	que	sure
+281v.08.18	281v.08.24	n+ w 16 T v T 4	e s t a u a n	estavan	sure
+281v.08.25	281v.08.26	n+ 4	e n	en	sure
+281v.08.27	281v.09.03	oe f+ 4 ae T 8 2+ H T	l o n b a r d i a	Lonbardía	sure
+281v.09.04	281v.09.07	p T 8 T	p a r a	para	sure
+281v.09.08	281v.09.13	o? ae v H T 8	o? b u i a r	obviar[?]	probable
+281v.09.14	281v.09.15	n+ oe	e l	el	sure
+281v.09.16	281v.09.21	T 8 X T 2+ T	a r m a d a	armada	sure
+281v.09.22	281v.09.23	2+ n+	d e	de	sure
+281v.09.24	281v.09.32	ae T 8 ae T !! f+ w T	b a r b a r o s a	Barbarrosa[?]	probable
+281v.09.33	281v.09.33	33	y	y	sure
+281v.10.01	281v.10.04	aq f+ X f+	c o m o	como	sure
+281v.10.05	281v.10.06	w n+	s e	se	sure
+281v.10.07	281v.10.09	oe n+ w	l e s	les	sure
+281v.10.10	281v.10.15	2+ H n+ 8 f+ 4	d i e r o n	dieron	sure
+281v.10.16	281v.10.18	2+ f+ w	d o s	dos	sure
+281v.10.19	281v.10.23	p T lp T w	p a g a s	pagas	sure
+281v.10.24	281v.10.25	2+ n+	d e	de	sure
+281v.10.26	281v.10.28	oe f+ wave	l o s	los	sure
+281v.11.01	281v.11.07	2+ H 4 n+ 8 f+ w	d i n e r o s	dineros	sure
+281v.11.08	281v.11.10	2+ n+ oe	d e l	del	sure
+281v.11.11	281v.11.18	2+ n+ p f+ w H 16 f+	d e p o s i t o	depósito	sure
+281v.12.04	281v.12.05	2+ n+	d e	de	sure
+281v.12.06	281v.12.07	oe T	l a	la	sure
+281v.12.08	281v.12.11	oe H lp T	l i g a	liga	sure
+281v.12.12	281v.12.12	33	y	y	sure
+281v.12.13	281v.12.19	2+ n+ 30 T 8 f+ 4	d e x a r o n	dexaron	sure
+281v.12.20	281v.12.24	X n+ 2+ H T	m e d i a	media	sure
+281v.12.25	281v.12.27	Q v n+	q u e	que	sure
+281v.12.28	281v.12.29	w n+	s e	se	sure
+281v.13.01	281v.13.03	oe n+ w	l e s	les	sure
+281v.13.04	281v.13.08	2+ n+ v H T	d e u i a	devía	sure
+281v.13.09	281v.13.13	v oe 16 8 T	u l t r a	ultra	sure
+281v.13.14	281v.13.15	2+ n+	d e	de	sure
+281v.13.16	281v.13.18	oe T w	l a s	las	sure
+281v.13.19	281v.13.24	2+ H aq S T w	d i c h a s	dichas	sure
+281v.13.25	281v.13.27	2+ f+ w	d o s	dos	sure
+281v.13.28	281v.13.32	p T lp T w	p a g a s	pagas	sure
+281v.14.01	281v.14.03	oe f+ wave	l o s	Los	sure
+281v.14.04	281v.14.09	Q v T oe n+ w	q u a l e s	quales	sure
+281v.14.10	281v.14.11	T oe	a l	al	sure
+281v.14.12	281v.14.19	p 8 n+ w n+ 4 16 n+	p r e s e n t e	presente	sure
+281v.14.20	281v.14.22	T v 4	a u n	aún	sure
+281v.14.23	281v.14.27	n+ w 16 T 4	e s t a n	están	sure
+281v.14.28	281v.14.31	T Q v H	a q u i	aquí	sure
+281v.15.01	281v.15.03	p f+ 8	p o r	por	sure
+281v.15.04	281v.15.05	4 f+	n o	no	sure
+281v.15.06	281v.15.10	16 n+ 4 n+ 8	t e n e r	tener	sure
+281v.15.11	281v.15.20	aq n+ 8 16 n+ 4 H 2+ T 2+	c e r t e n i d a d	certenidad	sure
+281v.15.21	281v.15.22	2+ n+	d e	de	sure
+281v.15.23	281v.15.24	oe f+	l o	lo	sure
+281v.15.25	281v.15.27	Q v n+	q u e	que	sure
+281v.15.28	281v.15.29	n+ oe	e l	el	sure
+281v.16.01	281v.16.06	T 8 X T 2+ T	a r m a d a	armada	sure
+281v.16.07	281v.16.15	16 v 8 Q v n+ w aq T	t u r q u e s c a	turquesca	sure
+281v.16.16	281v.16.18	up 33 T	a y a	aya	sure
+281v.16.19	281v.16.23	S n+ aq S f+	h e c h o	hecho	sure
+281v.17.01	281v.17.03	oe f+ w	l o s	los	sure
+281v.17.04	281v.17.08	f+ 16 8 f+ wave	o t r o s	otros	sure
+281v.17.09	281v.17.18	Q v H 4 H n+ 4 16 f+ w	q u i n i e n t o s	quinientos	sure
+281v.17.19	281v.17.27	n+ w p T .9 f+ oe n+ w	e s p a ñ o l e s	españoles	sure
+281v.17.28	281v.17.30	Q v n+	q u e	que	sure
+281v.18.01	281v.18.04	n+ 8 T 4	e r a n	eran	sure
+281v.18.05	281v.18.11	v n+ 4 H 2+ f+ w	u e n i d o s	venidos	sure
+281v.18.12	281v.18.13	2+ n+	d e	de	sure
+281v.18.14	281v.18.18	2+? f+ 8 f+ 4	d? o r o n	[2+? f+ 8 f+ 4]	open
+281v.18.19	281v.18.19	T	a	a	sure
+281v.18.20	281v.18.24	w T f+ 4 T	s a o n a	Saona	sure
+281v.18.25	281v.18.25	33	y	y	sure
+281v.18.26	281v.18.27	w n+	s e	se	sure
+281v.18.28	281v.18.30	oe n+ w	l e s	les	sure
+281v.19.01	281v.19.03	2+ H f+	d i o	dio	sure
+281v.19.04	281v.19.05	oe T	l a	la	sure
+281v.19.06	281v.19.09	p T lp T	p a g a	paga	sure
+281v.19.10	281v.19.17	aq f+ 4 m+ f+ 8 X n+	c o n f o r m e	conforme	sure
+281v.19.18	281v.19.18	T	a	a	sure
+281v.19.19	281v.19.20	oe T	l a	la	sure
+281v.19.21	281v.19.25	f+ 8 2+ n+ 4	o r d e n	orden	sure
+281v.19.26	281v.19.28	Q v n+	q u e	que	sure
+281v.19.29	281v.19.33	n+ 4 ae H f+	e n b i o	enbió	sure
+281v.20.01	281v.20.07	T 4 16 f+ 4 H f+	a n t o n i o	Antonio	sure
+281v.20.08	281v.20.09	2+ n+	d e	de	sure
+281v.20.10	281v.20.14	oe n+ 33 v T	l e y u a	Leyva	sure
+281v.20.15	281v.20.16	oe T	l a	la	sure
+281v.20.17	281v.20.20	Q v T oe	q u a l	qual	sure
+281v.20.21	281v.20.24	16 f+ X n+	t o m e	tomé	sure
+281v.21.01	281v.21.03	aq f+ 4	c o n	con	sure
+281v.21.04	281v.21.06	oe f+ w	l o s	los	sure
+281v.21.07	281v.21.11	f+ 16 8 f+ w	o t r o s	otros	sure
+281v.23.03	281v.23.10	w f+ oe 2+ T 2+ f+ w	s o l d a d o s	soldados	sure
+281v.23.11	281v.23.12	w n+	s e	se	sure
+281v.24.01	281v.24.10	aq f+ 4 p v 16 T 8 f+ 4	c o n p u t a r o n	conputaron	sure
+281v.24.11	281v.24.12	n+ 4	e n	en	sure
+281v.24.13	281v.24.14	oe T	l a	la	sure
+281v.24.15	281v.24.19	p T 8 16 n+	p a r t e	parte	sure
+281v.24.20	281v.24.21	2+ n+	d e	de	sure
+281v.24.22	281v.24.24	oe f+ w	l o s	los	sure
+281v.24.25	281v.24.27	Q v n+	q u e	que	sure
+281v.24.28	281v.24.31	T v H T	a u i a	avía	sure
+281v.25.01	281v.25.02	2+ n+	d e	de	sure
+281v.25.03	281v.25.08	p T lp T 8	p a g a r	pagar[?]	probable
+281v.25.09	281v.25.12	p T 8 T	p a r a	para	sure
+281v.25.13	281v.25.14	n+ oe	e l	el	sure
+281v.25.15	281v.25.27	w f+ w 16 n+ 4 H X H n+ 4 16 f+	s o s t e n i m i e n t o	sostenimiento	sure
+281v.25.28	281v.25.29	2+ n+	d e	de	sure
+281v.25.30	281v.25.33	n+ w 16 T	e s t a	esta	sure
+281v.26.01	281v.26.06	aq H v 2+ T 2+	c i u d a d	ciudad	sure
+281v.26.07	281v.26.08	2+ n+	d e	de	sure
+281v.26.09	281v.26.14	X T 4 n+ 8 T	m a n e r a	manera	sure
+281v.26.15	281v.26.17	Q v n+	q u e	que	sure
+281v.26.18	281v.26.19	4 f+	n o	no	sure
+281v.26.20	281v.26.21	w n+	s e	se	sure
+281v.26.22	281v.26.23	S T	h a	ha	sure
+281v.26.24	281v.26.28	S n+ aq S f+	h e c h o	hecho	sure
+281v.26.29	281v.26.32	f+ 16 8 f+	o t r o	otro	sure
+281v.27.01	281v.27.05	lp T w 16 f+	g a s t o	gasto	sure
+281v.27.06	281v.27.06	33	y	Y	sure
+281v.27.07	281v.27.09	aq f+ 4	c o n	con	sure
+281v.27.10	281v.27.13	n+ .7 f+ w	e ll o s	ellos	sure
+281v.27.14	281v.27.14	33	y	y	sure
+281v.27.15	281v.27.17	aq f+ 4	c o n	con	sure
+281v.27.18	281v.27.20	oe f+ w	l o s	los	sure
+281v.27.21	281v.27.29	17? 16 T oe H T 4 f+ wave	u? t a l i a n o s	italianos[?]	probable
+281v.28.01	281v.28.03	Q v n+	q u e	que	sure
+281v.28.04	281v.28.07	n+ w 16 T	e s t a	esta	sure
+281v.28.08	281v.28.13	aq H v 2+ T 2+	c i u d a d	ciudad	sure
+281v.28.14	281v.28.17	S H 36 f+	h i z o	hizo	sure
+281v.28.18	281v.28.21	n+ w 16 T	e s t a	está	sure
+281v.28.22	281v.28.24	X v? 33	m u? y	muy[?]	probable
+281v.28.25	281v.28.28	ae H n+ 4	b i e n	bien	sure
+281v.28.29	281v.29.05	p 8 f+ v n+ 33 2+ T	p r o u e y d a	proveyda	sure
+281v.29.06	281v.29.07	2+ n+	d e	de	sure
+281v.29.08	281v.29.13	X T 4 n+ 8 T	m a n e r a	manera	sure
+281v.29.14	281v.29.16	Q v n+	q u e	que	sure
+281v.29.17	281v.29.18	w H	s i	si	sure
+281v.29.19	281v.29.27	ae T 8 ae T !! f+ w T	b a r b a r o s a	Barbarrosa[?]	probable
+281v.29.28	281v.29.34	v H 4 H n+ 8 T	u i n i e r a	viniera	sure
+281v.30.01	281v.30.02	4 f+	n o	no	sure
+281v.30.03	281v.30.08	lp T 4 T 8 up	g a n a r a	ganará	sure
+281v.30.09	281v.30.12	4 T 2+ T	n a d a	nada	sure
+281v.30.13	281v.30.14	n+ 4	e n	en	sure
+281v.30.15	281v.30.16	oe T	l a	la	sure
+281v.30.17	281v.30.26	X n+ 8 aq T 2+ n+ 8 H T	m e r c a d e r i a	mercadería	sure
+282r.01.01	282r.01.02	n+ oe	e l	El	sure
+282r.01.03	282r.01.10	p 8 H 4 aq H p n+	p r i n c i p e	príncipe	sure
+282r.01.11	282r.01.16	p T 8 16 H f+	p a r t i o	partió	sure
+282r.01.17	282r.01.18	2+ n+	d e	de	sure
+282r.01.19	282r.01.22	T Q v H	a q u i	aquí	sure
+282r.01.23	282r.01.24	2+ n+	d e	de	sure
+282r.01.25	282r.02.02	T lp f+ w 16 f+	a g o s t o	agosto	sure
+282r.02.03	282r.02.05	aq f+ 4	c o n	con	sure
+282r.02.06	282r.02.06	33	y	y	sure
+282r.02.07	282r.02.11	aq H 4 aq f+	c i n c o	cinco	sure
+282r.02.12	282r.02.18	lp T oe n+ 8 T w	g a l e r a s	galeras	sure
+282r.02.19	282r.02.21	Q v n+	q u e	que	sure
+282r.02.22	282r.02.25	T Q v H	a q u i	aquí	sure
+282r.02.26	282r.02.27	w n+	s e	se	sure
+282r.03.01	282r.03.07	S T .7 T v T 4	h a ll a u a n	hallavan	sure
+282r.03.08	282r.03.08	33	y	y	sure
+282r.03.09	282r.03.10	w v	s u	su	sure
+282r.03.11	282r.03.16	aq T X H 4 f+	c a m i n o	camino	sure
+282r.03.17	282r.03.19	n+ 8 T	e r a	era	sure
+282r.03.20	282r.03.23	aq T ae f+	c a b o	Cabo	sure
+282r.03.24	282r.03.28	aq f+ 8 aq-tail f+	c o r ç o	Corço	sure
+282r.04.01	282r.04.08	n+ 4 16 n+ 4 2+ n+ 8	e n t e n d e r	entender	sure
+282r.04.09	282r.04.11	T .7 H	a ll i	allí	sure
+282r.04.12	282r.04.13	w H	s i	si	sure
+282r.04.14	282r.04.15	n+ oe	e l	el	sure
+282r.04.16	282r.04.21	T 8 X T 2+ T	a r m a d a	armada	sure
+282r.04.22	282r.04.24	2+ n+ oe	d e l	del	sure
+282r.04.25	282r.04.29	16 v 8 aq f+	t u r c o	Turco	sure
+282r.04.30	282r.04.31	w n+	s e	se	sure
+282r.05.01	282r.05.06	S T .7 T v T	h a ll a u a	hallava	sure
+282r.05.07	282r.05.08	n+ 4	e n	en	sure
+282r.05.09	282r.05.15	aq n+ 8 2+ n+ .9 T	c e r d e ñ a	Cerdeña	sure
+282r.05.16	282r.05.16	33	y	y	sure
+282r.05.17	282r.05.23	!! n+ p T 8 up 8	r e p a r a r	reparar	sure
+282r.05.24	282r.05.25	oe f+	l o	lo	sure
+282r.05.26	282r.05.28	Q v n+	q u e	que	sure
+282r.05.29	282r.06.03	p v 2+ H n+ w n+	p u d i e s e	pudiese	sure
+282r.06.04	282r.06.05	n+ oe	e l	El	sure
+282r.06.06	282r.06.11	16 H n+ 4 p f+	t i e n p o	tienpo	sure
+282r.06.12	282r.06.13	oe n+	l e	le	sure
+282r.06.14	282r.06.15	S T	h a	ha	sure
+282r.06.16	282r.06.19	w H 2+ f+	s i d o	sido	sure
+282r.06.20	282r.06.28	aq f+ 4 16 8 T 8 H f+	c o n t r a r i o	contrario	sure
+282r.07.01	282r.07.03	Q v n+	q u e	que	sure
+282r.07.04	282r.07.05	4 f+	n o	no	sure
+282r.07.06	282r.07.07	S T	h a	ha	sure
+282r.07.08	282r.07.13	p f+ 2+ H 2+ f+	p o d i d o	podido	sure
+282r.07.14	282r.07.18	p T w up 8	p a s a r	pasar	sure
+282r.07.19	282r.07.20	2+ n+	d e	de	sure
+282r.07.21	282r.07.22	oe T	l a	la	sure
+282r.07.23	282r.07.29	n+ w p n+ aq H T	e s p e c i a	Especia	sure
+282r.08.01	282r.08.05	S T w 16 T	h a s t a	hasta	sure
+282r.08.06	282r.08.12	p 8 H X n+ 8 f+	p r i m e r o	primero	sure
+282r.08.13	282r.08.15	2+ n+ oe	d e l	del	sure
+282r.08.16	282r.08.23	p 8 n+ w n+ 4 16 n+	p r e s e n t e	presente	sure
+282r.08.24	282r.08.26	Q v n+	q u e	que	sure
+282r.08.27	282r.08.32	p T 8 16 H f+	p a r t i o	partió	sure
+282r.09.01	282r.09.07	.7 n+ v T 4 2+ f+	ll e u a n d o	llevando	sure
+282r.09.08	282r.09.09	oe T	l a	la	sure
+282r.09.10	282r.09.14	X H w X T	m i s m a	misma	sure
+282r.09.15	282r.09.20	2+ n+ !! f+ 16 T	d e r o t a	derrota[?]	probable
+282r.09.21	282r.09.21	33	y	y	sure
+282r.09.22	282r.09.23	4 f+	n o	no	sure
+282r.09.24	282r.09.30	S T .7 T 4 2+ f+	h a ll a n d o	hallando	sure
+282r.10.01	282r.10.03	T .7 H	a ll i	allí	sure
+282r.10.04	282r.10.05	n+ oe	e l	el	sure
+282r.10.06	282r.10.11	T 8 X T 2+ T	a r m a d a	armada	sure
+282r.10.12	282r.10.18	ae f+ oe v n+ 8 T	b o l u e r a	bolverá	sure
+282r.10.19	282r.10.20	up oe	a l	al	sure
+282r.10.21	282r.10.25	aq T 4 T oe	c a n a l	canal	sure
+282r.10.26	282r.10.27	2+ n+	d e	de	sure
+282r.11.01	282r.11.07	p f+ 4 ae oe H 4	p o n b l i n	Ponblín	sure
+282r.11.08	282r.11.08	33	y	y	sure
+282r.11.09	282r.11.09	T	a	a	sure
+282r.11.10	282r.11.15	aq H v H 16 T	c i u i t a	Civita	sure
+282r.11.16	282r.11.20	v H n+ H T	u i e i a	Vieja	sure
+282r.11.21	282r.11.24	p T 8 up	p a r a	para	sure
+282r.11.25	282r.11.29	w T ae n+ 8	s a b e r	saber	sure
+282r.11.30	282r.11.31	n+ 4	e n	en	sure
+282r.12.01	282r.12.02	oe T	l a	la	sure
+282r.12.03	282r.12.13	2+ H w p v w H aq H f+ 4	d i s p u s i c i o n	dispusición	sure
+282r.12.14	282r.12.16	Q v n+	q u e	que	sure
+282r.12.17	282r.12.18	w n+	s e	se	sure
+282r.12.19	282r.12.23	S T .7 T	h a ll a	halla	sure
+282r.12.24	282r.12.25	n+ oe	e l	el	sure
+282r.12.26	282r.12.29	p T p up	p a p a	Papa	sure
+282r.13.01	282r.13.01	33	y	y	sure
+282r.13.02	282r.13.04	2+ T 8	d a r	dar	sure
+282r.13.05	282r.13.06	n+ oe	e l	el	sure
+282r.13.07	282r.13.11	m+ T v f+ 8	f a u o r	favor	sure
+282r.13.12	282r.13.12	33	y	y	sure
+282r.13.13	282r.13.17	T 33 v 2+ T	a y u d a	ayuda	sure
+282r.13.18	282r.13.20	Q v n+	q u e	que	sure
+282r.13.21	282r.13.27	p v 2+ H n+ w n+	p u d i e s e	pudiese	sure
+282r.13.28	282r.13.29	n+ 4	e n	en	sure
+282r.14.01	282r.14.07	T Q v n+ .7 T w	a q u e ll a s	aquellas	sure
+282r.14.08	282r.14.12	aq f+ w T w	c o s a s	cosas	sure
+282r.14.13	282r.14.15	Q v n+	q u e	que	sure
+282r.14.16	282r.14.17	n+ 4	e n	en	sure
+282r.14.18	282r.14.21	!! f+ X T	r o m a	Roma	sure
+282r.14.22	282r.14.23	w n+	s e	se	sure
+282r.14.24	282r.14.28	T v H T 4	a u i a n	avían	sure
+282r.14.29	282r.14.30	2+ n+	d e	de	sure
+282r.14.31	282r.15.03	16 8 T 16 T 8	t r a t a r	tratar	sure
+282r.15.04	282r.15.04	33	y	Y	sure
+282r.15.05	282r.15.09	w n+ lp v 4	s e g u n	según	sure
+282r.15.10	282r.15.11	oe f+	l o	lo	sure
+282r.15.12	282r.15.14	Q v n+	q u e	que	sure
+282r.15.15	282r.15.17	T .7 H	a ll i	allí	sure
+282r.15.18	282r.15.23	S T .7 T w n+	h a ll a s e	hallase	sure
+282r.15.24	282r.15.33	p 8 f+ aq n+ 2+ n+ 8 H T	p r o c e d e r i a	procedería	sure
+282r.16.01	282r.16.02	w v	s u	su	sure
+282r.16.03	282r.16.07	v H T lp n+	u i a g e	viage	sure
+282r.16.08	282r.16.09	oe T	l a	la	sure
+282r.16.10	282r.16.15	ae v n+ oe 16 T	b u e l t a	buelta	sure
+282r.16.16	282r.16.17	2+ n+	d e	de	sure
+282r.16.18	282r.16.24	4 T p f+ oe n+ w	n a p o l e s	Nápoles	sure
+282r.16.25	282r.16.25	f+	o	o	sure
+282r.16.26	282r.16.27	2+ n+	d e	de	sure
+282r.17.01	282r.17.07	w n+ aq H oe H T	s e c i l i a	Secilia	sure
+282r.17.08	282r.17.12	w n+ lp v 4	s e g u n	según	sure
+282r.17.13	282r.17.15	Q v n+	q u e	que	sure
+282r.17.16	282r.17.19	v n+ 8 T	u e r a	verá	sure
+282r.17.20	282r.17.22	p f+ 8	p o r	por	sure
+282r.17.23	282r.17.24	oe T	l a	la	sure
+282r.17.25	282r.17.29	aq T 8 16 T	c a r t a	carta	sure
+282r.18.01	282r.18.03	Q v n+	q u e	que	sure
+282r.18.04	282r.18.11	n+ w aq 8 H v H f+	e s c r i u i o	escrivió	sure
+282r.18.12	282r.18.16	T 4 16 n+ w	a n t e s	antes	sure
+282r.18.17	282r.18.18	2+ n+	d e	de	sure
+282r.18.19	282r.18.20	w v	s u	su	sure
+282r.18.21	282r.18.27	p T 8 16 H 2+ T	p a r t i d a	partida	sure
+282r.18.28	282r.18.30	Q v n+	q u e	que	sure
+282r.18.31	282r.18.32	v T	u a	va	sure
+282r.19.01	282r.19.03	aq f+ 4	c o n	con	sure
+282r.19.04	282r.19.07	n+ w 16 T	e s t a	esta	sure
+282r.20.01	282r.20.02	n+ 4	e n	En	sure
+282r.20.03	282r.20.05	oe T w	l a s	las	sure
+282r.20.08	282r.20.18	p 8 f+ v H w H f+ 4 n+ w	p r o u i s i o n e s	provisiones	sure
+282r.20.19	282r.20.22	p T 8 T	p a r a	para	sure
+282r.20.23	282r.20.24	oe T	l a	la	sure
+282r.20.25	282r.21.06	!! n+ w H w 16 n+ 4 aq H T	r e s i s t e n c i a	resistencia	sure
+282r.21.07	282r.21.09	2+ n+ oe	d e l	del	sure
+282r.21.10	282r.21.15	T 8 X T 2+ T	a r m a d a	armada	sure
+282r.21.16	282r.21.18	2+ n+ oe	d e l	del	sure
+282r.21.19	282r.21.23	16 v 8 aq f+	t u r c o	Turco	sure
+282r.21.24	282r.21.25	T oe	a l	al	sure
+282r.21.26	282r.21.26	p	p	p[?]	probable
+282r.21.27	282r.21.32	T 4 2+ 8 n+ T	a n d r e a	Andrea	sure
+282r.22.01	282r.22.05	2+ f+ 8 H T	d o r i a	Doria	sure
+282r.22.06	282r.22.07	oe n+	l e	le	sure
+282r.22.08	282r.22.13	p T 8 n+ aq n+	p a r e c e	parece	sure
+282r.22.14	282r.22.16	Q v n+	q u e	que	sure
+282r.22.17	282r.22.19	p f+ 8	p o r	por	sure
+282r.22.20	282r.22.23	n+ w 16 n+	e s t e	este	sure
+282r.22.24	282r.22.31	33 4 v H n+ 8 4 f+	y n u i e r n o	ynvierno	sure
+282r.23.01	282r.23.02	4 f+	n o	no	sure
+282r.23.03	282r.23.04	w n+	s e	se	sure
+282r.23.05	282r.23.09	p v n+ 2+ n+	p u e d e	puede	sure
+282r.23.10	282r.23.14	S T 36 n+ 8	h a z e r	hazer	sure
+282r.23.15	282r.23.21	4 H 4 lp v 4 T	n i n g u n a	ninguna	sure
+282r.23.22	282r.23.25	aq f+ w T	c o s a	cosa	sure
+282r.23.26	282r.23.28	Q v n+	q u e	que	sure
+282r.23.29	282r.24.05	T p 8 f+ v n+ aq S n+	a p r o u e c h e	aproveche	sure
+282r.24.06	282r.24.16	2+ T 4 H m+ H aq T 8 oe T	d a n i f i c a r l a	danificarla	sure
+282r.24.17	282r.25.02	!! n+ w H w 16 H 8 oe T	r e s i s t i r l a	resistirla	sure
+282r.25.03	282r.25.05	X v 33	m u y	muy	sure
+282r.25.06	282r.25.14	4 n+ aq n+ w T 8 H f+	n e c e s a r i o	necesario	sure
+282r.25.15	282r.25.16	w n+	s e	se	sure
+282r.25.17	282r.26.04	T p n+ 8? aq H ae T	a p e r? c i b a	aperciba[?]	probable
+282r.26.05	282r.26.06	n+ oe	e l	el	sure
+282r.26.07	282r.26.12	p 8 H X n+ 8	p r i m e r	primer	sure
+282r.26.13	282r.26.16	ae v n+ 4	b u e n	buen	sure
+282r.26.17	282r.26.22	16 H n+ 4 p f+	t i e n p o	tienpo	sure
+282r.26.23	282r.26.24	2+ n+	d e	de	sure
+282r.26.25	282r.27.05	S T .7 T 8 w n+	h a ll a r s e	hallarse	sure
+282r.27.06	282r.27.11	m+ v n+ 8 16 n+	f u e r t e	fuerte	sure
+282r.27.12	282r.27.16	p f+ 2+ n+ 8	p o d e r	poder	sure
+282r.27.17	282r.27.22	p n+ oe n+ T 8	p e l e a r	pelear	sure
+282r.27.23	282r.27.25	aq f+ 4	c o n	con	sure
+282r.27.26	282r.27.27	oe T	l a	la	sure
+282r.28.01	282r.28.05	2+ H aq S T	d i c h a	dicha	sure
+282r.28.06	282r.28.11	up 8 X T 2+ up	a r m a d a	armada	sure
+282r.28.12	282r.28.12	33	y	y	sure
+282r.28.13	282r.28.16	33 8 oe 2+?	y r l d?	yrla[?]	probable
+282r.28.17	282r.28.17	T	a	a	sure
+282r.28.18	282r.28.23	ae v w aq T 8	b u s c a r	buscar	sure
+282r.28.24	282r.28.24	T	a	a	sure
+282r.28.25	282r.28.26	2+ f+	d o	do	sure
+282r.28.27	282r.28.32	Q v H n+ 8 T	q u i e r a	quiera	sure
+282r.29.01	282r.29.03	Q v n+	q u e	que	sure
+282r.29.04	282r.29.12	n+ w 16 f+ v H n+ 8 n+	e s t o u i e r e	estoviere	sure
+282r.29.13	282r.29.14	w n+	s e	se	sure
+282r.29.15	282r.29.16	oe n+	l e	le	sure
+282r.29.17	282r.29.18	2+ T	d a	da	sure
+282r.29.19	282r.29.23	oe v lp T 8	l u g a r	lugar	sure
+282r.29.24	282r.29.26	Q v n+	q u e	que	sure
+282r.30.01	282r.30.02	w n+	s e	se	sure
+282r.30.03	282r.30.09	T !! T 33 lp v n+	a r a y g u e	arraygue[?]	probable
+282r.30.10	282r.30.11	n+ 4	e n	en	sure
+282r.30.12	282r.30.16	n+ w 16 T w	e s t a s	estas	sure
+282r.30.17	282r.30.22	p T 8 16 n+ w	p a r t e s	partes	sure
+282r.30.23	282r.30.26	S T 8 T	h a r a	hará	sure
+282r.30.27	282r.30.29	X T w	m a s	más	sure
+282v.01.01	282v.01.06	m+ v n+ 8 16 n+	f u e r t e	fuerte	sure
+282v.01.07	282v.01.12	p f+ 8 Q v n+	p o r q u e	porque	sure
+282v.01.13	282v.01.15	aq f+ 4	c o n	con	sure
+282v.01.16	282v.01.18	oe f+ w	l o s	los	sure
+282v.01.19	282v.01.28	aq 8 H w 16 H T 4 f+ w	c r i s t i a n o s	cristianos	sure
+282v.01.29	282v.01.31	Q v n+	q u e	que	sure
+282v.02.01	282v.02.06	16 f+ X T 8 T	t o m a r a	tomará	sure
+282v.02.07	282v.02.10	S T 8 T	h a r a	hará	sure
+282v.02.11	282v.02.16	up Q v n+ .7 T	a q u e ll a	aquella	sure
+282v.02.17	282v.02.22	up 8 X T 2+ T	a r m a d a	armada	sure
+282v.02.23	282v.02.25	X v 33	m u y	muy	sure
+282v.02.26	282v.02.30	ae v n+ 4 T	b u e n a	buena	sure
+282v.02.31	282v.02.31	33	y	Y	sure
+282v.02.32	282v.02.33	n+ oe	e l	el	sure
+282v.02.34	282v.03.02	lp T w 16 f+	g a s t o	gasto	sure
+282v.03.03	282v.03.05	Q v n+	q u e	que	sure
+282v.03.06	282v.03.10	T lp f+ 8 T	a g o r a	agora	sure
+282v.03.11	282v.03.12	w n+	s e	se	sure
+282v.03.13	282v.03.19	S H 36 H n+ w n+	h i z i e s e	hiziese	sure
+282v.03.20	282v.03.21	n+ 4	e n	en	sure
+282v.03.22	282v.03.26	4 T v n+ w	n a u e s	naves	sure
+282v.03.27	282v.03.28	4 H	n i	ni	sure
+282v.03.29	282v.04.04	lp T oe n+ f+ 4 n+ w	g a l e o n e s	galeones	sure
+282v.04.05	282v.04.09	w n+ 8 H T	s e r i a	sería	sure
+282v.04.10	282v.04.16	p n+ 8 2+ H 2+ f+	p e r d i d o	perdido	sure
+282v.05.01	282v.05.06	p T 8 n+ aq n+	p a r e c e	parece	sure
+282v.05.07	282v.05.08	T oe	a l	al	sure
+282v.05.09	282v.05.16	p 8 H 4 aq H p n+	p r i n c i p e	príncipe	sure
+282v.05.17	282v.05.19	Q v n+	q u e	que	sure
+282v.05.20	282v.05.21	4 f+	n o	no	sure
+282v.05.22	282v.05.23	n+ w	e s	es	sure
+282v.05.24	282v.05.31	aq f+ 4 p T .9 H T	c o n p a ñ i a	conpañía	sure
+282v.05.32	282v.05.34	Q v n+	q u e	que	sure
+282v.06.01	282v.06.02	w n+	s e	se	sure
+282v.06.03	282v.06.11	aq f+ 4 p T 2+ n+ aq n+	c o n p a d e c e	conpadece	sure
+282v.06.12	282v.06.16	4 T v n+ w	n a u e s	naves	sure
+282v.06.17	282v.06.19	aq f+ 4	c o n	con	sure
+282v.06.20	282v.06.26	lp T oe n+ 8 T w	g a l e r a s	galeras	sure
+282v.07.01	282v.07.03	oe T w	l a s	las	sure
+282v.07.04	282v.07.06	T 33 T	a y a	aya	sure
+282v.07.07	282v.07.12	.7 n+ v T 2+ f+	ll e u a d o	llevado	sure
+282v.07.13	282v.07.15	X T w	m a s	más	sure
+282v.07.16	282v.07.16	T	a	a	sure
+282v.07.17	282v.07.25	p 8 f+ p f+ w H 16 f+	p r o p o s i t o	propósito	sure
+282v.08.01	282v.08.02	w H	s i	si	sure
+282v.08.03	282v.08.04	w n+	s e	se	sure
+282v.08.05	282v.08.12	p v 2+ H n+ w n+ 4	p u d i e s e n	pudiesen	sure
+282v.08.13	282v.08.16	T v n+ 8	a u e r	aver	sure
+282v.08.17	282v.08.21	S T w 16 T	h a s t a	hasta	sure
+282v.08.22	282v.09.01	aq T 8 up v n+ oe T w	c a r a u e l a s	caravelas	sure
+282v.09.02	282v.09.13	p f+ 8 16 v lp v n+ w T w	p o r t u g u e s a s	portuguesas	sure
+282v.09.14	282v.09.16	Q v n+	q u e	que	sure
+282v.09.17	282v.09.24	16 f+ v H n+ w n+ 4	t o u i e s e n	toviesen	sure
+282v.09.25	282v.09.29	ae v n+ 4 T	b u e n a	buena	sure
+282v.10.01	282v.10.09	T 8 16 H .7 n+ 8 H T	a r t i ll e r i a	artillería	sure
+282v.10.10	282v.10.12	aq f+ 4	c o n	con	sure
+282v.10.13	282v.10.15	oe T w	l a s	las	sure
+282v.10.16	282v.10.22	lp T oe n+ 8 T w	g a l e r a s	galeras	sure
+282v.10.23	282v.10.27	w n+ 8 H T	s e r i a	Sería	sure
+282v.10.28	282v.11.02	ae v n+ 4 T	b u e n a	buena	sure
+282v.11.04	282v.11.11	aq f+ 4 p T .9 H T	c o n p a ñ i a	conpañía	sure
+282v.11.12	282v.11.21	H v 4 16 T X n+ 4 16 n+	i u n t a m e n t e	juntamente	sure
+282v.11.22	282v.11.24	aq f+ 4	c o n	con	sure
+282v.11.25	282v.11.27	w v w	s u s	sus	sure
+282v.11.28	282v.12.03	lp T oe n+ f+ 4 n+ w	g a l e o n e s	galeones	sure
+282v.12.04	282v.12.06	Q v n+	q u e	que	sure
+282v.12.07	282v.12.12	p v n+ 2+ n+ 4	p u e d e n	pueden	sure
+282v.12.13	282v.12.21	p 8 f+ S v? n+ H T 8	p r o h u? e i a r	prohejar[?]	probable
+282v.12.22	282v.12.22	33	y	y	sure
+282v.12.23	282v.12.27	S T 36 n+ 8	h a z e r	hazer	sure
+282v.12.28	282v.13.05	Q v T oe? Q v H n+ 8	q u a l? q u i e r	qualquier[?]	probable
+282v.13.06	282v.13.13	n+ w m+ v n+ 8 aq-tail f+	e s f u e r ç o	esfuerço	sure
+282v.13.14	282v.13.14	33	y	y	sure
+282v.13.15	282v.13.16	oe f+	l o	lo	sure
+282v.13.17	282v.13.21	X H w X f+	m i s m o	mismo	sure
+282v.13.22	282v.13.23	oe n+	l e	le	sure
+282v.13.24	282v.13.29	p T 8 n+ aq n+	p a r e c e	parece	sure
+282v.14.01	282v.14.04	p T 8 T	p a r a	para	sure
+282v.14.05	282v.14.06	oe T	l a	la	sure
+282v.14.07	282v.14.11	aq f+ w 16 T	c o s t a	costa	sure
+282v.14.12	282v.14.13	2+ n+	d e	de	sure
+282v.14.14	282v.14.19	n+ w p T .9 up	e s p a ñ a	España	sure
+282v.14.20	282v.14.21	n+ 4	e n	en	sure
+282v.14.22	282v.15.03	4 T v n+ w	n a u e s	naves	sure
+282v.15.04	282v.15.05	n+ w	e s	es	sure
+282v.15.06	282v.15.12	p n+ 8 2+ H 2+ f+	p e r d i d o	perdido	sure
+282v.15.13	282v.15.13	33	y	y	sure
+282v.15.14	282v.15.16	Q v n+	q u e	que	sure
+282v.15.17	282v.15.20	16 f+ 2+ f+	t o d o	todo	sure
+282v.15.21	282v.15.22	n+ oe	e l	el	sure
+282v.15.23	282v.15.30	n+ w m+ v n+ 8 aq-tail f+	e s f u e r ç o	esfuerço	sure
+282v.16.01	282v.16.03	Q v n+	q u e	que	sure
+282v.16.04	282v.16.05	w n+	s e	se	sure
+282v.16.06	282v.16.11	f+ v H n+ 8 n+	o u i e r e	oviere	sure
+282v.16.12	282v.16.13	2+ n+	d e	de	sure
+282v.16.14	282v.16.18	S T 36 n+ 8	h a z e r	hazer	sure
+282v.16.19	282v.16.21	w n+ T	s e a	sea	sure
+282v.16.22	282v.16.25	p up 8 T	p a r a	para	sure
+282v.16.26	282v.16.27	n+ 4	e n	en	sure
+282v.16.28	282v.16.30	m+ H 4	f i n	fin	sure
+282v.16.31	282v.16.32	2+ n+	d e	de	sure
+282v.17.01	282v.17.02	n+ oe	e l	el	sure
+282v.17.03	282v.17.05	X n+ w	m e s	mes	sure
+282v.17.06	282v.17.07	2+ n+	d e	de	sure
+282v.17.08	282v.17.14	S n+ ae 8 n+ 8 f+	h e b r e r o	hebrero	sure
+282v.17.15	282v.17.15	f+	o	o	sure
+282v.17.16	282v.17.20	X T 8 aq-tail f+	m a r ç o	março	sure
+282v.17.21	282v.17.23	Q v n+	q u e	que	sure
+282v.17.24	282v.17.28	v H n+ 4 n+	u i e n e	viene	sure
+282v.18.01	282v.18.02	n+ 4	e n	En	sure
+282v.18.03	282v.18.04	oe f+	l o	lo	sure
+282v.18.05	282v.18.06	2+ n+	d e	de	sure
+282v.18.07	282v.18.08	oe T	l a	la	sure
+282v.18.09	282v.18.18	H 4 m+ T 4 16 n+ 8 H T	i n f a n t e r i a	infantería	sure
+282v.18.19	282v.18.23	S T 36 n+ 8	h a z e r	hazer	sure
+282v.19.01	282v.19.03	w n+ 8	s e r	ser	sure
+282v.19.04	282v.19.11	w H 8 v H n+ w n+	s i r u i e s e	sirviese	sure
+282v.19.12	282v.19.16	f+ 16 8 f+ w	o t r o s	otros	sure
+282v.19.17	282v.19.25	2+ n+ w H lp 4 H f+ w	d e s i g n i o s	designios	sure
+282v.20.01	282v.20.04	w H 4 f+	s i n o	sino	sure
+282v.20.05	282v.20.07	Q v n+	q u e	que	sure
+282v.20.08	282v.20.13	T v 4 Q v n+	a u n q u e	aunque	sure
+282v.20.14	282v.20.15	w n+	s e	se	sure
+282v.20.16	282v.20.19	S T 36 n+	h a z e	haze	sure
+282v.20.20	282v.20.24	lp T w 16 f+	g a s t o	gasto	sure
+282v.21.01	282v.21.05	p v n+ 2+ n+	p u e d e	puede	sure
+282v.21.06	282v.21.15	T p 8 f+ v n+ aq S T 8	a p r o u e c h a r	aprovechar	sure
+282v.21.21	282v.21.26	X v aq S T w	m u c h a s	muchas	sure
+282v.21.27	282v.22.03	aq f+ w T w	c o s a s	cosas	sure
+282v.23.01	282v.23.02	n+ 4	e n	En	sure
+282v.23.03	282v.23.04	oe T	l a	la	sure
+282v.23.05	282v.23.08	p T lp T	p a g a	paga	sure
+282v.23.09	282v.23.10	2+ n+	d e	de	sure
+282v.23.11	282v.23.13	oe T w	l a s	las	sure
+282v.23.14	282v.23.18	w H n+ 16 n+	s i e t e	siete	sure
+282v.23.19	282v.23.25	lp T oe n+ 8 T w	g a l e r a s	galeras	sure
+282v.24.01	282v.24.05	X T 4 2+ f+	m a n d o	mandó	sure
+282v.24.06	282v.24.10	T 8 X T 8	a r m a r	armar	sure
+282v.24.11	282v.24.12	n+ 4	e n	en	sure
+282v.24.13	282v.24.16	n+ w 16 T	e s t a	esta	sure
+282v.24.17	282v.24.22	aq H v 2+ T 2+	c i u d a d	ciudad	sure
+282v.24.23	282v.24.24	33 T	y a	ya	sure
+282v.25.01	282v.25.03	oe f+ w	l o s	los	sure
+282v.25.04	282v.25.17	H 4 aq f+ 4 v H 4 H n+ 4 16 n+ w	i n c o n u i n i e n t e s	inconvinientes	sure
+282v.25.18	282v.25.20	Q v n+	q u e	que	sure
+282v.25.21	282v.25.22	S T	h a	ha	sure
+282v.25.23	282v.25.27	T v H 2+ f+	a u i d o	avido	sure
+282v.25.28	282v.25.31	p T 8 up	p a r a	para	sure
+282v.26.01	282v.26.02	n+ oe	e l	el	sure
+282v.26.03	282v.26.11	16 f+ 8 4 T 8 oe T w	t o r n a r l a s	tornarlas	sure
+282v.26.12	282v.26.12	T	a	a	sure
+282v.26.13	282v.26.17	up 8 X T 8	a r m a r	armar	sure
+282v.27.01	282v.27.02	n+ oe	e l	el	sure
+282v.27.03	282v.27.07	aq f+ 4 2+ n+	c o n d e	conde	sure
+282v.27.08	282v.27.09	2+ n+	d e	de	sure
+282v.27.10	282v.27.18	aq H m+ v n+ 4 16 n+ w	c i f u e n t e s	Cifuentes	sure
+282v.27.19	282v.27.22	T v H T	a u i a	avía	sure
+282v.27.23	282v.27.30	n+ w aq 8 H p 16 f+	e s c r i p t o	escripto	sure
+282v.28.01	282v.28.01	T	a	a	sure
+282v.28.02	282v.28.06	up 8 X T 8	a r m a r	armar	sure
+282v.28.07	282v.28.12	p f+ 8 Q v n+	p o r q u e	porque	sure
+282v.28.13	282v.28.14	n+ oe	e l	el	sure
+282v.28.15	282v.28.18	p T p T	p a p a	Papa	sure
+282v.28.19	282v.28.21	oe T w	l a s	las	sure
+282v.28.22	282v.28.27	Q v n+ 8 H T	q u e r i a	quería	sure
+282v.29.01	282v.29.05	p T lp T 8	p a g a r	pagar	sure
+282v.29.06	282v.29.08	p f+ 8	p o r	por	sure
+282v.29.09	282v.29.13	f+ 16 8 f+ w	o t r o s	otros	sure
+282v.29.14	282v.29.16	2+ f+ w	d o s	dos	sure
+282v.29.17	282v.29.21	X n+ w n+ w	m e s e s	meses	sure
+283r.01.01	283r.01.04	p T 8 T	p a r a	para	sure
+283r.01.05	283r.01.07	v n+ 8	u e r	ver	sure
+283r.01.08	283r.01.09	w H	s i	si	sure
+283r.01.10	283r.01.11	w n+	s e	se	sure
+283r.01.12	283r.01.17	p f+ 2+ H T 4	p o d i a n	podían	sure
+283r.01.18	283r.01.21	T v n+ 8	a u e r	aver	sure
+283r.01.22	283r.01.24	oe f+ w	l o s	los	sure
+283r.01.25	283r.02.03	2+ H 4 n+ 8 f+ w	d i n e r o s	dineros	sure
+283r.02.04	283r.02.04	33	y	y	sure
+283r.02.05	283r.02.14	!! n+ w p f+ 4 2+ H f+	r e s p o n d i o	respondió	sure
+283r.02.15	283r.02.17	Q v n+	q u e	que	sure
+283r.02.18	283r.02.20	aq f+ 4	c o n	con	sure
+283r.02.21	283r.02.22	4 f+	n o	no	sure
+283r.02.23	283r.02.27	16 n+ 4 n+ 8	t e n e r	tener	sure
+283r.02.28	283r.03.02	4 v n+ v T	n u e u a	nueva	sure
+283r.03.03	283r.03.05	2+ n+ oe	d e l	del	sure
+283r.03.06	283r.03.11	T 8 X T 2+ T	a r m a d a	armada	sure
+283r.03.12	283r.03.14	2+ n+ oe	d e l	del	sure
+283r.03.15	283r.03.20	T 8 X T 2+ T	a r m a d a	armada	sure
+283r.03.21	283r.03.23	2+ n+ oe	d e l	del	sure
+283r.03.24	283r.03.28	16 v 8 aq f+	t u r c o	Turco	sure
+283r.04.01	283r.04.10	aq T 8 2+ n+ 4 T oe n+ w	c a r d e n a l e s	cardenales	sure
+283r.04.11	283r.04.13	Q v n+	q u e	que	sure
+283r.04.14	283r.04.19	16 n+ 4 H T 4	t e n i a n	tenían	sure
+283r.04.20	283r.04.24	aq T 8 lp f+	c a r g o	cargo	sure
+283r.04.25	283r.04.26	2+ n+	d e	de	sure
+283r.04.27	283r.05.06	p 8 f+ v n+ n+ 8 oe f+	p r o u e e r l o	proveerlo	sure
+283r.05.07	283r.05.10	n+ w 16 T	e s t a	esta	sure
+283r.05.11	283r.06.02	2+ n+ w p n+ 4 w T	d e s p e n s a	despensa	sure
+283r.06.03	283r.06.04	n+ oe	e l	El	sure
+283r.06.05	283r.06.12	p 8 H 4 aq H p n+	p r i n c i p e	príncipe	sure
+283r.06.13	283r.06.20	Q v H w H n+ 8 T	q u i s i e r a	quisiera	sure
+283r.06.21	283r.06.27	up v n+ 8 oe f+ w	a u e r l o s	averlos	sure
+283r.07.01	283r.07.08	16 n+ 4 n+ 8 oe f+ w	t e n e r l o s	tenerlos	sure
+283r.07.09	283r.07.12	p T 8 up	p a r a	para	sure
+283r.07.13	283r.07.14	n+ oe	e l	el	sure
+283r.07.15	283r.07.20	16 H n+ 4 p f+	t i e n p o	tienpo	sure
+283r.07.22	283r.07.29	v n+ 4 H 2+ n+ 8 f+	u e n i d e r o	venidero	sure
+283r.08.01	283r.08.07	16 v v H n+ 8 T	t u u i e r a	tuviera	sure
+283r.08.08	283r.08.14	T 8 X T 2+ T w	a r m a d a s	armadas	sure
+283r.08.15	283r.08.17	oe T w	l a s	las	sure
+283r.08.18	283r.08.23	2+ H aq S T w	d i c h a s	dichas	sure
+283r.09.01	283r.09.07	lp T oe n+ 8 T w	g a l e r a s	galeras	sure
+283r.09.08	283r.09.09	4 f+	n o	no	sure
+283r.09.10	283r.09.11	oe n+	l e	le	sure
+283r.09.12	283r.09.18	p T 8 n+ aq H T	p a r e c i a	parecía	sure
+283r.09.19	283r.09.26	.7 n+ v T 8 oe T w	ll e u a r l a s	llevarlas	sure
+283r.09.27	283r.10.04	aq f+ 4 w H lp f+	c o n s i g o	consigo	sure
+283r.10.05	283r.10.15	H 4 p n+ 2+ H X n+ 4 16 f+	i n p e d i m e n t o	inpedimento	sure
+283r.10.16	283r.10.18	Q v n+	q u e	que	sure
+283r.10.19	283r.10.20	4 f+	n o	no	sure
+283r.11.01	283r.11.02	oe n+	l e	le	sure
+283r.11.03	283r.11.10	T 33 v 2+ T 8 T 4	a y u d a r a n	ayudaran	sure
+283r.11.11	283r.11.17	2+ H 4 n+ 8 f+ w	d i n e r o s	dineros	sure
+283r.12.01	283r.12.02	oe n+	l e	le	sure
+283r.12.03	283r.12.07	X T 4 2+ T	m a n d a	manda	sure
+283r.12.08	283r.12.12	16 f+ X T 8	t o m a r	tomar	sure
+283r.12.13	283r.12.13	T	a	a	sure
+283r.12.14	283r.12.19	aq T 4 ae H f+	c a n b i o	canbio	sure
+283r.12.20	283r.12.27	T 8 X T 8 oe T w	a r m a r l a s	armarlas	sure
+283r.14.03	283r.14.05	n+ 4	e n	En	sure
+283r.14.06	283r.14.07	oe f+	l o	lo	sure
+283r.14.08	283r.14.09	2+ n+	d e	de	sure
+283r.14.10	283r.14.12	oe T w	l a s	las	sure
+283r.14.13	283r.14.15	2+ f+ w	d o s	dos	sure
+283r.14.16	283r.14.22	lp T oe n+ 8 T w	g a l e r a s	galeras	sure
+283r.14.23	283r.14.26	T 2+ T 4	a d a n	Adán	sure
+283r.14.27	283r.15.06	aq n+ 4 16 v 8 H f+ 4	c e n t u r i o n	Centurión	sure
+283r.15.07	283r.15.08	X n+	m e	me	sure
+283r.15.09	283r.15.12	2+ H 30 f+	d i x o	dixo	sure
+283r.15.13	283r.15.15	Q v n+	q u e	que	sure
+283r.15.16	283r.15.17	n+ oe	e l	el	sure
+283r.15.18	283r.15.25	p 8 H 4 aq H p n+	p r i n c i p e	príncipe	sure
+283r.15.26	283r.15.31	Q v n+ 8 H T?	q u e r i a?	quería[?]	probable
+283r.16.01	283r.16.05	up 8 X T 8	a r m a r	armar	sure
+283r.16.06	283r.16.08	aq f+ 4	c o n	con	sure
+283r.16.09	283r.16.10	oe T	l a	la	sure
+283r.16.11	283r.16.17	p n+ 8 2+ H 2+ T	p e r d i d a	pérdida	sure
+283r.16.18	283r.16.19	2+ n+	d e	de	sure
+283r.16.20	283r.16.21	oe T	l a	la	sure
+283r.16.22	283r.16.27	lp T oe n+ 8 T	g a l e r a	galera	sure
+283r.16.28	283r.17.02	X T 8 Q v n+ w T	m a r q u e s a	Marquesa	sure
+283r.17.03	283r.17.03	33	y	y	sure
+283r.17.04	283r.17.07	T v n+ 8	a u e r	aver	sure
+283r.17.08	283r.17.13	T 8 X T 2+ f+	a r m a d o	armado	sure
+283r.17.14	283r.17.15	oe T	l a	la	sure
+283r.17.16	283r.17.19	f+ 16 8 T	o t r a	otra	sure
+283r.17.20	283r.17.21	2+ n+	d e	de	sure
+283r.17.22	283r.17.26	4 v n+ v f+	n u e u o	nuevo	sure
+283r.17.27	283r.17.28	4 f+	n o	no	sure
+283r.17.29	283r.17.30	X n+	m e	me	sure
+283r.17.31	283r.17.32	S T	h a	ha	sure
+283r.18.01	283r.18.03	X T w	m a s	más	sure
+283r.18.04	283r.18.10	S T ae oe T 2+ f+	h a b l a d o	hablado	sure
+283r.18.11	283r.18.12	n+ 4	e n	en	sure
+283r.18.13	283r.18.15	n+ .7 f+	e ll o	ello	sure
+283r.19.03	283r.19.04	n+ 4	e n	En	sure
+283r.19.05	283r.19.06	oe f+	l o	lo	sure
+283r.19.08	283r.19.09	2+ n+	d e	de	sure
+283r.19.10	283r.19.11	oe T	l a	la	sure
+283r.19.12	283r.19.15	p T lp T	p a g a	paga	sure
+283r.19.16	283r.19.17	2+ n+	d e	de	sure
+283r.19.18	283r.19.19	oe T	l a	la	sure
+283r.19.20	283r.19.29	H 4 m+ T 4 16 n+ 8 H T	i n f a n t e r i a	infantería	sure
+283r.20.01	283r.20.02	33 f+	y o	yo	sure
+283r.20.03	283r.20.12	w f+ oe H aq H 16 T 8 n+	s o l i c i t a r e	solicitaré	sure
+283r.20.13	283r.20.14	T oe	a l	al	sure
+283r.20.15	283r.20.21	v H w f+ !! n+ 33	u i s o r e y	visorey	sure
+283r.20.22	283r.20.23	2+ n+	d e	de	sure
+283r.20.24	283r.20.30	w n+ aq H oe H T	s e c i l i a	Secilia	sure
+283r.21.01	283r.21.04	p T 8 up	p a r a	para	sure
+283r.21.05	283r.21.07	Q v n+	q u e	que	sure
+283r.21.08	283r.21.13	aq v 4 p oe T	c u n p l a	cunpla	sure
+283r.21.14	283r.21.15	oe f+	l o	lo	sure
+283r.21.16	283r.21.18	Q v n+	q u e	que	sure
+283r.21.19	283r.21.23	X T 4 2+ T	m a n d a	manda	sure
+283r.21.24	283r.21.25	oe T	l a	la	sure
+283r.22.01	283r.22.04	p T lp T	p a g a	paga	sure
+283r.22.05	283r.22.09	2+ n+ w 16 T	d e s t a	desta	sure
+283r.22.10	283r.22.14	lp n+ 4 16 n+	g e n t e	gente	sure
+283r.22.15	283r.22.16	w n+	s e	se	sure
+283r.22.17	283r.22.22	aq v 4 p oe n+	c u n p l e	cunple	sure
+283r.22.23	283r.22.23	T	a	a	sure
+283r.23.01	283r.23.02	oe T	l a	la	sure
+283r.23.03	283r.23.04	2+ n+	d e	de	sure
+283r.23.05	283r.23.07	oe T w	l a s	las	sure
+283r.23.08	283r.23.11	16 8 n+ w	t r e s	tres	sure
+283r.23.12	283r.23.19	v T 4 2+ n+ 8 T w	u a n d e r a s	vanderas	sure
+283r.23.20	283r.23.21	oe T	l a	la	sure
+283r.23.22	283r.23.23	2+ n+	d e	de	sure
+283r.23.24	283r.23.26	oe f+ w	l o s	los	sure
+283r.24.01	283r.24.07	S f+ 4 ae 8 n+ w	h o n b r e s	honbres	sure
+283r.25.03	283r.25.04	n+ 4	e n	En	sure
+283r.25.05	283r.25.06	oe f+	l o	lo	sure
+283r.25.07	283r.25.09	Q v n+	q u e	que	sure
+283r.25.10	283r.25.16	T 4 w T oe 2+ f+	a n s a l d o	Ansaldo	sure
+283r.25.17	283r.25.18	S T	h a	ha	sure
+283r.25.19	283r.25.25	n+ w aq 8 H 16 f+	e s c r i t o	escrito	sure
+283r.25.26	283r.25.28	Q v n+	q u e	que	sure
+283r.26.01	283r.26.02	n+ oe	e l	el	sure
+283r.26.03	283r.26.10	2+ n+ p f+ w H 16 f+	d e p o s i t o	depósito	sure
+283r.26.11	283r.26.13	Q v n+	q u e	que	sure
+283r.26.14	283r.26.18	16 n+ 4 H T	t e n i a	tenía	sure
+283r.26.19	283r.26.23	S n+ aq S f+	h e c h o	hecho	sure
+283r.26.24	283r.26.25	n+ 4	e n	en	sure
+283r.26.26	283r.26.27	n+ oe	e l	él	sure
+283r.27.01	283r.27.02	w n+?	s e?	se[?]	probable
+283r.27.03	283r.27.07	T aq T ae f+	a c a b o	acabó	sure
+283r.27.08	283r.27.10	p f+ 8	p o r	por	sure
+283r.27.11	283r.27.12	n+ oe	e l	el	sure
+283r.27.13	283r.27.15	X n+ w	m e s	mes	sure
+283r.27.16	283r.27.17	2+ n+	d e	de	sure
+283r.27.18	283r.27.22	H v .7 H f+	i u ll i o	Jullio	sure
+283r.28.01	283r.28.02	n+ 4	e n	en	sure
+283r.28.03	283r.28.04	oe T	l a	la	sure
+283r.28.05	283r.28.16	aq T p H 16 v oe T aq H f+ 4	c a p i t u l a c i o n	capitulación	sure
+283r.28.17	283r.28.18	2+ n+	d e	de	sure
+283r.28.19	283r.28.20	oe T	l a	la	sure
+283r.28.21	283r.28.24	oe H lp T	l i g a	liga	sure
+283r.28.25	283r.28.26	4 f+	n o	no	sure
+283r.28.27	283r.28.28	T 33	a y	ay	sure
+283v.01.01	283v.01.02	n+ oe	e l	él	sure
+283v.01.03	283v.01.04	oe f+	l o	lo	sure
+283v.01.05	283v.01.08	2+ H 36 n+	d i z e	dize	sure
+283v.01.09	283v.01.11	p f+ 8	p o r	por	sure
+283v.01.12	283v.01.20	n+ 4 aq T 8 n+ aq n+ 8	e n c a r e c e r	encarecer	sure
+283v.01.21	283v.01.23	X T w	m a s	más	sure
+283v.02.01	283v.02.04	S T 36 n+	h a z e	haze	sure
+283v.02.05	283v.02.05	33	y	y	sure
+283v.02.06	283v.02.11	Q v n+ !! H T	q u e r i a	quería[?]	probable
+283v.02.12	283v.02.21	2+ n+ p f+ w H 16 T w n+	d e p o s i t a s e	depositase	sure
+283v.02.22	283v.02.23	n+ 4	e n	en	sure
+283v.02.24	283v.02.25	n+ oe	e l	él	sure
+283v.03.01	283v.03.07	2+ H 4 n+ 8 f+ w	d i n e r o s	dineros	sure
+283v.03.08	283v.03.09	n+ oe	e l	él	sure
+283v.03.10	283v.03.15	p T lp T w n+	p a g a s e	pagase	sure
+283v.06.01	283v.06.02	33 f+	y o	Yo	sure
+283v.06.03	283v.06.04	4 f+	n o	no	sure
+283v.06.05	283v.06.10	w H n+ 4 16 f+	s i e n t o	siento	sure
+283v.06.11	283v.06.14	f+ 16 8 T	o t r a	otra	sure
+283v.06.15	283v.06.18	aq f+ w T	c o s a	cosa	sure
+283v.06.19	283v.06.22	w H 4 f+	s i n o	sino	sure
+283v.06.23	283v.06.24	oe f+	l o	lo	sure
+283v.06.25	283v.06.27	Q v n+	q u e	que	sure
+283v.06.28	283v.06.31	2+ H lp f+	d i g o	digo	sure
+283v.09.04	283v.09.06	Q v n+	q u e	que	sure
+283v.09.07	283v.09.08	n+ w	e s	es	sure
+283v.09.09	283v.09.10	oe T	l a	la	sure
+283v.09.11	283v.09.17	p T 8 16 H 2+ T	p a r t i d a	partida	sure
+283v.09.18	283v.09.19	2+ n+	d e	de	sure
+283v.10.01	283v.10.02	n+ oe	e l	el	sure
+283v.10.03	283v.10.10	p 8 H 4 aq H p n+	p r i n c i p e	príncipe	sure
+283v.10.11	283v.10.14	aq f+ X f+	c o m o	como	sure
+283v.10.15	283v.10.19	16 n+ 4 lp f+	t e n g o	tengo	sure
+283v.10.20	283v.10.26	n+ w aq 8 H 16 f+	e s c r i t o	escrito	sure
+283v.11.01	283v.11.03	aq f+ 4	c o n	con	sure
+283v.11.04	283v.11.06	oe T w	l a s	las	sure
+283v.11.07	283v.11.12	v n+ 33 4 16 n+	u e y n t e	veynte	sure
+283v.11.13	283v.11.13	33	y	y	sure
+283v.11.14	283v.11.18	aq H 4 aq f+	c i n c o	cinco	sure
+283v.11.19	283v.11.25	lp T oe n+ 8 T w	g a l e r a s	galeras	sure
+283v.12.01	283v.12.01	33	y	y	sure
+283v.12.02	283v.12.03	oe f+	l o	lo	sure
+283v.12.04	283v.12.06	Q v n+	q u e	que	sure
+283v.12.07	283v.12.10	16 f+ aq T	t o c a	toca	sure
+283v.12.11	283v.12.11	up	a	a	sure
+283v.12.12	283v.12.15	n+ w 16 T	e s t a	esta	sure
+283v.12.16	283v.12.21	aq H v 2+ T 2+	c i u d a d	ciudad	sure
+283v.12.22	283v.12.27	T v n+ 8 w n+	a u e r s e	averse	sure
+283v.13.01	283v.13.08	p 8 f+ v n+ 33 2+ f+	p r o u e y d o	proveydo	sure
+283v.13.09	283v.13.12	aq f+ X f+	c o m o	como	sure
+283v.13.13	283v.13.17	T !! H ae T	a r i b a	arriba[?]	probable
+283v.13.18	283v.13.22	16 n+ 4 lp f+	t e n g o	tengo	sure
+283v.13.23	283v.13.26	2+ T 2+ f+	d a d o	dado	sure
+283v.14.01	283v.14.06	aq v n+ 4 16 T	c u e n t a	cuenta	sure
+283v.14.07	283v.14.07	up	a	a	sure
+283v.14.08	283v.14.09	2+ n+	d e	de	sure
+283v.14.10	283v.14.11	oe f+	l o	lo	sure
+283v.15.01	283v.15.03	Q v n+	q u e	que	sure
+283v.15.04	283v.15.07	p T w T	p a s a	pasa	sure
+283v.15.08	283v.15.09	n+ 4	e n	en	sure
+283v.15.10	283v.15.11	n+ oe	e l	el	sure
+283v.15.12	283v.15.16	T 8 X T 8	a r m a r	armar	sure
+283v.15.17	283v.15.18	2+ n+	d e	de	sure
+283v.15.19	283v.15.21	oe T w	l a s	las	sure
+283v.15.22	283v.15.26	w H n+ 16 n+	s i e t e	siete	sure
+283v.16.01	283v.16.07	lp T oe n+ 8 T w	g a l e r a s	galeras	sure
+283v.16.08	283v.16.08	33	y	y	sure
+283v.16.09	283v.16.10	oe f+	l o	lo	sure
+283v.16.11	283v.16.13	Q v n+	q u e	que	sure
+283v.16.14	283v.16.15	T oe	a l	al	sure
+283v.16.16	283v.16.23	p 8 H 4 aq H p n+	p r i n c i p e	príncipe	sure
+283v.16.24	283v.16.25	oe n+	l e	le	sure
+283v.17.01	283v.17.05	f+ aq v !! n+	o c u r e	ocurre[?]	probable
+283v.17.06	283v.17.07	n+ 4	e n	en	sure
+283v.17.08	283v.17.10	n+ .7 f+	e ll o	ello	sure
+283v.18.02	283v.18.03	n+ 4	e n	En	sure
+283v.18.04	283v.18.05	oe f+	l o	lo	sure
+283v.18.06	283v.18.07	2+ n+	d e	de	sure
+283v.18.08	283v.18.09	oe T	l a	la	sure
+283v.18.10	283v.18.13	p T lp T	p a g a	paga	sure
+283v.18.14	283v.18.15	2+ n+	d e	de	sure
+283v.18.16	283v.18.17	oe T	l a	la	sure
+283v.18.18	283v.18.27	H 4 m+ T 4 16 n+ 8 H T	i n f a n t e r i a	infantería	sure
+283v.19.01	283v.19.05	T !! H ae T	a r i b a	arriba[?]	probable
+283v.19.06	283v.19.09	2+ H lp f+	d i g o	digo	sure
+283v.19.10	283v.19.21	!! n+ w p f+ 4 2+ H n+ 4 2+ f+	r e s p o n d i e n d o	respondiendo	sure
+283v.19.22	283v.19.22	T	a	a	sure
+283v.19.23	283v.19.24	oe T	l a	la	sure
+283v.19.25	283v.20.04	p 8 H X n+ 8 T	p r i m e r a	primera	sure
+283v.20.05	283v.20.09	aq T 8 16 T	c a r t a	carta	sure
+283v.20.10	283v.20.12	Q v n+	q u e	que	sure
+283v.20.13	283v.20.22	w f+ oe H aq H 16 T 8 n+	s o l i c i t a r e	solicitaré	sure
+283v.20.23	283v.20.24	T oe	a l	al	sure
+283v.20.25	283v.21.03	v H w f+ !! n+ 33	u i s o r e y	visorey	sure
+283v.21.04	283v.21.05	2+ n+	d e	de	sure
+283v.21.06	283v.21.12	w n+ aq H oe H T	s e c i l i a	Secilia	sure
+283v.21.13	283v.21.16	p T 8 up	p a r a	para	sure
+283v.21.17	283v.21.19	Q v n+	q u e	que	sure
+283v.21.20	283v.21.21	w n+	s e	se	sure
+283v.21.22	283v.21.27	aq v 4 p oe T	c u n p l a	cunpla	sure
+283v.22.01	283v.22.02	oe f+	l o	lo	sure
+283v.22.03	283v.22.05	Q v n+	q u e	que	sure
+283v.22.06	283v.22.06	33	y	Y	sure
+283v.22.07	283v.22.08	oe T	l a	la	sure
+283v.22.09	283v.22.12	p T lp T	p a g a	paga	sure
+283v.22.13	283v.22.15	Q v n+	q u e	que	sure
+283v.22.16	283v.22.17	w n+	s e	se	sure
+283v.23.01	283v.23.04	T v H T	a u i a	avía	sure
+283v.23.05	283v.23.06	2+ n+	d e	de	sure
+283v.23.07	283v.23.09	2+ T 8	d a r	dar	sure
+283v.23.10	283v.23.10	T	a	a	sure
+283v.23.11	283v.23.12	oe T	l a	la	sure
+283v.23.13	283v.23.22	H 4 m+ T 4 16 n+ 8 H T	i n f a n t e r i a	infantería	sure
+283v.23.23	283v.23.26	p T 8 up	p a r a	para	sure
+283v.23.27	283v.23.29	Q v n+	q u e	que	sure
+283v.24.01	283v.24.07	v H 4 H n+ w n+	u i n i e s e	viniese	sure
+283v.24.08	283v.24.11	T Q v H	a q u i	aquí	sure
+283v.24.12	283v.24.19	2+ T 8 w n+ oe T	d a r s e l a	dársela[?]	probable
+283v.25.01	283v.25.04	p T 8 up	p a r a	para	sure
+283v.25.05	283v.25.07	Q v n+	q u e	que	sure
+283v.25.08	283v.25.11	n+ w 16 n+	e s t e	esté	sure
+283v.25.12	283v.25.12	f+	o	o	sure
+283v.25.13	283v.25.16	p T 8 up	p a r a	para	sure
+283v.25.17	283v.25.19	Q v n+	q u e	que	sure
+283v.25.20	283v.25.21	w n+	s e	se	sure
+283v.25.22	283v.25.25	v T 33 T	u a y a	vaya	sure
+283v.25.26	283v.25.27	4 f+	n o	no	sure
+283v.26.01	283v.26.06	w H n+ 4 2+ f+	s i e n d o	siendo	sure
+283v.26.07	283v.26.09	X T w	m a s	más	sure
+283v.26.10	283v.26.17	X n+ 4 n+ w 16 n+ 8	m e n e s t e r	menester	sure
+283v.26.18	283v.26.21	p v n+ w	p u e s	pues	sure
+283v.26.22	283v.26.23	4 f+	n o	no	sure
+283v.26.24	283v.26.25	w n+	s e	se	sure
+283v.27.01	283v.27.05	16 H n+ 4 n+	t i e n e	tiene	sure
+283v.27.06	283v.27.11	4 H 4 lp v 4	n i n g u n	ningún	sure
+283v.27.12	283v.27.16	T v H w f+	a u i s o	aviso	sure
+283v.27.17	283v.27.18	2+ n+	d e	de	sure
+283v.27.19	283v.27.25	oe T 8 X T 2+ T	l a r m a d a	l’armada	sure
+284r.01.01	284r.01.04	w n+ 8 T	s e r a	será	sure
+284r.01.05	284r.01.13	4 n+ aq n+ w T 8 H f+	n e c e s a r i o	necesario	sure
+284r.01.14	284r.01.16	Q v n+	q u e	que	sure
+284r.01.17	284r.01.22	p 8 f+ v n+ T	p r o u e a	provea	sure
+284r.01.23	284r.01.24	2+ n+	d e	de	sure
+284r.02.01	284r.02.05	2+ f+ 4 2+ n+	d o n d e	donde	sure
+284r.02.06	284r.02.07	w n+	s e	se	sure
+284r.02.08	284r.02.10	S T 4	h a n	han	sure
+284r.02.11	284r.02.12	2+ n+	d e	de	sure
+284r.02.13	284r.02.17	p T lp T 8	p a g a r	pagar	sure
+284r.02.18	284r.02.20	oe f+ w	l o s	los	sure
+284r.02.21	284r.02.25	f+ 16 8 f+ w	o t r o s	otros	sure
+284r.02.26	284r.03.06	H 4 m+ T 4 16 n+ w	i n f a n t e s	infantes	sure
+284r.03.07	284r.03.12	p f+ 8 Q v n+	p o r q u e	porque	sure
+284r.03.13	284r.03.16	n+ w 16 T	e s t a	esta	sure
+284r.03.17	284r.03.20	p T lp T	p a g a	paga	sure
+284r.03.21	284r.03.22	w n+	s e	se	sure
+284r.03.23	284r.03.25	oe n+ w	l e s	les	sure
+284r.03.26	284r.03.28	2+ H f+	d i o	dio	sure
+284r.04.01	284r.04.04	aq f+ X f+	c o m o	como	sure
+284r.04.05	284r.04.09	16 n+ 4 lp f+	t e n g o	tengo	sure
+284r.04.10	284r.04.16	n+ w aq 8 H 16 f+	e s c r i t o	escrito	sure
+284r.04.17	284r.04.18	2+ n+	d e	de	sure
+284r.04.19	284r.04.21	oe f+ w	l o s	los	sure
+284r.04.22	284r.05.03	2+ H 4 n+ 8 f+ w	d i n e r o s	dineros	sure
+284r.05.04	284r.05.06	Q v n+	q u e	que	sure
+284r.05.07	284r.05.08	w n+	s e	se	sure
+284r.05.09	284r.05.15	16 f+ X T 8 f+ 4	t o m a r o n	tomaron	sure
+284r.05.16	284r.05.16	T	a	a	sure
+284r.05.17	284r.05.22	aq T 4 ae H f+	c a n b i o	canbio	sure
+284r.06.01	284r.06.05	X T 4 2+ T	m a n d a	manda	sure
+284r.06.06	284r.06.08	Q v n+	q u e	que	sure
+284r.06.09	284r.06.10	w n+	s e	se	sure
+284r.06.11	284r.07.06	n+ 4 16 8 n+ 16 n+ 4 lp T 4	e n t r e t e n g a n	entretengan	sure
+284r.07.07	284r.07.08	n+ 4	e n	En	sure
+284r.07.09	284r.07.10	oe f+	l o	lo	sure
+284r.07.11	284r.07.12	2+ n+	d e	de	sure
+284r.07.13	284r.07.15	oe f+ w	l o s	los	sure
+284r.07.16	284r.07.22	aq T v T .7 f+ w	c a u a ll o s	cavallos	sure
+284r.08.01	284r.08.03	Q v n+	q u e	que	sure
+284r.08.04	284r.08.05	4 f+	n o	no	sure
+284r.08.06	284r.08.07	w n+	s e	se	sure
+284r.08.08	284r.08.15	n+ 4 ae H T 8 T 4	e n b i a r a n	enbiarán	sure
+284r.08.16	284r.09.03	2+ H 4 n+ 8 f+ w	d i n e r o s	dineros	sure
+284r.09.04	284r.09.07	p T 8 up	p a r a	para	sure
+284r.09.08	284r.09.11	n+ .7 f+ w	e ll o s	ellos	sure
+284r.09.12	284r.09.12	33	y	y	sure
+284r.09.13	284r.09.14	w H	s i	si	sure
+284r.09.15	284r.09.16	4 f+	n o	no	sure
+284r.09.17	284r.09.21	m+ v n+ 8 T	f u e r a	fuera	sure
+284r.09.22	284r.09.24	p f+ 8	p o r	por	sure
+284r.09.25	284r.09.28	n+ w 16 T	e s t a	esta	sure
+284r.10.01	284r.10.05	aq T v w T	c a u s a	causa	sure
+284r.10.06	284r.10.07	4 f+	n o	no	sure
+284r.10.08	284r.10.11	T v H T	a u i a	avía	sure
+284r.10.12	284r.10.20	4 n+ aq n+ w H 2+ T 2+	n e c e s i d a d	necesidad	sure
+284r.10.21	284r.10.22	2+ n+	d e	de	sure
+284r.10.23	284r.10.27	16 f+ X T 8	t o m a r	tomar	sure
+284r.11.01	284r.11.10	Q v H 4 H n+ 4 16 f+ w	q u i n i e n t o s	quinientos	sure
+284r.11.11	284r.11.11	33	y	y	sure
+284r.11.12	284r.11.20	aq H 4 Q v n+ 4 16 T	c i n q u e n t a	cinquenta	sure
+284r.11.21	284r.11.21	33	y	y	sure
+284r.11.22	284r.11.27	Q v T 16 8 f+	q u a t r o	quatro	sure
+284r.12.01	284r.12.07	n+ w aq v 2+ f+ w	e s c u d o s	escudos	sure
+284r.12.08	284r.12.10	Q v n+	q u e	que	sure
+284r.12.11	284r.12.12	w n+	s e	se	sure
+284r.12.13	284r.12.19	16 f+ X T 8 f+ 4	t o m a r o n	tomaron	sure
+284r.12.20	284r.12.25	Q v T 4 2+ f+	q u a n d o	quando	sure
+284r.12.26	284r.12.27	w n+	s e	se	sure
+284r.13.01	284r.13.06	2+ H n+ 8 f+ 4	d i e r o n	dieron	sure
+284r.13.07	284r.13.09	oe T w	l a s	las	sure
+284r.13.10	284r.13.12	2+ f+ w	d o s	dos	sure
+284r.13.13	284r.13.17	p T lp T w	p a g a s	pagas	sure
+284r.13.18	284r.13.18	T	a	a	sure
+284r.13.19	284r.13.20	oe T	l a	la	sure
+284r.13.21	284r.14.05	H 4 m+ T 4 16 n+ 8 H T	i n f a n t e r i a	infantería	sure
+284r.14.06	284r.14.09	aq f+ X f+	c o m o	como	sure
+284r.14.10	284r.14.14	16 n+ 4 lp f+	t e n g o	tengo	sure
+284r.14.15	284r.14.21	n+ w aq 8 H 16 f+	e s c r i t o	escrito	sure
+284r.17.01	284r.17.04	16 f+ 2+ f+	t o d o	todo	sure
+284r.17.05	284r.17.06	oe f+	l o	lo	sure
+284r.17.07	284r.17.09	Q v n+	q u e	que	sure
+284r.17.10	284r.17.11	w n+	s e	se	sure
+284r.17.12	284r.17.13	S T	h a	ha	sure
+284r.18.01	284r.18.06	16 f+ X T 2+ f+	t o m a d o	tomado	sure
+284r.18.07	284r.18.07	T	a	a	sure
+284r.18.08	284r.18.13	aq T 4 ae H f+	c a n b i o	canbio	sure
+284r.18.14	284r.18.17	p T 8 up	p a r a	para	sure
+284r.18.18	284r.18.19	oe T	l a	la	sure
+284r.18.20	284r.18.23	p T lp T	p a g a	paga	sure
+284r.18.24	284r.18.25	2+ n+	d e	de	sure
+284r.18.26	284r.18.27	oe T	l a	la	sure
+284r.19.01	284r.19.10	H 4 m+ T 4 16 n+ 8 H T	i n f a n t e r i a	infantería	sure
+284r.19.11	284r.19.15	w f+ ae 8 n+	s o b r e	sobre	sure
+284r.19.16	284r.19.22	aq 8 n+ 2+ H 16 f+	c r e d i t o	crédito	sure
+284r.19.23	284r.19.25	2+ n+ oe	d e l	del	sure
+284r.19.26	284r.20.04	p 8 H 4 aq H p n+	p r i n c i p e	príncipe	sure
+284r.20.05	284r.20.10	T 4 2+ 8 n+ T	a n d r e a	Andrea	sure
+284r.20.11	284r.20.15	2+ f+ 8 H T	d o r i a	Doria	sure
+284r.20.16	284r.20.22	T 4 16 f+ 4 H f+	a n t o n i o	Antonio	sure
+284r.20.23	284r.20.24	2+ n+	d e	de	sure
+284r.20.25	284r.20.29	oe n+ 33 v T	l e y u a	Leyva	sure
+284r.21.01	284r.21.02	X n+	m e	me	sure
+284r.21.03	284r.21.04	S T	h a	ha	sure
+284r.21.05	284r.21.11	n+ 4 ae H T 2+ f+	e n b i a d o	enbiado	sure
+284r.21.12	284r.21.13	v 4	u n	un	sure
+284r.21.14	284r.21.21	aq T p H 16 v oe f+	c a p i t u l o	capítulo	sure
+284r.21.22	284r.21.23	2+ n+	d e	de	sure
+284r.21.24	284r.21.25	oe T	l a	la	sure
+284r.21.26	284r.22.02	aq T 8 16 T	c a r t a	carta	sure
+284r.22.03	284r.22.05	Q v n+	q u e	que	sure
+284r.22.06	284r.22.07	oe n+	l e	le	sure
+284r.22.08	284r.22.14	n+ w aq 8 H v n+	e s c r i u e	escrive	sure
+284r.22.15	284r.22.16	n+ 4	e n	en	sure
+284r.22.17	284r.22.18	n+ oe	e l	el	sure
+284r.22.19	284r.22.22	Q v T oe	q u a l	qual	sure
+284r.23.01	284r.23.04	2+ H 36 n+	d i z e	dize	sure
+284r.23.05	284r.23.07	Q v n+	q u e	que	sure
+284r.23.08	284r.23.11	X n+	m e	me	sure
+284r.23.12	284r.23.16	X T 4 2+ T	m a n d a	manda	sure
+284r.23.17	284r.23.19	Q v n+	q u e	que	sure
+284r.23.20	284r.23.24	p T lp v n+	p a g u e	pague	sure
+284r.23.25	284r.23.28	16 f+ 2+ f+	t o d o	todo	sure
+284r.24.01	284r.24.02	oe f+	l o	lo	sure
+284r.24.03	284r.24.05	Q v n+	q u e	que	sure
+284r.24.06	284r.24.07	w n+	s e	se	sure
+284r.24.08	284r.24.13	f+ v H n+ 8 n+	o u i e r e	oviere	sure
+284r.24.14	284r.24.19	16 f+ X T 2+ f+	t o m a d o	tomado	sure
+284r.24.20	284r.24.24	w f+ ae 8 n+	s o b r e	sobre	sure
+284r.24.25	284r.25.02	aq 8 n+ 2+ H 16 f+	c r e d i t o	crédito	sure
+284r.25.03	284r.25.12	2+ H 36 H n+ 4 2+ f+ X n+	d i z i e n d o m e	diziéndome	sure
+284r.25.13	284r.25.15	Q v n+	q u e	que	sure
+284r.25.16	284r.25.21	p T lp T w n+	p a g a s e	pagase	sure
+284r.25.22	284r.25.23	oe T	l a	la	sure
+284r.25.24	284r.25.27	p T lp T	p a g a	paga	sure
+284r.25.28	284r.25.30	Q v n+	q u e	que	sure
+284r.26.01	284r.26.02	w n+	s e	se	sure
+284r.26.03	284r.26.06	16 f+ X f+	t o m o	tomó	sure
+284r.26.07	284r.26.10	p T 8 up	p a r a	para	sure
+284r.26.11	284r.26.12	n+ oe	e l	el	sure
+284r.26.13	284r.26.15	X n+ w	m e s	mes	sure
+284r.26.16	284r.26.17	2+ n+	d e	de	sure
+284r.26.18	284r.26.21	X T 33 f+	m a y o	mayo	sure
+284r.26.22	284r.26.26	w f+ ae 8 n+	s o b r e	sobre	sure
+284v.01.01	284v.01.02	w v	s u	su	sure
+284v.01.03	284v.01.07	p oe T 16 T	p l a t a	plata	sure
+284v.01.08	284v.01.08	33	y	y	sure
+284v.01.09	284v.01.10	4 f+	n o	no	sure
+284v.01.11	284v.01.12	X n+	m e	me	sure
+284v.01.13	284v.01.14	oe f+	l o	lo	sure
+284v.01.15	284v.01.19	X T 4 2+ T	m a n d a	manda	sure
+284v.01.20	284v.01.20	up	a	a	sure
+284v.01.21	284v.01.22	X H	m i	mí	sure
