@@ -1,0 +1,52 @@
+sign	value	evidence	grade
+T	a	T bar	C
+ae	b	small horizontal double loop	C
+aq	c	a with crossed descender	C
+2+	d	2 with cross	C
+n+	e	n with cross	C
+lp	g	upright loop with descending right bowl	C
+S	h	S stroke	C
+H	i	crossed uprights	C
+oe	l	large lower loop and short right loop	C
+X	m	curved X	C
+4	n	4	C
+f+	o	f with cross	C
+p	p	p with long bar	C
+Q	q	crosshatched loop	C
+8	r	8 with tail	C
+!!	r	double vertical with points	C
+w	s	w	C
+16	t	16-like ligature	C
+v	u	cursive v, also v	C
+33	y	33	C
+36	z	36	C
+.7	ll	points, Tomokiyo ll, confirmed by alli, alla and hallava	C
+14	e	Luo p. 611, alternate e glyph. First letter of este at 281r.09.13	C
+up	a	inverted T in para and pagarse, Luo p. 611	C
+m+	f	low m with cross in defender and infanteria, Luo p. 611	C
+30	x	Luo p. 611, in Saxonia	C
+m-o	f?	long m to circle	M
+obar	r?	possible crossed 8, Luo p. 611	M
+q	?	small q shape in tambien context	M
+.9	ñ	points, compañia, españoles, Cerdeña, España	C
+wave	s	single low wave in plural endings, 281r–v	I
+o	o?	simple oval in obviar	M
+17	u	Luo and Tomokiyo	C
+aq-tail	ç	c with cedilla below, Corço, março, esfuerzo in archaic spelling	I
+.2+	NULL	point over 2+, filler or cancellation	C
+.4	NULL	point over 4, filler or cancellation	C
+.H	NULL	point over H, filler or cancellation	C
+.Q	NULL	point over Q, filler or cancellation	C
+.S	NULL	point over S, filler or cancellation	C
+.T	NULL	point over T, filler or cancellation	C
+.X	NULL	point over X, filler or cancellation	C
+.ae	NULL	point over ae, filler or cancellation	C
+.aq	NULL	point over aq, filler or cancellation	C
+.f+	NULL	point over f+, filler or cancellation	C
+.n+	NULL	point over n+, filler or cancellation	C
+.oe	NULL	point over oe, filler or cancellation	C
+.p	NULL	point over p, filler or cancellation	C
+.up	NULL	point over up, filler or cancellation	C
+.v	NULL	point over v, filler or cancellation	C
+.w	NULL	point over w, filler or cancellation	C
+.lp	NULL	point over lp at 281r.19, before liga	C
